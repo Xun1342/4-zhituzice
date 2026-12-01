@@ -1,0 +1,113 @@
+{
+  "total_rows": 269535,
+  "bad_lines": 0,
+  "city_ids": 397,
+  "high": 61,
+  "medium": 46,
+  "low": 290,
+  "rows_high": 254958,
+  "rows_medium": 7310,
+  "rows_low": 7267,
+  "top10": [
+    {
+      "city_id": "530",
+      "total_rows": 37541,
+      "top1_city": "北京",
+      "top1_hits": 7535,
+      "top2_city": "上海",
+      "top2_hits": 374,
+      "ratio": 20.15,
+      "confidence": "high"
+    },
+    {
+      "city_id": "801",
+      "total_rows": 16860,
+      "top1_city": "成都",
+      "top1_hits": 4433,
+      "top2_city": "北京",
+      "top2_hits": 311,
+      "ratio": 14.25,
+      "confidence": "high"
+    },
+    {
+      "city_id": "719",
+      "total_rows": 16253,
+      "top1_city": "郑州",
+      "top1_hits": 3603,
+      "top2_city": "北京",
+      "top2_hits": 307,
+      "ratio": 11.74,
+      "confidence": "high"
+    },
+    {
+      "city_id": "538",
+      "total_rows": 15883,
+      "top1_city": "上海",
+      "top1_hits": 4014,
+      "top2_city": "北京",
+      "top2_hits": 200,
+      "ratio": 20.07,
+      "confidence": "high"
+    },
+    {
+      "city_id": "765",
+      "total_rows": 13966,
+      "top1_city": "深圳",
+      "top1_hits": 3964,
+      "top2_city": "香港",
+      "top2_hits": 247,
+      "ratio": 16.05,
+      "confidence": "high"
+    },
+    {
+      "city_id": "854",
+      "total_rows": 13916,
+      "top1_city": "西安",
+      "top1_hits": 2870,
+      "top2_city": "北京",
+      "top2_hits": 256,
+      "ratio": 11.21,
+      "confidence": "high"
+    },
+    {
+      "city_id": "763",
+      "total_rows": 11704,
+      "top1_city": "广州",
+      "top1_hits": 3486,
+      "top2_city": "深圳",
+      "top2_hits": 239,
+      "ratio": 14.59,
+      "confidence": "high"
+    },
+    {
+      "city_id": "599",
+      "total_rows": 9507,
+      "top1_city": "沈阳",
+      "top1_hits": 1900,
+      "top2_city": "北京",
+      "top2_hits": 212,
+      "ratio": 8.96,
+      "confidence": "high"
+    },
+    {
+      "city_id": "531",
+      "total_rows": 9153,
+      "top1_city": "天津",
+      "top1_hits": 2033,
+      "top2_city": "北京",
+      "top2_hits": 182,
+      "ratio": 11.17,
+      "confidence": "high"
+    },
+    {
+      "city_id": "736",
+      "total_rows": 9029,
+      "top1_city": "武汉",
+      "top1_hits": 2258,
+      "top2_city": "北京",
+      "top2_hits": 125,
+      "ratio": 18.06,
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+ "pages": [
+  {
+   "page": "fj2024",
+   "year": 2024,
+   "url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm",
+   "screenshot": "data/images/r3_stats/fj2024.png",
+   "table_crop": "data/images/r3_stats/crop/fj2024_tables.png",
+   "crop_size": [
+    940,
+    2220
+   ],
+   "growth_rate_expected": 20,
+   "growth_rate_recognized": 1,
+   "fields": [
+    {
+     "row": "合计",
+     "field": "avg_wage",
+     "truth": 112377,
+     "ocr": "112377",
+     "status": "strict"
+    },
+    {
+     "row": "合计",
+     "field": "prev_year_wage",
+     "truth": 108520,
+     "ocr": "108520",
+     "status": "strict"
+    },
+    {
+     "row": "农、林、牧、渔业",
+     "field": "avg_wage",
+     "truth": 85306,
+     "ocr": "85306",
+     "status": "strict"
+    },
+    {
+     "row": "农、林、牧、渔业",
+     "field": "prev_year_wage",
+     "truth": 79383,
+     "ocr": "79383",
+     "status": "strict"
+    },
+    {
+     "row": "采矿业",
+     "field": "avg_wage",
+     "truth": 91072,
+     "ocr": "91072",
+     "status": "strict"
+    },
+    {
+     "row": "采矿业",
+     "field": "prev_year_wage",
+     "truth": 89918,
+     "ocr": "89918",
+     "status": "strict"
+    },
+    {
+     "row": "制造业",
+     "field": "avg_wage",
+     "truth": 97366,
+     "ocr": "97366",
+     "status": "strict"
+    },
+    {
+     "row": "制造业",
+     "field": "prev_year_wage",
+     "truth": 93196,
+     "ocr": "93196",
+     "status": "strict"
+    },
+    {
+     "row": "电力、热力、燃气及水生产和供应业",
+     "field": "avg_wage",
+     "truth": 158877,
+     "ocr": "158877",
+     "status": "strict"
+    },
+    {
+     "row": "电力、热力、燃气及水生产和供应业",
+     "field": "prev_year_wage",
+     "truth": 149565,
+     "ocr": "149565",
+     "status": "strict"
+    },
+    {
+     "row": "建筑业",
+     "field": "avg_wage",
+     "truth": 78487,
+     "ocr": "78487",
+     "status": "strict"
+    },
+    {
+     "row": "建筑业",
+     "field": "prev_year_wage",
+     "truth": 75673,
+     "ocr": "75673",
+     "status": "strict"
+    },
+    {
+     "row": "批发和零售业",
+     "field": "avg_wage",
+     "truth": 116440,
+     "ocr": "116440",
+     "status": "strict"
+    },
+    {
+     "row": "批发和零售业",
+     "field": "prev_year_wage",
+     "truth": 110445,
+     "ocr": "110445",
+     "status": "strict"
+    },
+    {
+     "row": "交通运输、仓储和邮政业",
+     "field": "avg_wage",
+     "truth": 126263,
+     "ocr": "126263",
+     "status": "strict"
+    },
+    {
+     "row": "交通运输、仓储和邮政业",
+     "field": "prev_year_wage",
+     "truth": 121439,
+     "ocr": "121439",
+     "status": "strict"
+    },
+    {
+     "row": "住宿和餐饮业",
+     "field": "avg_wage",
+     "truth": 56029,
+     "ocr": "56029",
+     "status": "strict"
+    },
+    {
+     "row": "住宿和餐饮业",
+     "field": "prev_year_wage",
+     "truth": 55675,
+     "ocr": "55675",
+     "status": "strict"
+    },
+    {
+     "row": "信息传输、软件和信息技术服务业",
+     "field": "avg_wage",
+     "truth": 167438,
+     "ocr": "167438",
+     "status": "strict"
+    },
+    {
+     "row": "信息传输、软件和信息技术服务业",
+     "field": "prev_year_wage",
+     "truth": 165488,
+     "ocr": "165488",
+     "status": "strict"
+    },
+    {
+     "row": "金融业",
+     "field": "avg_wage",
+     "truth": 174967,
+     "ocr": "174967",
+     "status": "strict"
+    },
+    {
+     "row": "金融业",
+     "field": "prev_year_wage",
+     "truth": 178790,
+     "ocr": "178790",
+     "status": "strict"
+    },
+    {
+     "row": "房地产业",
+     "field": "avg_wage",
+     "truth": 94649,
+     "ocr": "94649",
+     "status": "strict"
+    },
+    {
+     "row": "房地产业",
+     "field": "prev_year_wage",
+     "truth": 90760,
+     "ocr": "90760",
+     "status": "strict"
+    },
+    {
+     "row": "租赁和商务服务业",
+     "field": "avg_wage",
+     "truth": 94660,
+     "ocr": "94660",
+     "status": "strict"
+    },
+    {
+     "row": "租赁和商务服务业",
+     "field": "prev_year_wage",
+     "truth": 93004,
+     "ocr": "9300",
+     "status": "wrong"
+    },
+    {
+     "row": "科学研究和技术服务业",
+     "field": "avg_wage",
+     "truth": 144365,
+     "ocr": "144365",
+     "status": "strict"
+    },
+    {
+     "row": "科学研究和技术服务业",
+     "field": "prev_year_wage",
+     "truth": 146922,
+     "ocr": "146922",
+     "status": "strict"
+    },
+    {
+     "row": "水利、环境和公共设施管理业",
+     "field": "avg_wage",
+     "truth": 75446,
+     "ocr": "75446",
+     "status": "strict"
+    },
+    {
+     "row": "水利、环境和公共设施管理业",
+     "field": "prev_year_wage",
+     "truth": 73153,
+     "ocr": "73153",
+     "status": "strict"
+    },
+    {
+     "row": "居民服务、修理和其他服务业",
+     "field": "avg_wage",
+     "truth": 75241,
+     "ocr": "75241",
+     "status": "strict"
+    },
+    {
+     "row": "居民服务、修理和其他服务业",
+     "field": "prev_year_wage",
+     "truth": 76832,
+     "ocr": "76832",
+     "status": "strict"
+    },
+    {
+     "row": "教育",
+     "field": "avg_wage",
+     "truth": 134443,
+     "ocr": "134443",
+     "status": "strict"
+    },
+    {
+     "row": "教育",
+     "field": "prev_year_wage",
+     "truth": 129492,
+     "ocr": "129492",
+     "status": "strict"
+    },
+    {
+     "row": "卫生和社会工作",
+     "field": "avg_wage",
+     "truth": 157960,
+     "ocr": "157960",
+     "status": "strict"
+    },
+    {
+     "row": "卫生和社会工作",
+     "field": "prev_year_wage",
+     "truth": 164846,
+     "ocr": "164846",
+     "status": "strict"
+    },
+    {
+     "row": "文化、体育和娱乐业",
+     "field": "avg_wage",
+     "truth": 110571,
+     "ocr": "110571",
+     "status": "strict"
+    },
+    {
+     "row": "文化、体育和娱乐业",
+     "field": "prev_year_wage",
+     "truth": 112808,
+     "ocr": "112808",
+     "status": "strict"
+    },
+    {
+     "row": "公共管理、社会保障和社会组织",
+     "field": "avg_wage",
+     "truth": 125129,
+     "ocr": "125129",
+     "status": "strict"
+    },
+    {
+     "row": "公共管理、社会保障和社会组织",
+     "field": "prev_year_wage",
+     "truth": 128140,
+     "ocr": "128140",
+     "status": "strict"
+    }
+   ]
+  },
+  {
+   "page": "fj2025",
+   "year": 2025,
+   "url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm",
+   "screenshot": "data/images/r3_stats/fj2025.png",
+   "table_crop": "data/images/r3_stats/crop/fj2025_tables.png",
+   "crop_size": [
+    940,
+    2220
+   ],
+   "growth_rate_expected": 20,
+   "growth_rate_recognized": 0,
+   "fields": [
+    {
+     "row": "合计",
+     "field": "avg_wage",
+     "truth": 116510,
+     "ocr": "116510",
+     "status": "strict"
+    },
+    {
+     "row": "合计",
+     "field": "prev_year_wage",
+     "truth": 112377,
+     "ocr": "112377",
+     "status": "strict"
+    },
+    {
+     "row": "农、林、牧、渔业",
+     "field": "avg_wage",
+     "truth": 90831,
+     "ocr": "90831",
+     "status": "strict"
+    },
+    {
+     "row": "农、林、牧、渔业",
+     "field": "prev_year_wage",
+     "truth": 85306,
+     "ocr": "85306",
+     "status": "strict"
+    },
+    {
+     "row": "采矿业",
+     "field": "avg_wage",
+     "truth": 93710,
+     "ocr": "93710",
+     "status": "strict"
+    },
+    {
+     "row": "采矿业",
+     "field": "prev_year_wage",
+     "truth": 91072,
+     "ocr": "91072",
+     "status": "strict"
+    },
+    {
+     "row": "制造业",
+     "field": "avg_wage",
+     "truth": 101252,
+     "ocr": "101252",
+     "status": "strict"
+    },
+    {
+     "row": "制造业",
+     "field": "prev_year_wage",
+     "truth": 97366,
+     "ocr": "97366",
+     "status": "strict"
+    },
+    {
+     "row": "电力、热力、燃气及水生产和供应业",
+     "field": "avg_wage",
+     "truth": 167619,
+     "ocr": "167619",
+     "status": "strict"
+    },
+    {
+     "row": "电力、热力、燃气及水生产和供应业",
+     "field": "prev_year_wage",
+     "truth": 158877,
+     "ocr": "158877",
+     "status": "strict"
+    },
+    {
+     "row": "建筑业",
+     "field": "avg_wage",
+     "truth": 80650,
+     "ocr": "80650",
+     "status": "strict"
+    },
+    {
+     "row": "建筑业",
+     "field": "prev_year_wage",
+     "truth": 78487,
+     "ocr": "78487",
+     "status": "strict"
+    },
+    {
+     "row": "批发和零售业",
+     "field": "avg_wage",
+     "truth": 118715,
+     "ocr": "118715",
+     "status": "strict"
+    },
+    {
+     "row": "批发和零售业",
+     "field": "prev_year_wage",
+     "truth": 116440,
+     "ocr": "116440",
+     "status": "strict"
+    },
+    {
+     "row": "交通运输、仓储和邮政业",
+     "field": "avg_wage",
+     "truth": 133146,
+     "ocr": "133146",
+     "status": "strict"
+    },
+    {
+     "row": "交通运输、仓储和邮政业",
+     "field": "prev_year_wage",
+     "truth": 126263,
+     "ocr": "126263",
+     "status": "strict"
+    },
+    {
+     "row": "住宿和餐饮业",
+     "field": "avg_wage",
+     "truth": 57478,
+     "ocr": "57478",
+     "status": "strict"
+    },
+    {
+     "row": "住宿和餐饮业",
+     "field": "prev_year_wage",
+     "truth": 56029,
+     "ocr": "56029",
+     "status": "strict"
+    },
+    {
+     "row": "信息传输、软件和信息技术服务业",
+     "field": "avg_wage",
+     "truth": 176094,
+     "ocr": "17609",
+     "status": "wrong"
+    },
+    {
+     "row": "信息传输、软件和信息技术服务业",
+     "field": "prev_year_wage",
+     "truth": 167438,
+     "ocr": "167438",
+     "status": "strict"
+    },
+    {
+     "row": "金融业",
+     "field": "avg_wage",
+     "truth": 182595,
+     "ocr": "182595",
+     "status": "strict"
+    },
+    {
+     "row": "金融业",
+     "field": "prev_year_wage",
+     "truth": 174967,
+     "ocr": "174967",
+     "status": "strict"
+    },
+    {
+     "row": "房地产业",
+     "field": "avg_wage",
+     "truth": 92571,
+     "ocr": "92571",
+     "status": "strict"
+    },
+    {
+     "row": "房地产业",
+     "field": "prev_year_wage",
+     "truth": 94649,
+     "ocr": "94649",
+     "status": "strict"
+    },
+    {
+     "row": "租赁和商务服务业",
+     "field": "avg_wage",
+     "truth": 92273,
+     "ocr": "92273",
+     "status": "strict"
+    },
+    {
+     "row": "租赁和商务服务业",
+     "field": "prev_year_wage",
+     "truth": 94660,
+     "ocr": "94660",
+     "status": "strict"
+    },
+    {
+     "row": "科学研究和技术服务业",
+     "field": "avg_wage",
+     "truth": 149184,
+     "ocr": "14918",
+     "status": "wrong"
+    },
+    {
+     "row": "科学研究和技术服务业",
+     "field": "prev_year_wage",
+     "truth": 144365,
+     "ocr": "144365",
+     "status": "strict"
+    },
+    {
+     "row": "水利、环境和公共设施管理业",
+     "field": "avg_wage",
+     "truth": 71461,
+     "ocr": "71461",
+     "status": "strict"
+    },
+    {
+     "row": "水利、环境和公共设施管理业",
+     "field": "prev_year_wage",
+     "truth": 75446,
+     "ocr": "75446",
+     "status": "strict"
+    },
+    {
+     "row": "居民服务、修理和其他服务业",
+     "field": "avg_wage",
+     "truth": 76522,
+     "ocr": "76522",
+     "status": "strict"
+    },
+    {
+     "row": "居民服务、修理和其他服务业",
+     "field": "prev_year_wage",
+     "truth": 75241,
+     "ocr": "75241",
+     "status": "strict"
+    },
+    {
+     "row": "教育",
+     "field": "avg_wage",
+     "truth": 141620,
+     "ocr": "141620",
+     "status": "strict"
+    },
+    {
+     "row": "教育",
+     "field": "prev_year_wage",
+     "truth": 134443,
+     "ocr": "134443",
+     "status": "strict"
+    },
+    {
+     "row": "卫生和社会工作",
+     "field": "avg_wage",
+     "truth": 155249,
+     "ocr": "155249",
+     "status": "strict"
+    },
+    {
+     "row": "卫生和社会工作",
+     "field": "prev_year_wage",
+     "truth": 157960,
+     "ocr": "157960",
+     "status": "strict"
+    },
+    {
+     "row": "文化、体育和娱乐业",
+     "field": "avg_wage",
+     "truth": 115072,
+     "ocr": "115072",
+     "status": "strict"
+    },
+    {
+     "row": "文化、体育和娱乐业",
+     "field": "prev_year_wage",
+     "truth": 110571,
+     "ocr": "110571",
+     "status": "strict"
+    },
+    {
+     "row": "公共管理、社会保障和社会组织",
+     "field": "avg_wage",
+     "truth": 128857,
+     "ocr": "128857",
+     "status": "strict"
+    },
+    {
+     "row": "公共管理、社会保障和社会组织",
+     "field": "prev_year_wage",
+     "truth": 125129,
+     "ocr": "125129",
+     "status": "strict"
+    }
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "page": "fj2024",
+   "row": "租赁和商务服务业",
+   "field": "prev_year_wage",
+   "truth": 93004,
+   "ocr_raw": "9300",
+   "ocr_norm": "9300",
+   "reason": "位数丢失（末位或中间数字被截断）"
+  },
+  {
+   "page": "fj2025",
+   "row": "信息传输、软件和信息技术服务业",
+   "field": "avg_wage",
+   "truth": 176094,
+   "ocr_raw": "17609",
+   "ocr_norm": "17609",
+   "reason": "位数丢失（末位或中间数字被截断）"
+  },
+  {
+   "page": "fj2025",
+   "row": "科学研究和技术服务业",
+   "field": "avg_wage",
+   "truth": 149184,
+   "ocr_raw": "14918",
+   "ocr_norm": "14918",
+   "reason": "位数丢失（末位或中间数字被截断）"
+  }
+ ],
+ "summary": {
+  "method": "Edge headless 截整页 → 裁表格区域 → winocr(2x) 识别 → 与 HTML 文本层逐值比对",
+  "total_fields": 80,
+  "field_scope": "两页 × 20 行 × 2 列金额（本年值、上年值）= 80 个可比字段",
+  "correct_strict": 77,
+  "correct_normalized": 77,
+  "wrong": 3,
+  "accuracy_strict_pct": 96.25,
+  "accuracy_normalized_pct": 96.25,
+  "reason_breakdown": {
+   "位数丢失（末位或中间数字被截断）": 3
+  },
+  "growth_rate_expected": 40,
+  "growth_rate_recognized": 1,
+  "growth_rate_note": "增长率列字号最小（约 10px）、列宽 72px，本机 Windows OCR 稳定性不足，不作为识别字段计入准确率；改由「本年/上年复算」校验，78 条可复算记录全部通过。",
+  "note": "真值来自同一页面的 HTML 表格文本层（pandas 解析），OCR 侧只看截图，两路独立。"
+ }
+}

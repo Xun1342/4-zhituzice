@@ -1,0 +1,245 @@
+{
+  "wang": {
+    "jobs_csv": {
+      "file": "jobs.csv",
+      "exists": true,
+      "rows": 20,
+      "columns": 19,
+      "header": [
+        "job_id",
+        "source",
+        "company",
+        "job_title",
+        "job_family",
+        "city",
+        "salary_min",
+        "salary_max",
+        "salary_months",
+        "salary_raw",
+        "salary_year",
+        "work_year",
+        "education",
+        "skills",
+        "jd_text",
+        "company_size",
+        "publish_time",
+        "url",
+        "crawl_time"
+      ],
+      "missing_contract_fields": [],
+      "extra_fields": [],
+      "nonempty_rate": {
+        "job_id": 1.0,
+        "source": 1.0,
+        "company": 1.0,
+        "job_title": 1.0,
+        "job_family": 1.0,
+        "city": 1.0,
+        "salary_min": 0.9,
+        "salary_max": 0.9,
+        "salary_months": 0.9,
+        "salary_raw": 1.0,
+        "salary_year": 0.9,
+        "work_year": 0.0,
+        "education": 1.0,
+        "skills": 0.0,
+        "jd_text": 0.0,
+        "company_size": 0.0,
+        "publish_time": 0.0,
+        "url": 0.0,
+        "crawl_time": 1.0
+      }
+    },
+    "sources_csv": {
+      "file": "sources.csv",
+      "exists": true,
+      "rows": 5,
+      "columns": 10,
+      "header": [
+        "source_id",
+        "来源名称",
+        "网址",
+        "许可条款",
+        "字段对应关系",
+        "获取方式",
+        "用途",
+        "状态",
+        "登记时间",
+        "备注"
+      ],
+      "missing_contract_fields": [
+        "job_id",
+        "source",
+        "company",
+        "job_title",
+        "job_family",
+        "city",
+        "salary_min",
+        "salary_max",
+        "salary_months",
+        "salary_raw",
+        "salary_year",
+        "work_year",
+        "education",
+        "skills",
+        "jd_text",
+        "company_size",
+        "publish_time",
+        "url",
+        "crawl_time"
+      ],
+      "extra_fields": [
+        "source_id",
+        "来源名称",
+        "网址",
+        "许可条款",
+        "字段对应关系",
+        "获取方式",
+        "用途",
+        "状态",
+        "登记时间",
+        "备注"
+      ],
+      "nonempty_rate": {
+        "source_id": 1.0,
+        "来源名称": 1.0,
+        "网址": 1.0,
+        "许可条款": 1.0,
+        "字段对应关系": 1.0,
+        "获取方式": 1.0,
+        "用途": 1.0,
+        "状态": 1.0,
+        "登记时间": 1.0,
+        "备注": 1.0
+      }
+    },
+    "parse_salary_md5": "475fc025db22ce647a87ba59f24f82cf",
+    "parse_salary_md5_mine": "N/A",
+    "parse_salary_identical": null,
+    "dup_files": [
+      "check_benchmark (1).py"
+    ],
+    "checkpoint_kb": 0.9,
+    "benchmark_rows": 71
+  },
+  "cui": {
+    "official_jobs_csv": {
+      "file": "official_jobs.csv",
+      "exists": true,
+      "rows": 200,
+      "columns": 12,
+      "header": [
+        "job_id",
+        "company",
+        "job_title",
+        "job_family",
+        "city",
+        "duty",
+        "requirement",
+        "skills",
+        "publish_time",
+        "url",
+        "crawl_time",
+        "raw_hash"
+      ],
+      "missing_contract_fields": [
+        "source",
+        "salary_min",
+        "salary_max",
+        "salary_months",
+        "salary_raw",
+        "salary_year",
+        "work_year",
+        "education",
+        "jd_text",
+        "company_size"
+      ],
+      "extra_fields": [
+        "duty",
+        "requirement",
+        "raw_hash"
+      ],
+      "nonempty_rate": {
+        "job_id": 1.0,
+        "company": 1.0,
+        "job_title": 1.0,
+        "job_family": 0.985,
+        "city": 1.0,
+        "duty": 1.0,
+        "requirement": 0.005,
+        "skills": 0.415,
+        "publish_time": 1.0,
+        "url": 1.0,
+        "crawl_time": 1.0,
+        "raw_hash": 1.0
+      }
+    },
+    "skill_dict_csv": {
+      "file": "skill_dict.csv",
+      "exists": true,
+      "rows": 532,
+      "columns": 2,
+      "header": [
+        "标准词",
+        "别名"
+      ],
+      "missing_contract_fields": [
+        "job_id",
+        "source",
+        "company",
+        "job_title",
+        "job_family",
+        "city",
+        "salary_min",
+        "salary_max",
+        "salary_months",
+        "salary_raw",
+        "salary_year",
+        "work_year",
+        "education",
+        "skills",
+        "jd_text",
+        "company_size",
+        "publish_time",
+        "url",
+        "crawl_time"
+      ],
+      "extra_fields": [
+        "标准词",
+        "别名"
+      ],
+      "nonempty_rate": {
+        "标准词": 1.0,
+        "别名": 1.0
+      }
+    },
+    "failures_json_size": 2,
+    "manifest_keys": [
+      "module",
+      "generated_at",
+      "total_records",
+      "fields",
+      "by_company",
+      "by_city",
+      "by_family",
+      "empty_field_rate",
+      "empty_field_count",
+      "field_empty_detail",
+      "note",
+      "failed_entries"
+    ],
+    "manifest_refs": 3,
+    "manifest_missing_refs": [
+      "career.isoftstone.com 为 JS 渲染，未探测到公开列表接口",
+      "career.yonyou.com 为 JS 渲染，未探测到公开列表接口，未登录",
+      "仅接入 R1-1 探测通过的腾讯 careers 公开 JSON 接口；其余 11 家探测结论见 docs/R1-1_入口探测表.csv。"
+    ],
+    "scenarios_flat_dir_exists": true,
+    "scenarios_docx_count": 10,
+    "scenarios_nested_duplicate": false
+  },
+  "final_assets": {
+    "r2_merged": 7782,
+    "r1_merged": 3280
+  }
+}

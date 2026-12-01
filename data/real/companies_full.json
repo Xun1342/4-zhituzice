@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "updated_at": "2026-11-26",
+    "caliber": "人均薪酬 = 支付给职工以及为职工支付的现金（合并现金流量表）÷ 期末在职员工数量合计",
+    "unit": "employees=人；revenue/cash=元；avg_pay/rev_per_head=万元；rd_ratio=小数",
+    "company_count": 12,
+    "with_avg_pay": 9,
+    "gaps": {
+      "0700.HK": "年报已取（披露易 2026-04-09 公告），雇员福利开支 130,699 百万元、员工 115,849 人；但港股为权责发生制「雇员福利开支」，与 A 股「支付给职工…现金」非同一口径，混用会系统性高估，故 avg_pay 留空，读数见 r3_companies_hk_supplement.csv",
+      "0268.HK": "年报已取（披露易 2026-04-23 公告），职工福利开支 4,273,774 千元、员工 11,294 人；口径同上不可比，avg_pay 留空，读数见 r3_companies_hk_supplement.csv"
+    }
+  },
+  "companies": [
+    {
+      "company_id": "c01",
+      "name": "腾讯控股",
+      "stock_code": "0700.HK",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "深圳",
+      "employees": 115849,
+      "revenue": 751766000000.0,
+      "cash_to_employees": "",
+      "avg_pay": "",
+      "rev_per_head": 648.92,
+      "rd_ratio": "",
+      "year": 2025,
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf",
+      "provenance": {
+        "employees": "annual_report_pdf(revenue:p8; employees:p81; eb:p209)",
+        "revenue": "annual_report_pdf(revenue:p8; employees:p81; eb:p209)",
+        "cash_to_employees": "missing(港股无此科目)",
+        "rd_ratio": "missing",
+        "avg_pay": "missing(口径不可比)",
+        "rev_per_head": "computed(revenue/employees, from supplement revenue:p8; employees:p81; eb:p209)"
+      }
+    },
+    {
+      "company_id": "c02",
+      "name": "用友网络",
+      "stock_code": "600588.SH",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "北京",
+      "employees": 19055,
+      "revenue": 9181696358,
+      "cash_to_employees": 5761174649,
+      "avg_pay": 30.23,
+      "rev_per_head": 48.19,
+      "rd_ratio": 0.3374,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-18/1225120765.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c03",
+      "name": "金蝶国际",
+      "stock_code": "0268.HK",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "深圳",
+      "employees": 11294,
+      "revenue": 7006036000.0,
+      "cash_to_employees": "",
+      "avg_pay": "",
+      "rev_per_head": 62.03,
+      "rd_ratio": "",
+      "year": 2025,
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300338.pdf",
+      "provenance": {
+        "employees": "annual_report_pdf(revenue:p18; employees:p28/p73; eb:p179)",
+        "revenue": "annual_report_pdf(revenue:p18; employees:p28/p73; eb:p179)",
+        "cash_to_employees": "missing(港股无此科目)",
+        "rd_ratio": "missing",
+        "avg_pay": "missing(口径不可比)",
+        "rev_per_head": "computed(revenue/employees, from supplement revenue:p18; employees:p28/p73; eb:p179)"
+      }
+    },
+    {
+      "company_id": "c04",
+      "name": "科大讯飞",
+      "stock_code": "002230.SZ",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "合肥",
+      "employees": 16818,
+      "revenue": 27105390547,
+      "cash_to_employees": 4518615786,
+      "avg_pay": 26.87,
+      "rev_per_head": 161.17,
+      "rd_ratio": 0.597,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c05",
+      "name": "东软集团",
+      "stock_code": "600718.SH",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "沈阳",
+      "employees": 23737,
+      "revenue": 12037690710,
+      "cash_to_employees": 4675559318,
+      "avg_pay": 19.7,
+      "rev_per_head": 50.71,
+      "rd_ratio": 0.2158,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-23/1225153302.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c06",
+      "name": "中科软",
+      "stock_code": "603927.SH",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "北京",
+      "employees": 18006,
+      "revenue": 6502633214,
+      "cash_to_employees": 3561329286,
+      "avg_pay": 19.78,
+      "rev_per_head": 36.11,
+      "rd_ratio": 0.2956,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-30/1225262795.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c07",
+      "name": "软通动力",
+      "stock_code": "301236.SZ",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "北京",
+      "employees": 91849,
+      "revenue": 35089898380,
+      "cash_to_employees": 17572780341,
+      "avg_pay": 19.13,
+      "rev_per_head": 38.2,
+      "rd_ratio": 0.0344,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-25/1225192662.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c08",
+      "name": "泛微网络",
+      "stock_code": "603039.SH",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "上海",
+      "employees": 1095,
+      "revenue": 2286847588,
+      "cash_to_employees": 513094260,
+      "avg_pay": 46.86,
+      "rev_per_head": 208.84,
+      "rd_ratio": 0.632,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-03-31/1225058585.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c09",
+      "name": "网龙",
+      "stock_code": "0777.HK",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "福州",
+      "employees": 3994,
+      "revenue": 4475000000.0,
+      "cash_to_employees": "",
+      "avg_pay": "",
+      "rev_per_head": 112.04,
+      "rd_ratio": "",
+      "year": 2025,
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800524.pdf",
+      "provenance": {
+        "employees": "annual_report_pdf(revenue:p175; employees:p120; eb:p219)",
+        "revenue": "annual_report_pdf(revenue:p175; employees:p120; eb:p219)",
+        "cash_to_employees": "missing(港股无此科目)",
+        "rd_ratio": "missing",
+        "avg_pay": "missing(口径不可比)",
+        "rev_per_head": "computed(revenue/employees, from supplement revenue:p175; employees:p120; eb:p219)"
+      }
+    },
+    {
+      "company_id": "c10",
+      "name": "新大陆",
+      "stock_code": "000997.SZ",
+      "industry": "计算机、通信和其他电子设备制造业",
+      "city_hq": "福州",
+      "employees": 6703,
+      "revenue": 7745283484,
+      "cash_to_employees": 1574217585,
+      "avg_pay": 23.49,
+      "rev_per_head": 115.55,
+      "rd_ratio": 0.5362,
+      "year": 2024,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2025-04-23/1223219416.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c11",
+      "name": "星网锐捷",
+      "stock_code": "002396.SZ",
+      "industry": "计算机、通信和其他电子设备制造业",
+      "city_hq": "福州",
+      "employees": 10304,
+      "revenue": 19156872095,
+      "cash_to_employees": 4123702154,
+      "avg_pay": 40.02,
+      "rev_per_head": 185.92,
+      "rd_ratio": 0.4663,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-03-28/1225044636.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    },
+    {
+      "company_id": "c12",
+      "name": "顶点软件",
+      "stock_code": "603383.SH",
+      "industry": "软件和信息技术服务业",
+      "city_hq": "福州",
+      "employees": 1672,
+      "revenue": 581538830,
+      "cash_to_employees": 335070355,
+      "avg_pay": 20.04,
+      "rev_per_head": 34.78,
+      "rd_ratio": 0.3517,
+      "year": 2025,
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-16/1225107714.PDF",
+      "provenance": {
+        "employees": "annual_report_pdf",
+        "revenue": "annual_report_pdf",
+        "cash_to_employees": "annual_report_pdf",
+        "rd_ratio": "annual_report_pdf",
+        "avg_pay": "computed(cash_to_employees/employees)",
+        "rev_per_head": "computed(revenue/employees)"
+      }
+    }
+  ]
+}

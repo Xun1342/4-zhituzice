@@ -1,0 +1,1787 @@
+{
+  "summary": [
+    {
+      "路径": "规则基线",
+      "预算合规率": 0.6,
+      "编制达成率": 1.0,
+      "薪资合理率": 1.0,
+      "达价率": 0.4,
+      "风险覆盖率": 0.0,
+      "依据完整度": 0.0,
+      "平均耗时毫秒": 0.0,
+      "平均步数": 0.0,
+      "重复差异度": 0.0
+    },
+    {
+      "路径": "单次提示",
+      "预算合规率": 0.0,
+      "编制达成率": 0.0,
+      "薪资合理率": 0.0,
+      "达价率": 0.0,
+      "风险覆盖率": 0.0,
+      "依据完整度": 0.0,
+      "平均耗时毫秒": 0.0,
+      "平均步数": 0.0,
+      "重复差异度": 0.0
+    },
+    {
+      "路径": "完整 Agent",
+      "预算合规率": 0.6,
+      "编制达成率": 1.0,
+      "薪资合理率": 1.0,
+      "达价率": 0.467,
+      "风险覆盖率": 0.483,
+      "依据完整度": 0.99,
+      "平均耗时毫秒": 225.7,
+      "平均步数": 4.2,
+      "重复差异度": 0.0
+    },
+    {
+      "路径": "消融-去市场数据",
+      "预算合规率": 0.4,
+      "编制达成率": 1.0,
+      "薪资合理率": 0.0,
+      "达价率": 0.567,
+      "风险覆盖率": 0.483,
+      "依据完整度": 0.906,
+      "平均耗时毫秒": 42.62,
+      "平均步数": 2.8,
+      "重复差异度": 0.0
+    },
+    {
+      "路径": "消融-去风险模型",
+      "预算合规率": 0.6,
+      "编制达成率": 1.0,
+      "薪资合理率": 1.0,
+      "达价率": 0.467,
+      "风险覆盖率": 0.0,
+      "依据完整度": 0.988,
+      "平均耗时毫秒": 44.05,
+      "平均步数": 3.4,
+      "重复差异度": 0.0
+    }
+  ],
+  "detail": {
+    "规则基线": {
+      "S1": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S2": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S3": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S4": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S5": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S6": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S7": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S8": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S9": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      },
+      "S10": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "规则基线未调用工具"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "retention",
+          "risks",
+          "salary_advice",
+          "summary"
+        ]
+      }
+    },
+    "单次提示": {
+      "S1": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S2": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S3": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S4": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S5": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S6": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S7": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S8": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S9": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      },
+      "S10": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 0.0,
+          "薪资合理率": 0.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.0,
+          "耗时毫秒": 0.0,
+          "steps": 0,
+          "degraded": 1,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "工具调用开关关闭"
+        ],
+        "steps": 0,
+        "block_keys": [
+          "budget",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "summary"
+        ]
+      }
+    },
+    "完整 Agent": {
+      "S1": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.333,
+          "依据完整度": 1.0,
+          "耗时毫秒": 1715.8,
+          "steps": 4,
+          "degraded": 4,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+          "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）",
+          "前端开发 缺市场 P50，未给留人金额",
+          "软件测试 缺市场 P50，未给留人金额"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S2": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 46.9,
+          "steps": 4,
+          "degraded": 3,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "算法工程师 样本 16.9 条低于 30 门槛（measured），报价仅参考",
+          "按留人上限削减覆盖人数",
+          "招聘已占满全部预算，留人预算为 0：按硬约束优先不投留人"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S3": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 46.5,
+          "steps": 4,
+          "degraded": 2,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "算法工程师 无同级别实测，按职级系数折算（族级参考样本 40.9 条），报价仅参考",
+          "后端开发 缺市场 P50，未给留人金额"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S4": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.5,
+          "依据完整度": 1.0,
+          "耗时毫秒": 54.8,
+          "steps": 5,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "后端开发 样本 28.0 条低于 30 门槛（coefficient），报价仅参考",
+          "软件测试 样本 15.0 条低于 30 门槛（coefficient），报价仅参考",
+          "按留人上限削减覆盖人数"
+        ],
+        "steps": 5,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S5": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 47.0,
+          "steps": 5,
+          "degraded": 0,
+          "compliant_raw": true
+        },
+        "degraded": [],
+        "steps": 5,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S6": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 51.6,
+          "steps": 4,
+          "degraded": 2,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "后端开发 无同级别实测，按职级系数折算（族级参考样本 47.0 条），报价仅参考",
+          "按留人上限削减覆盖人数"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S7": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.667,
+          "风险覆盖率": 1.0,
+          "依据完整度": 0.9,
+          "耗时毫秒": 147.4,
+          "steps": 6,
+          "degraded": 8,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "后端开发 无同级别实测，按职级系数折算（族级参考样本 36.0 条），报价仅参考",
+          "前端开发 样本 10.0 条低于 30 门槛（coefficient），报价仅参考",
+          "算法工程师 样本 15.0 条低于 30 门槛（coefficient），报价仅参考",
+          "按留人上限削减覆盖人数",
+          "后端开发 所有调薪档都越带宽上限，退到只培训",
+          "按留人上限削减覆盖人数",
+          "按留人上限削减覆盖人数",
+          "招聘已占满全部预算，留人预算为 0：按硬约束优先不投留人"
+        ],
+        "steps": 6,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S8": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 47.7,
+          "steps": 4,
+          "degraded": 2,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "按留人上限削减覆盖人数",
+          "招聘已占满全部预算，留人预算为 0：按硬约束优先不投留人"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S9": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 51.0,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "未提供各岗位族在岗人数，风险测算与留人金额无法给出",
+          "后端开发 样本 28.0 条低于 30 门槛（coefficient），报价仅参考",
+          "未提供本季度预算，只给量级参考，不判断是否超支"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S10": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 48.3,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "未提供各岗位族在岗人数，风险测算与留人金额无法给出",
+          "拉萨无该族实测样本，产品经理 只有全国锚点（P50 24.44 万），不作定价依据",
+          "产品经理 无可定价分位，改用企业带宽上限 95% 折，属假设值"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      }
+    },
+    "消融-去市场数据": {
+      "S1": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 1.0,
+          "风险覆盖率": 0.333,
+          "依据完整度": 1.0,
+          "耗时毫秒": 41.3,
+          "steps": 3,
+          "degraded": 6,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "市场数据开关关闭，后端开发 无分位",
+          "后端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "后端开发 L2 报价按本地实发校准 ×1.0602（20.9 万 → 22.2 万，n=1）",
+          "后端开发 缺市场 P50，未给留人金额",
+          "前端开发 缺市场 P50，未给留人金额",
+          "软件测试 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S2": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 1.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 36.7,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "市场数据开关关闭，算法工程师 无分位",
+          "算法工程师 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "算法工程师 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S3": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 1.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 37.7,
+          "steps": 3,
+          "degraded": 4,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "市场数据开关关闭，算法工程师 无分位",
+          "算法工程师 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "算法工程师 缺市场 P50，未给留人金额",
+          "后端开发 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S4": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.5,
+          "依据完整度": 0.857,
+          "耗时毫秒": 37.3,
+          "steps": 3,
+          "degraded": 6,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "市场数据开关关闭，后端开发 无分位",
+          "市场数据开关关闭，软件测试 无分位",
+          "后端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "软件测试 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "后端开发 缺市场 P50，未给留人金额",
+          "软件测试 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S5": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.857,
+          "耗时毫秒": 52.3,
+          "steps": 3,
+          "degraded": 6,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "市场数据开关关闭，算法工程师 无分位",
+          "市场数据开关关闭，前端开发 无分位",
+          "算法工程师 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "前端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "算法工程师 缺市场 P50，未给留人金额",
+          "前端开发 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S6": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 1.0,
+          "风险覆盖率": 1.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 42.7,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "市场数据开关关闭，后端开发 无分位",
+          "后端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "后端开发 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S7": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.667,
+          "风险覆盖率": 1.0,
+          "依据完整度": 0.6,
+          "耗时毫秒": 47.9,
+          "steps": 3,
+          "degraded": 9,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "市场数据开关关闭，后端开发 无分位",
+          "市场数据开关关闭，前端开发 无分位",
+          "市场数据开关关闭，算法工程师 无分位",
+          "后端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "前端开发 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "算法工程师 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "算法工程师 缺市场 P50，未给留人金额",
+          "后端开发 缺市场 P50，未给留人金额",
+          "前端开发 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S8": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 44.1,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "市场数据开关关闭，软件测试 无分位",
+          "软件测试 无可定价分位，改用企业带宽上限 95% 折，属假设值",
+          "软件测试 缺市场 P50，未给留人金额"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S9": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.75,
+          "耗时毫秒": 43.9,
+          "steps": 2,
+          "degraded": 5,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "市场数据开关关闭，后端开发 无分位",
+          "未提供各岗位族在岗人数，风险测算与留人金额无法给出",
+          "后端开发 无本地样本且企业未提供带宽，未计入成本，方案不完整",
+          "未提供本季度预算，只给量级参考，不判断是否超支",
+          "budget_calc 失败：items 必须是非空数组"
+        ],
+        "steps": 2,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S10": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 42.3,
+          "steps": 2,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "市场数据开关关闭，产品经理 无分位",
+          "未提供各岗位族在岗人数，风险测算与留人金额无法给出",
+          "产品经理 无可定价分位，改用企业带宽上限 95% 折，属假设值"
+        ],
+        "steps": 2,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      }
+    },
+    "消融-去风险模型": {
+      "S1": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 43.2,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+          "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S2": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 48.8,
+          "steps": 3,
+          "degraded": 2,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "算法工程师 样本 16.9 条低于 30 门槛（measured），报价仅参考"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S3": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 40.5,
+          "steps": 3,
+          "degraded": 2,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "算法工程师 无同级别实测，按职级系数折算（族级参考样本 40.9 条），报价仅参考"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S4": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 45.8,
+          "steps": 4,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "后端开发 样本 28.0 条低于 30 门槛（coefficient），报价仅参考",
+          "软件测试 样本 15.0 条低于 30 门槛（coefficient），报价仅参考"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S5": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 41.8,
+          "steps": 4,
+          "degraded": 1,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭"
+        ],
+        "steps": 4,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S6": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 44.8,
+          "steps": 3,
+          "degraded": 2,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "后端开发 无同级别实测，按职级系数折算（族级参考样本 47.0 条），报价仅参考"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S7": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.667,
+          "风险覆盖率": 0.0,
+          "依据完整度": 0.875,
+          "耗时毫秒": 42.5,
+          "steps": 5,
+          "degraded": 4,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "后端开发 无同级别实测，按职级系数折算（族级参考样本 36.0 条），报价仅参考",
+          "前端开发 样本 10.0 条低于 30 门槛（coefficient），报价仅参考",
+          "算法工程师 样本 15.0 条低于 30 门槛（coefficient），报价仅参考"
+        ],
+        "steps": 5,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S8": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 1.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 43.8,
+          "steps": 3,
+          "degraded": 1,
+          "compliant_raw": false
+        },
+        "degraded": [
+          "风险模型开关关闭"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S9": {
+        "metrics": {
+          "预算合规率": 0.0,
+          "编制达成率": 1.0,
+          "薪资合理率": 1.0,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 44.4,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": null
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "后端开发 样本 28.0 条低于 30 门槛（coefficient），报价仅参考",
+          "未提供本季度预算，只给量级参考，不判断是否超支"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      },
+      "S10": {
+        "metrics": {
+          "预算合规率": 1.0,
+          "编制达成率": 1.0,
+          "薪资合理率": null,
+          "达价率": 0.0,
+          "风险覆盖率": 0.0,
+          "依据完整度": 1.0,
+          "耗时毫秒": 44.9,
+          "steps": 3,
+          "degraded": 3,
+          "compliant_raw": true
+        },
+        "degraded": [
+          "风险模型开关关闭",
+          "拉萨无该族实测样本，产品经理 只有全国锚点（P50 24.44 万），不作定价依据",
+          "产品经理 无可定价分位，改用企业带宽上限 95% 折，属假设值"
+        ],
+        "steps": 3,
+        "block_keys": [
+          "budget",
+          "competitor",
+          "compliance",
+          "evidence",
+          "execution",
+          "hiring_plan",
+          "memo",
+          "retention",
+          "risks",
+          "roster",
+          "salary_advice",
+          "script",
+          "strategy",
+          "summary",
+          "survey"
+        ]
+      }
+    }
+  }
+}

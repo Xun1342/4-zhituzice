@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "updated_at": "2026-11-26",
+  "unit": "元/年",
+  "caliber": "城镇单位就业人员年平均工资（税前工资总额/平均人数）",
+  "note": "国家统计局 data.stats.gov.cn easyquery 接口返回 403，改由省统计局年度公告页逐表解析，来源仍为 A 级官方"
+ },
+ "rows": [
+  {
+   "region": "福建省",
+   "industry": "信息传输、软件和信息技术服务业",
+   "unit_type": "城镇非私营单位",
+   "year": 2024,
+   "avg_wage": 167438,
+   "growth_rate": 1.2,
+   "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm",
+   "source_grade": "A/官方"
+  },
+  {
+   "region": "福建省",
+   "industry": "信息传输、软件和信息技术服务业",
+   "unit_type": "城镇私营单位",
+   "year": 2024,
+   "avg_wage": 103295,
+   "growth_rate": -7.2,
+   "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm",
+   "source_grade": "A/官方"
+  },
+  {
+   "region": "福建省",
+   "industry": "信息传输、软件和信息技术服务业",
+   "unit_type": "城镇非私营单位",
+   "year": 2025,
+   "avg_wage": 176094,
+   "growth_rate": 5.2,
+   "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm",
+   "source_grade": "A/官方"
+  },
+  {
+   "region": "福建省",
+   "industry": "信息传输、软件和信息技术服务业",
+   "unit_type": "城镇私营单位",
+   "year": 2025,
+   "avg_wage": 104740,
+   "growth_rate": 1.4,
+   "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm",
+   "source_grade": "A/官方"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "base_rows": 689,
+  "netease_rows": 2591,
+  "merged_rows": 3280,
+  "duplicates_removed": 0,
+  "dropped_empty_city": 0,
+  "companies": {
+    "网易": 2591,
+    "腾讯": 685,
+    "泛微": 4
+  },
+  "company_count": 3,
+  "families": {
+    "产品运营": 1050,
+    "其他": 868,
+    "设计": 500,
+    "后端": 256,
+    "算法": 202,
+    "前端": 201,
+    "测试运维": 135,
+    "数据": 68
+  },
+  "skill_coverage": 0.7762,
+  "jd_len_median": 397.0,
+  "city_count": 24
+}

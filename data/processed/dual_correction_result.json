@@ -1,0 +1,305 @@
+{
+ "as_of_date": "2026-11-24",
+ "time_weight_config": {
+  "2026": 1.0,
+  "2025": 0.9,
+  "2024": 0.75,
+  "2023": 0.6,
+  "2022": 0.5,
+  "2021": 0.35,
+  "2020": 0.35
+ },
+ "time_weight_old": 0.25,
+ "time_weight_unknown": 0.5,
+ "min_n_eff": 30,
+ "fu_jian_cities": [
+  "三明",
+  "南平",
+  "厦门",
+  "宁德",
+  "泉州",
+  "漳州",
+  "福州",
+  "莆田",
+  "龙岩"
+ ],
+ "peer_cities": [
+  "三明",
+  "中山",
+  "临沂",
+  "乌鲁木齐",
+  "兰州",
+  "南宁",
+  "南平",
+  "南昌",
+  "南通",
+  "厦门",
+  "台州",
+  "呼和浩特",
+  "哈尔滨",
+  "嘉兴",
+  "太原",
+  "宁德",
+  "宜昌",
+  "常州",
+  "徐州",
+  "惠州",
+  "无锡",
+  "汕头",
+  "泉州",
+  "洛阳",
+  "海口",
+  "温州",
+  "湛江",
+  "漳州",
+  "潍坊",
+  "烟台",
+  "珠海",
+  "石家庄",
+  "福州",
+  "绍兴",
+  "芜湖",
+  "莆田",
+  "襄阳",
+  "西宁",
+  "贵阳",
+  "赣州",
+  "金华",
+  "银川",
+  "长春",
+  "龙岩"
+ ],
+ "results": {
+  "后端": {
+   "city": "福州",
+   "family": "后端",
+   "layer": "L1_city",
+   "n": 30,
+   "n_eff": 30.0,
+   "weighted": true,
+   "p25": 10.2,
+   "p50": 16.2,
+   "p75": 27.0,
+   "p25_unweighted": 10.2,
+   "p50_unweighted": 16.2,
+   "p75_unweighted": 27.0,
+   "time_mix": {
+    "inferred": 30
+   },
+   "year_mix": {
+    "2026": 30
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 30,
+     "n_eff_unweighted": 30.0,
+     "n_eff_weighted": 30.0,
+     "pass": true
+    }
+   ]
+  },
+  "前端": {
+   "city": "福州",
+   "family": "前端",
+   "layer": "L1_city",
+   "n": 34,
+   "n_eff": 34.0,
+   "weighted": true,
+   "p25": 12.77,
+   "p50": 15.0,
+   "p75": 18.3,
+   "p25_unweighted": 12.77,
+   "p50_unweighted": 15.0,
+   "p75_unweighted": 18.3,
+   "time_mix": {
+    "inferred": 34
+   },
+   "year_mix": {
+    "2026": 34
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 34,
+     "n_eff_unweighted": 34.0,
+     "n_eff_weighted": 34.0,
+     "pass": true
+    }
+   ]
+  },
+  "算法": {
+   "city": "福州",
+   "family": "算法",
+   "layer": "L1_city",
+   "n": 41,
+   "n_eff": 41.0,
+   "weighted": true,
+   "p25": 23.36,
+   "p50": 35.62,
+   "p75": 62.75,
+   "p25_unweighted": 23.36,
+   "p50_unweighted": 35.62,
+   "p75_unweighted": 62.75,
+   "time_mix": {
+    "inferred": 41
+   },
+   "year_mix": {
+    "2026": 41
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 41,
+     "n_eff_unweighted": 41.0,
+     "n_eff_weighted": 41.0,
+     "pass": true
+    }
+   ]
+  },
+  "数据": {
+   "city": "福州",
+   "family": "数据",
+   "layer": "L1_city",
+   "n": 40,
+   "n_eff": 39.4,
+   "weighted": true,
+   "p25": 14.3,
+   "p50": 21.94,
+   "p75": 35.14,
+   "p25_unweighted": 14.3,
+   "p50_unweighted": 21.45,
+   "p75_unweighted": 35.0,
+   "time_mix": {
+    "actual": 1,
+    "inferred": 39
+   },
+   "year_mix": {
+    "2019": 1,
+    "2026": 39
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 40,
+     "n_eff_unweighted": 40.0,
+     "n_eff_weighted": 39.4,
+     "pass": true
+    }
+   ]
+  },
+  "测试运维": {
+   "city": "福州",
+   "family": "测试运维",
+   "layer": "L1_city",
+   "n": 80,
+   "n_eff": 79.4,
+   "weighted": true,
+   "p25": 13.45,
+   "p50": 18.35,
+   "p75": 27.06,
+   "p25_unweighted": 13.2,
+   "p50_unweighted": 18.2,
+   "p75_unweighted": 27.0,
+   "time_mix": {
+    "actual": 2,
+    "inferred": 78
+   },
+   "year_mix": {
+    "2019": 1,
+    "2026": 79
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 80,
+     "n_eff_unweighted": 80.0,
+     "n_eff_weighted": 79.4,
+     "pass": true
+    }
+   ]
+  },
+  "产品运营": {
+   "city": "福州",
+   "family": "产品运营",
+   "layer": "L1_city",
+   "n": 38,
+   "n_eff": 37.4,
+   "weighted": true,
+   "p25": 18.67,
+   "p50": 24.75,
+   "p75": 40.12,
+   "p25_unweighted": 19.07,
+   "p50_unweighted": 24.0,
+   "p75_unweighted": 39.0,
+   "time_mix": {
+    "actual": 1,
+    "inferred": 37
+   },
+   "year_mix": {
+    "2019": 1,
+    "2026": 37
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 38,
+     "n_eff_unweighted": 38.0,
+     "n_eff_weighted": 37.4,
+     "pass": true
+    }
+   ]
+  },
+  "设计": {
+   "city": "福州",
+   "family": "设计",
+   "layer": "L1_city",
+   "n": 31,
+   "n_eff": 31.0,
+   "weighted": true,
+   "p25": 9.45,
+   "p50": 13.4,
+   "p75": 30.62,
+   "p25_unweighted": 9.45,
+   "p50_unweighted": 13.4,
+   "p75_unweighted": 30.62,
+   "time_mix": {
+    "inferred": 31
+   },
+   "year_mix": {
+    "2026": 31
+   },
+   "pass": true,
+   "trace": [
+    {
+     "layer": "L1_city",
+     "n": 31,
+     "n_eff_unweighted": 31.0,
+     "n_eff_weighted": 31.0,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "nation_it": {
+  "n": 3013,
+  "unweighted": {
+   "p25": 7.8,
+   "p50": 12.0,
+   "p75": 22.5,
+   "n_eff": 3013.0
+  },
+  "weighted": {
+   "p25": 9.6,
+   "p50": 18.2,
+   "p75": 33.0,
+   "n_eff": 2104.3
+  }
+ }
+}

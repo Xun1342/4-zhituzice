@@ -1,0 +1,162 @@
+{
+  "generated_for": "R3 韩尔洋 数据工程交接",
+  "r1_official": {
+    "rows": 3280,
+    "fill_rate": {
+      "job_id": 1.0,
+      "source": 1.0,
+      "company": 1.0,
+      "job_title": 1.0,
+      "job_family": 1.0,
+      "city": 1.0,
+      "salary_min": 0.0,
+      "salary_max": 0.0,
+      "salary_months": 0.0,
+      "salary_raw": 0.0,
+      "salary_year": 0.0,
+      "work_year": 0.7899,
+      "education": 0.7899,
+      "skills": 0.7762,
+      "jd_text": 1.0,
+      "company_size": 0.0,
+      "publish_time": 0.9988,
+      "url": 0.2101,
+      "crawl_time": 1.0
+    },
+    "companies": {
+      "网易": 2591,
+      "腾讯": 685,
+      "泛微": 4
+    },
+    "cities": 24,
+    "families": {
+      "产品运营": 1050,
+      "其他": 868,
+      "设计": 500,
+      "后端": 256,
+      "算法": 202,
+      "前端": 201,
+      "测试运维": 135,
+      "数据": 68
+    },
+    "jd_len_median": 397.0,
+    "salary_available": false
+  },
+  "r2_platform": {
+    "rows": 7782,
+    "fill_rate": {
+      "job_id": 1.0,
+      "source": 1.0,
+      "company": 1.0,
+      "job_title": 1.0,
+      "job_family": 1.0,
+      "city": 1.0,
+      "salary_min": 0.9534,
+      "salary_max": 0.9534,
+      "salary_months": 0.9534,
+      "salary_raw": 0.9997,
+      "salary_year": 0.9534,
+      "work_year": 0.2298,
+      "education": 0.8602,
+      "skills": 0.4329,
+      "jd_text": 0.9996,
+      "company_size": 0.0004,
+      "publish_time": 0.331,
+      "url": 0.7702,
+      "crawl_time": 1.0
+    },
+    "by_source": {
+      "sz_opendata": {
+        "rows": 5206,
+        "quantiles": [
+          7.2,
+          9.0,
+          13.02
+        ],
+        "salary_rate": 0.9971
+      },
+      "zhilian_tianchi": {
+        "rows": 1788,
+        "quantiles": [
+          6.0,
+          8.4,
+          12.6
+        ],
+        "salary_rate": 0.9989
+      },
+      "nowcoder_school": {
+        "rows": 788,
+        "quantiles": [
+          21.7,
+          31.5,
+          40.0
+        ],
+        "salary_rate": 0.5609
+      }
+    },
+    "distinct_companies_disclosed": 2184,
+    "cities": 71,
+    "families": {
+      "其他": 4966,
+      "测试运维": 705,
+      "产品运营": 458,
+      "前端": 425,
+      "后端": 422,
+      "数据": 382,
+      "设计": 213,
+      "算法": 211
+    },
+    "jd_len_median": 204
+  },
+  "zhilian_it_2019": {
+    "rows": 1968,
+    "quantiles": [
+      6.0,
+      8.4,
+      12.6
+    ],
+    "note": "2017-2019 历史样本，仅作历史对照"
+  },
+  "r2_it_only": {
+    "rows": 2816,
+    "quantiles": [
+      7.2,
+      10.8,
+      18.8
+    ],
+    "by_source": {
+      "sz_opendata": {
+        "rows": 240,
+        "quantiles": [
+          8.49,
+          15.0,
+          24.0
+        ]
+      },
+      "zhilian_tianchi": {
+        "rows": 1788,
+        "quantiles": [
+          6.0,
+          8.4,
+          12.6
+        ]
+      },
+      "nowcoder_school": {
+        "rows": 788,
+        "quantiles": [
+          21.7,
+          31.5,
+          40.0
+        ]
+      }
+    },
+    "note": "只保留 IT 七族，剔除深圳全行业“其他”岗位后的正确 IT 口径"
+  },
+  "caveats": [
+    "R1 无薪资字段：企业官网按契约全空，做薪资分位只能用 R2",
+    "R2 中 zhilian_tianchi 为 2019 年数据，与 2025 年样本必须分层统计",
+    "R2 有 1,788 条 company 为“未披露”（智联脱敏），企业维度分析只用 disclosed 部分",
+    "R1 只覆盖 3 家企业（网易/腾讯/泛微），企业覆盖面窄",
+    "深圳开放数据 5,206 条按国家职业分类大典归类，'其他' 占比高"
+  ]
+}

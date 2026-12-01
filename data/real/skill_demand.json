@@ -1,0 +1,856 @@
+{
+ "后端": [
+  {
+   "skill": "Java",
+   "count": 186
+  },
+  {
+   "skill": "C++",
+   "count": 139
+  },
+  {
+   "skill": "Python",
+   "count": 137
+  },
+  {
+   "skill": "SQL",
+   "count": 91
+  },
+  {
+   "skill": "Linux",
+   "count": 80
+  },
+  {
+   "skill": "MySQL",
+   "count": 64
+  },
+  {
+   "skill": "Go",
+   "count": 58
+  },
+  {
+   "skill": "沟通能力",
+   "count": 41
+  },
+  {
+   "skill": "Redis",
+   "count": 34
+  },
+  {
+   "skill": "Spring",
+   "count": 27
+  },
+  {
+   "skill": "Kafka",
+   "count": 21
+  },
+  {
+   "skill": "HTML",
+   "count": 20
+  },
+  {
+   "skill": "Docker",
+   "count": 18
+  },
+  {
+   "skill": "需求分析",
+   "count": 18
+  },
+  {
+   "skill": "分布式",
+   "count": 15
+  },
+  {
+   "skill": "数据分析",
+   "count": 15
+  },
+  {
+   "skill": "PyTorch",
+   "count": 14
+  },
+  {
+   "skill": "Oracle",
+   "count": 14
+  },
+  {
+   "skill": "JavaScript",
+   "count": 13
+  },
+  {
+   "skill": "大数据",
+   "count": 13
+  },
+  {
+   "skill": "大模型",
+   "count": 11
+  },
+  {
+   "skill": "Kubernetes",
+   "count": 10
+  },
+  {
+   "skill": "MyBatis",
+   "count": 9
+  },
+  {
+   "skill": "Excel",
+   "count": 9
+  },
+  {
+   "skill": "CSS",
+   "count": 8
+  },
+  {
+   "skill": "Agent",
+   "count": 8
+  },
+  {
+   "skill": "存储系统",
+   "count": 8
+  },
+  {
+   "skill": "强化学习",
+   "count": 8
+  },
+  {
+   "skill": "多模态",
+   "count": 8
+  },
+  {
+   "skill": "Spark",
+   "count": 8
+  }
+ ],
+ "前端": [
+  {
+   "skill": "Java",
+   "count": 37
+  },
+  {
+   "skill": "HTML",
+   "count": 24
+  },
+  {
+   "skill": "React",
+   "count": 23
+  },
+  {
+   "skill": "Vue",
+   "count": 19
+  },
+  {
+   "skill": "C++",
+   "count": 19
+  },
+  {
+   "skill": "CSS",
+   "count": 16
+  },
+  {
+   "skill": "JavaScript",
+   "count": 14
+  },
+  {
+   "skill": "Python",
+   "count": 13
+  },
+  {
+   "skill": "Go",
+   "count": 9
+  },
+  {
+   "skill": "沟通能力",
+   "count": 6
+  },
+  {
+   "skill": "TypeScript",
+   "count": 5
+  },
+  {
+   "skill": "SQL",
+   "count": 3
+  },
+  {
+   "skill": "Unity",
+   "count": 2
+  },
+  {
+   "skill": "C#",
+   "count": 2
+  },
+  {
+   "skill": "Git",
+   "count": 2
+  },
+  {
+   "skill": "Android",
+   "count": 2
+  },
+  {
+   "skill": "iOS",
+   "count": 2
+  },
+  {
+   "skill": "前端开发",
+   "count": 2
+  },
+  {
+   "skill": "Photoshop",
+   "count": 2
+  },
+  {
+   "skill": "交互设计",
+   "count": 2
+  },
+  {
+   "skill": "自动化测试",
+   "count": 1
+  },
+  {
+   "skill": "Agent",
+   "count": 1
+  },
+  {
+   "skill": "测试框架",
+   "count": 1
+  },
+  {
+   "skill": "Flutter",
+   "count": 1
+  },
+  {
+   "skill": "多模态",
+   "count": 1
+  },
+  {
+   "skill": "大模型",
+   "count": 1
+  },
+  {
+   "skill": "Spring",
+   "count": 1
+  },
+  {
+   "skill": "MySQL",
+   "count": 1
+  },
+  {
+   "skill": "SpringBoot",
+   "count": 1
+  },
+  {
+   "skill": "单元测试",
+   "count": 1
+  }
+ ],
+ "算法": [
+  {
+   "skill": "Python",
+   "count": 117
+  },
+  {
+   "skill": "C++",
+   "count": 94
+  },
+  {
+   "skill": "PyTorch",
+   "count": 64
+  },
+  {
+   "skill": "Java",
+   "count": 47
+  },
+  {
+   "skill": "TensorFlow",
+   "count": 43
+  },
+  {
+   "skill": "Linux",
+   "count": 37
+  },
+  {
+   "skill": "大模型",
+   "count": 35
+  },
+  {
+   "skill": "多模态",
+   "count": 22
+  },
+  {
+   "skill": "Agent",
+   "count": 21
+  },
+  {
+   "skill": "机器学习",
+   "count": 20
+  },
+  {
+   "skill": "模型训练",
+   "count": 19
+  },
+  {
+   "skill": "强化学习",
+   "count": 14
+  },
+  {
+   "skill": "深度学习",
+   "count": 14
+  },
+  {
+   "skill": "Go",
+   "count": 13
+  },
+  {
+   "skill": "SQL",
+   "count": 13
+  },
+  {
+   "skill": "自然语言处理",
+   "count": 9
+  },
+  {
+   "skill": "Spark",
+   "count": 8
+  },
+  {
+   "skill": "Hive",
+   "count": 8
+  },
+  {
+   "skill": "MySQL",
+   "count": 7
+  },
+  {
+   "skill": "AIGC",
+   "count": 6
+  },
+  {
+   "skill": "监督微调",
+   "count": 5
+  },
+  {
+   "skill": "分布式",
+   "count": 4
+  },
+  {
+   "skill": "Hadoop",
+   "count": 4
+  },
+  {
+   "skill": "数据挖掘",
+   "count": 4
+  },
+  {
+   "skill": "推荐系统",
+   "count": 4
+  },
+  {
+   "skill": "沟通能力",
+   "count": 4
+  },
+  {
+   "skill": "数据分析",
+   "count": 4
+  },
+  {
+   "skill": "React",
+   "count": 3
+  },
+  {
+   "skill": "Docker",
+   "count": 3
+  },
+  {
+   "skill": "模型部署",
+   "count": 3
+  }
+ ],
+ "数据": [
+  {
+   "skill": "数据分析",
+   "count": 208
+  },
+  {
+   "skill": "Excel",
+   "count": 133
+  },
+  {
+   "skill": "SQL",
+   "count": 100
+  },
+  {
+   "skill": "沟通能力",
+   "count": 85
+  },
+  {
+   "skill": "Python",
+   "count": 63
+  },
+  {
+   "skill": "数据挖掘",
+   "count": 48
+  },
+  {
+   "skill": "大数据",
+   "count": 32
+  },
+  {
+   "skill": "Hive",
+   "count": 26
+  },
+  {
+   "skill": "Spark",
+   "count": 24
+  },
+  {
+   "skill": "Hadoop",
+   "count": 20
+  },
+  {
+   "skill": "Java",
+   "count": 19
+  },
+  {
+   "skill": "Flink",
+   "count": 16
+  },
+  {
+   "skill": "MySQL",
+   "count": 13
+  },
+  {
+   "skill": "数据建模",
+   "count": 13
+  },
+  {
+   "skill": "需求分析",
+   "count": 12
+  },
+  {
+   "skill": "Tableau",
+   "count": 12
+  },
+  {
+   "skill": "指标体系",
+   "count": 12
+  },
+  {
+   "skill": "产品设计",
+   "count": 11
+  },
+  {
+   "skill": "Go",
+   "count": 10
+  },
+  {
+   "skill": "产品经理",
+   "count": 10
+  },
+  {
+   "skill": "数据清洗",
+   "count": 10
+  },
+  {
+   "skill": "敏捷",
+   "count": 10
+  },
+  {
+   "skill": "Linux",
+   "count": 9
+  },
+  {
+   "skill": "项目管理",
+   "count": 9
+  },
+  {
+   "skill": "广告",
+   "count": 9
+  },
+  {
+   "skill": "报表开发",
+   "count": 8
+  },
+  {
+   "skill": "数据仓库",
+   "count": 8
+  },
+  {
+   "skill": "数据驱动",
+   "count": 7
+  },
+  {
+   "skill": "产品运营",
+   "count": 7
+  },
+  {
+   "skill": "HTTP",
+   "count": 6
+  }
+ ],
+ "测试运维": [
+  {
+   "skill": "沟通能力",
+   "count": 159
+  },
+  {
+   "skill": "Linux",
+   "count": 120
+  },
+  {
+   "skill": "Python",
+   "count": 119
+  },
+  {
+   "skill": "SQL",
+   "count": 82
+  },
+  {
+   "skill": "Java",
+   "count": 76
+  },
+  {
+   "skill": "软件测试",
+   "count": 70
+  },
+  {
+   "skill": "C++",
+   "count": 60
+  },
+  {
+   "skill": "MySQL",
+   "count": 44
+  },
+  {
+   "skill": "Oracle",
+   "count": 42
+  },
+  {
+   "skill": "性能测试",
+   "count": 38
+  },
+  {
+   "skill": "自动化测试",
+   "count": 31
+  },
+  {
+   "skill": "Go",
+   "count": 30
+  },
+  {
+   "skill": "需求分析",
+   "count": 24
+  },
+  {
+   "skill": "项目管理",
+   "count": 19
+  },
+  {
+   "skill": "数据分析",
+   "count": 14
+  },
+  {
+   "skill": "Excel",
+   "count": 13
+  },
+  {
+   "skill": "Shell",
+   "count": 13
+  },
+  {
+   "skill": "测试用例设计",
+   "count": 11
+  },
+  {
+   "skill": "TCP/IP",
+   "count": 11
+  },
+  {
+   "skill": "JavaScript",
+   "count": 11
+  },
+  {
+   "skill": "Docker",
+   "count": 9
+  },
+  {
+   "skill": "Kubernetes",
+   "count": 9
+  },
+  {
+   "skill": "TensorFlow",
+   "count": 9
+  },
+  {
+   "skill": "C#",
+   "count": 9
+  },
+  {
+   "skill": "Kafka",
+   "count": 8
+  },
+  {
+   "skill": "回归测试",
+   "count": 8
+  },
+  {
+   "skill": "PyTorch",
+   "count": 8
+  },
+  {
+   "skill": "Hadoop",
+   "count": 8
+  },
+  {
+   "skill": "缺陷管理",
+   "count": 8
+  },
+  {
+   "skill": "敏捷",
+   "count": 8
+  }
+ ],
+ "产品运营": [
+  {
+   "skill": "沟通能力",
+   "count": 120
+  },
+  {
+   "skill": "数据分析",
+   "count": 116
+  },
+  {
+   "skill": "产品设计",
+   "count": 83
+  },
+  {
+   "skill": "产品经理",
+   "count": 83
+  },
+  {
+   "skill": "产品运营",
+   "count": 78
+  },
+  {
+   "skill": "需求分析",
+   "count": 71
+  },
+  {
+   "skill": "Axure",
+   "count": 49
+  },
+  {
+   "skill": "项目管理",
+   "count": 44
+  },
+  {
+   "skill": "原型设计",
+   "count": 39
+  },
+  {
+   "skill": "竞品分析",
+   "count": 37
+  },
+  {
+   "skill": "PRD",
+   "count": 36
+  },
+  {
+   "skill": "广告",
+   "count": 23
+  },
+  {
+   "skill": "Excel",
+   "count": 23
+  },
+  {
+   "skill": "交互设计",
+   "count": 22
+  },
+  {
+   "skill": "SQL",
+   "count": 17
+  },
+  {
+   "skill": "产品策划",
+   "count": 17
+  },
+  {
+   "skill": "大模型",
+   "count": 16
+  },
+  {
+   "skill": "用户研究",
+   "count": 15
+  },
+  {
+   "skill": "敏捷",
+   "count": 15
+  },
+  {
+   "skill": "Python",
+   "count": 14
+  },
+  {
+   "skill": "Agent",
+   "count": 12
+  },
+  {
+   "skill": "跨团队协作",
+   "count": 11
+  },
+  {
+   "skill": "支付",
+   "count": 10
+  },
+  {
+   "skill": "大数据",
+   "count": 8
+  },
+  {
+   "skill": "小程序",
+   "count": 8
+  },
+  {
+   "skill": "原型图",
+   "count": 8
+  },
+  {
+   "skill": "数据驱动",
+   "count": 7
+  },
+  {
+   "skill": "Photoshop",
+   "count": 6
+  },
+  {
+   "skill": "AIGC",
+   "count": 5
+  },
+  {
+   "skill": "RAG",
+   "count": 5
+  }
+ ],
+ "设计": [
+  {
+   "skill": "Photoshop",
+   "count": 69
+  },
+  {
+   "skill": "广告",
+   "count": 63
+  },
+  {
+   "skill": "视觉设计",
+   "count": 55
+  },
+  {
+   "skill": "沟通能力",
+   "count": 46
+  },
+  {
+   "skill": "UI设计",
+   "count": 20
+  },
+  {
+   "skill": "H5",
+   "count": 20
+  },
+  {
+   "skill": "产品设计",
+   "count": 13
+  },
+  {
+   "skill": "Sketch",
+   "count": 13
+  },
+  {
+   "skill": "交互设计",
+   "count": 12
+  },
+  {
+   "skill": "设计规范",
+   "count": 12
+  },
+  {
+   "skill": "Go",
+   "count": 7
+  },
+  {
+   "skill": "HTML",
+   "count": 6
+  },
+  {
+   "skill": "CSS",
+   "count": 6
+  },
+  {
+   "skill": "小程序",
+   "count": 5
+  },
+  {
+   "skill": "敏捷",
+   "count": 5
+  },
+  {
+   "skill": "需求分析",
+   "count": 4
+  },
+  {
+   "skill": "HTTP",
+   "count": 4
+  },
+  {
+   "skill": "前端开发",
+   "count": 3
+  },
+  {
+   "skill": "Axure",
+   "count": 3
+  },
+  {
+   "skill": "原型设计",
+   "count": 3
+  },
+  {
+   "skill": "产品经理",
+   "count": 3
+  },
+  {
+   "skill": "用户研究",
+   "count": 3
+  },
+  {
+   "skill": "用户体验设计",
+   "count": 2
+  },
+  {
+   "skill": "动效设计",
+   "count": 2
+  },
+  {
+   "skill": "大数据",
+   "count": 2
+  },
+  {
+   "skill": "Android",
+   "count": 2
+  },
+  {
+   "skill": "iOS",
+   "count": 2
+  },
+  {
+   "skill": "Excel",
+   "count": 2
+  },
+  {
+   "skill": "插画设计",
+   "count": 2
+  },
+  {
+   "skill": "JavaScript",
+   "count": 2
+  }
+ ]
+}

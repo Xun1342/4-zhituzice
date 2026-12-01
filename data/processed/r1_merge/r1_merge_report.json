@@ -1,0 +1,99 @@
+{
+ "official_jobs": {
+  "her_rows": 200,
+  "my_rows": 590,
+  "her_companies": [
+   "腾讯"
+  ],
+  "my_companies": [
+   "泛微",
+   "腾讯"
+  ],
+  "job_id_overlap": 0.505,
+  "url_overlap": 0.505,
+  "her_only_ids": 99,
+  "her_only_urls": 99,
+  "her_requirement_empty": 199,
+  "my_requirement_empty": 4,
+  "verdict": "按 url 仍有 99 条她独有，需并表"
+ },
+ "skill_dict": {
+  "her_pairs": 532,
+  "my_std_words": 137,
+  "merged_rows": 200,
+  "aliases_absorbed": 409,
+  "her_only_std_added": 63
+ },
+ "scenarios": [
+  {
+   "case": "S1",
+   "her_chars": 391,
+   "my_chars": 513,
+   "similarity": 0.159,
+   "keep": "助手版"
+  },
+  {
+   "case": "S2",
+   "her_chars": 352,
+   "my_chars": 493,
+   "similarity": 0.142,
+   "keep": "助手版"
+  },
+  {
+   "case": "S3",
+   "her_chars": 388,
+   "my_chars": 509,
+   "similarity": 0.129,
+   "keep": "助手版"
+  },
+  {
+   "case": "S4",
+   "her_chars": 417,
+   "my_chars": 519,
+   "similarity": 0.096,
+   "keep": "助手版"
+  },
+  {
+   "case": "S5",
+   "her_chars": 343,
+   "my_chars": 518,
+   "similarity": 0.091,
+   "keep": "助手版"
+  },
+  {
+   "case": "S6",
+   "her_chars": 278,
+   "my_chars": 494,
+   "similarity": 0.091,
+   "keep": "助手版"
+  },
+  {
+   "case": "S7",
+   "her_chars": 329,
+   "my_chars": 545,
+   "similarity": 0.153,
+   "keep": "助手版"
+  },
+  {
+   "case": "S8",
+   "her_chars": 344,
+   "my_chars": 490,
+   "similarity": 0.153,
+   "keep": "助手版"
+  },
+  {
+   "case": "S9",
+   "her_chars": 347,
+   "my_chars": 455,
+   "similarity": 0.137,
+   "keep": "助手版"
+  },
+  {
+   "case": "S10",
+   "her_chars": 423,
+   "my_chars": 447,
+   "similarity": 0.129,
+   "keep": "助手版"
+  }
+ ]
+}

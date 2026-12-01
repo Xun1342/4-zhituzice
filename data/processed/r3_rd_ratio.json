@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "method": "披露比例 vs 人数/员工数 双路互校",
+  "caliber": "rd_ratio = 研发人员数量 ÷ 在职员工数量合计（与人均薪酬同分母）"
+ },
+ "companies": {
+  "600588": {
+   "name": "用友",
+   "pdf": "600588_2025.pdf",
+   "rd_people": 6429,
+   "rd_pct_disclosed": 0.337,
+   "employees_used": 19055,
+   "rd_pct_calc": 0.3374,
+   "locator_people": "p29",
+   "locator_pct": "p29",
+   "diff_pp": 0.04,
+   "conflict": false
+  },
+  "600718": {
+   "name": "东软",
+   "pdf": "600718_2025.pdf",
+   "rd_people": 5122,
+   "rd_pct_disclosed": 0.2158,
+   "employees_used": 23737,
+   "rd_pct_calc": 0.2158,
+   "locator_people": "p29",
+   "locator_pct": "p29",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "603927": {
+   "name": "中科软",
+   "pdf": "603927_2025.pdf",
+   "rd_people": 5322,
+   "rd_pct_disclosed": 0.2956,
+   "employees_used": 18006,
+   "rd_pct_calc": 0.2956,
+   "locator_people": "p33",
+   "locator_pct": "p33",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "603039": {
+   "name": "泛微",
+   "pdf": "603039_2025.pdf",
+   "rd_people": 692,
+   "rd_pct_disclosed": 0.632,
+   "employees_used": 1095,
+   "rd_pct_calc": 0.632,
+   "locator_people": "p36",
+   "locator_pct": "p36",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "002230": {
+   "name": "科大讯飞",
+   "pdf": "002230_2025.pdf",
+   "rd_people": 10040,
+   "rd_pct_disclosed": 0.597,
+   "employees_used": 16818,
+   "rd_pct_calc": 0.597,
+   "locator_people": "p46",
+   "locator_pct": "p46",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "301236": {
+   "name": "软通",
+   "pdf": "301236_2025.pdf",
+   "rd_people": 3161,
+   "rd_pct_disclosed": 0.0344,
+   "employees_used": 91849,
+   "rd_pct_calc": 0.0344,
+   "locator_people": "p52",
+   "locator_pct": "p52",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "000997": {
+   "name": "新大陆",
+   "pdf": "000997_2025.pdf",
+   "rd_people": 3594,
+   "rd_pct_disclosed": 0.5772999999999999,
+   "employees_used": 6703,
+   "rd_pct_calc": 0.5362,
+   "locator_people": "p28",
+   "locator_pct": "p28",
+   "diff_pp": 4.11,
+   "conflict": true,
+   "implied_denominator": 6226,
+   "note": "披露比例 57.73% 反推分母 6226 人，与在职员工合计 6703 人不同；两个分母并存，人均薪酬仍用 6703（合并报表口径）"
+  },
+  "002396": {
+   "name": "星网锐捷",
+   "pdf": "002396_2025.pdf",
+   "rd_people": 4805,
+   "rd_pct_disclosed": 0.46630000000000005,
+   "employees_used": 10304,
+   "rd_pct_calc": 0.4663,
+   "locator_people": "p22",
+   "locator_pct": "p22",
+   "diff_pp": 0.0,
+   "conflict": false
+  },
+  "603383": {
+   "name": "顶点",
+   "pdf": "603383_2025.pdf",
+   "rd_people": 588,
+   "rd_pct_disclosed": 0.3517,
+   "employees_used": 1672,
+   "rd_pct_calc": 0.3517,
+   "locator_people": "p19",
+   "locator_pct": "p19",
+   "diff_pp": 0.0,
+   "conflict": false
+  }
+ }
+}

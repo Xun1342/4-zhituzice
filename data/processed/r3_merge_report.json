@@ -1,0 +1,19 @@
+{
+  "kb": {
+    "before": 113,
+    "r3_total": 63,
+    "added": 69,
+    "skipped_dup": 1,
+    "after": 182
+  },
+  "companies": {
+    "added": 4,
+    "expected": 12,
+    "missing": "c01–c08 未随包"
+  },
+  "industry_wage": {
+    "added": 4,
+    "expected": 120,
+    "missing": "仅福建省 IT 门类 4 条"
+  }
+}

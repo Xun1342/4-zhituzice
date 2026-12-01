@@ -1,0 +1,70 @@
+{
+  "逻辑回归": [
+    [
+      "JobRole_Research Director",
+      1.197
+    ],
+    [
+      "JobRole_Sales Representative",
+      0.9854
+    ],
+    [
+      "BusinessTravel_Non-Travel",
+      0.9511
+    ],
+    [
+      "OverTime_No",
+      0.9308
+    ],
+    [
+      "OverTime_Yes",
+      0.7973
+    ]
+  ],
+  "随机森林": [
+    [
+      "MonthlyIncome",
+      0.0753
+    ],
+    [
+      "Age",
+      0.0559
+    ],
+    [
+      "OverTime_Yes",
+      0.0555
+    ],
+    [
+      "TotalWorkingYears",
+      0.0498
+    ],
+    [
+      "OverTime_No",
+      0.048
+    ]
+  ],
+  "XGBoost": [
+    [
+      "OverTime_Yes",
+      0.0687
+    ],
+    [
+      "JobLevel",
+      0.0676
+    ],
+    [
+      "OverTime_No",
+      0.0605
+    ],
+    [
+      "JobRole_Sales Executive",
+      0.0462
+    ],
+    [
+      "StockOptionLevel",
+      0.0395
+    ]
+  ],
+  "HistGradientBoosting": [],
+  "MLP": []
+}

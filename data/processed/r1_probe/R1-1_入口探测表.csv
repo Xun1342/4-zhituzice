@@ -1,0 +1,13 @@
+﻿公司,页面地址,类型,可获取字段,是否需要登录,结论,实测证据
+腾讯,https://careers.tencent.com/search.html,静态壳页 + 可直连 JSON 接口,岗位名/城市/类别/事业群/职责全文/要求年限/更新时间/详情页 URL,否,可采,"页面 2,238B 无数据；接口 POST /tencentcareer/api/post/Query 直返 JSON，Count=2,073"
+泛微,https://www.weaver.com.cn/recruit/social.html,静态 HTML 列表 + 静态详情页,岗位名/部门分类/岗位职责/职位要求,否,可采（量小，9 条）,"列表页 22,966B 含 9 个 <a href=job1.html?link=N><span>岗位名</span>；详情页 14,324B 含职责正文"
+用友,https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/index.html,SPA（Hotjob 托管）+ WAF 拦截,无（直连拿不到）,否,放弃直采，需浏览器渲染,"页面 3,734B 实为 WAF 拦截页（内联 block_url_tips）；接口 POST /positionInfo/listPosition/ 恒返 405"
+顶点软件,https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html,SPA（Hotjob 托管）+ WAF 拦截,无（直连拿不到）,否,放弃直采，需浏览器渲染,"页面 3,738B 同为 WAF 拦截页；与用友 vendor.js 哈希一致，同一套前端"
+金蝶,https://app.mokahr.com/campus-recruitment/kingdeehr/166565,SPA（Moka 托管）,无（直连拿不到）,否,放弃直采，需浏览器渲染,"页面 82,391B，内嵌配置见 siteId=166565；无 jobName/jobId 字段；/api/outer/list 等候选全 404"
+科大讯飞,https://iflytek.zhiye.com/social,SPA（北森 zhiye）,无（直连拿不到）,否,放弃直采，需浏览器渲染,"campus.iflytek.com 302 到 zhiye；页面 33,823B，未知 /api/ 路径统一回落首页，已知接口 500"
+网龙,https://nd.zhiye.com/social,SPA（北森 zhiye）,无（直连拿不到）,否,放弃直采，需浏览器渲染,"hr.nd.com.cn 302 到 nd.zhiye.com；页面 45,049B 仅门户配置，无岗位字段"
+新大陆,https://newland.zhiye.com/social,SPA（北森 zhiye）,无（直连拿不到）,否,放弃直采，需浏览器渲染,"newlandcomputer.com 502，正确入口 newland.com.cn；官网直挂 newland.zhiye.com，页面 33,180B 无数据"
+星网锐捷,https://www.star-net.cn/career/,静态导航页 → SPA（北森 zhiye）,仅栏目文案,否,放弃直采，需浏览器渲染,"导航页 27,629B，社招/校招按钮 window.open('https://starnet.zhiye.com/')；zhiye 页 17,143B 无数据"
+东软,https://www.neusoft.com/cn/careers/,静态介绍页 → SPA（北森 zhiye）,仅栏目文案,否,放弃直采，需浏览器渲染,"介绍页 114,706B；岗位入口为 neusoft-career.zhiye.com/social 与 neusoft-campus.zhiye.com"
+中科软,http://www.sinosoft.com.cn/,无法访问（连接超时）,无,—,放弃,首页与 /join、/hr、/rlzy 连续三次 ConnectTimeout；/rlzy 单次返回 404
+软通动力,https://career.isoftstone.com/,自建 SPA（无岗位列表）,无,否,放弃直采，需浏览器渲染,"页面 40,659B 无岗位关键词，仅 jQuery 与 yzb.js；官网校招页 168,823B 同样无岗位数据"

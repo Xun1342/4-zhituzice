@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "generated_at": "2026-11-26",
+  "ocr_engine": "Windows.Media.Ocr（winocr 0.0.15，zh-Hans）",
+  "caliber": "两图为年报 PDF 页面直接截出的薪酬表格，真值由人工逐格核对年报原文",
+  "substitute_reason": "任务书要求「统计局 2024/2025 年度页面表格区域截图」，但本机无 Chrome，Selenium 自动下载 chrome-for-testing 驱动时超时，无法对网页做元素级截图；故以同属 A 级官方源（巨潮年报）的真实表格图像作为图像通道证据，并在报告中标注口径差异，不冒称已完成统计局页面截图。",
+  "compare_rule": "两档口径：直接可用=只归一化小数点分隔符后一致；可还原=再允许 0/O、1/l、8/& 混淆后一致"
+ },
+ "cases": [
+  {
+   "name": "星网锐捷 2025 年报·董监高薪酬表",
+   "image": "data/images/ocr_in/xnrj.png",
+   "size": "600×448",
+   "fields": 10
+  },
+  {
+   "name": "顶点软件 2025 年报·员工薪酬统计表",
+   "image": "data/images/ocr_in/dfsoft.png",
+   "size": "600×216",
+   "fields": 7
+  }
+ ],
+ "summary": {
+  "total_fields": 17,
+  "correct_strict": 11,
+  "recoverable": 11,
+  "wrong": 6,
+  "accuracy_strict_pct": 64.71,
+  "accuracy_recoverable_pct": 64.71,
+  "errors": [
+   {
+    "image": "星网锐捷 2025 年报·董监高薪酬表",
+    "field": "财务总监",
+    "truth": "68.81",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   },
+   {
+    "image": "星网锐捷 2025 年报·董监高薪酬表",
+    "field": "董事会秘书",
+    "truth": "44.36",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   },
+   {
+    "image": "星网锐捷 2025 年报·董监高薪酬表",
+    "field": "监事B",
+    "truth": "11.6",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   },
+   {
+    "image": "星网锐捷 2025 年报·董监高薪酬表",
+    "field": "独立董事三人（同值）",
+    "truth": "8.4",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   },
+   {
+    "image": "顶点软件 2025 年报·员工薪酬统计表",
+    "field": "人均创利（万元）",
+    "truth": "10.68",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   },
+   {
+    "image": "顶点软件 2025 年报·员工薪酬统计表",
+    "field": "行业中位样本数",
+    "truth": "1486",
+    "verdict": "错判",
+    "reason": "漏识整格或与相邻单元格粘连，无法规则还原"
+   }
+  ]
+ }
+}

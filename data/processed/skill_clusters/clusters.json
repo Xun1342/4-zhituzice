@@ -1,0 +1,617 @@
+{
+  "generated_at": "2026-11-25T01:03:46+08:00",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "embedding_dim": 512,
+  "corpus": {
+    "rows_total": 9301,
+    "rows_with_jd": 6648,
+    "dropped_non_it": 3861,
+    "encoded": 2787
+  },
+  "k": 10,
+  "silhouette": 0.0972,
+  "mean_family_purity": 0.7859,
+  "clusters": [
+    {
+      "cluster": 1,
+      "size": 358,
+      "dominant_family": "前端",
+      "family_purity": 0.908,
+      "family_mix": {
+        "前端": 325,
+        "设计": 32,
+        "产品运营": 1
+      },
+      "keywords": [
+        "设计",
+        "ui",
+        "界面",
+        "i设",
+        "ui设",
+        "i设计",
+        "产品",
+        "视觉",
+        "设计师",
+        "工作"
+      ],
+      "top_skills": {
+        "UI设计": 161,
+        "Photoshop": 134,
+        "视觉设计": 131,
+        "交互设计": 102,
+        "沟通能力": 94,
+        "设计规范": 71,
+        "Sketch": 57,
+        "产品设计": 56
+      },
+      "examples": [
+        {
+          "job_title": "UI设计师",
+          "family": "前端",
+          "salary_year": 11.4
+        },
+        {
+          "job_title": "UI设计师",
+          "family": "前端",
+          "salary_year": 7.8
+        },
+        {
+          "job_title": "UI设计师",
+          "family": "前端",
+          "salary_year": 9.0
+        },
+        {
+          "job_title": "UI设计师",
+          "family": "设计",
+          "salary_year": 9.0
+        },
+        {
+          "job_title": "UI设计师",
+          "family": "前端",
+          "salary_year": 16.2
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "size": 336,
+      "dominant_family": "算法",
+      "family_purity": 0.571,
+      "family_mix": {
+        "算法": 192,
+        "后端": 71,
+        "测试运维": 24
+      },
+      "keywords": [
+        "模型",
+        "算法",
+        "ai",
+        "大模",
+        "大模型",
+        "数据",
+        "技术",
+        "智能",
+        "开发",
+        "学习"
+      ],
+      "top_skills": {
+        "Python": 210,
+        "C++": 136,
+        "Java": 107,
+        "PyTorch": 83,
+        "Linux": 59,
+        "TensorFlow": 57,
+        "大模型": 48,
+        "Go": 42
+      },
+      "examples": [
+        {
+          "job_title": "人工智能",
+          "family": "后端",
+          "salary_year": 36.0
+        },
+        {
+          "job_title": "算法工程师(J14844)",
+          "family": "算法",
+          "salary_year": 48.0
+        },
+        {
+          "job_title": "AI工程师",
+          "family": "算法",
+          "salary_year": 28.0
+        },
+        {
+          "job_title": "AI算法工程师工程师",
+          "family": "后端",
+          "salary_year": 37.5
+        },
+        {
+          "job_title": "AI工程师",
+          "family": "算法",
+          "salary_year": 36.0
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "size": 321,
+      "dominant_family": "后端",
+      "family_purity": 0.679,
+      "family_mix": {
+        "后端": 218,
+        "前端": 73,
+        "测试运维": 15
+      },
+      "keywords": [
+        "开发",
+        "技术",
+        "系统",
+        "编程",
+        "熟悉",
+        "工程",
+        "设计",
+        "前端",
+        "代码",
+        "发工"
+      ],
+      "top_skills": {
+        "Java": 195,
+        "C++": 121,
+        "Python": 91,
+        "SQL": 70,
+        "Go": 64,
+        "Linux": 59,
+        "MySQL": 58,
+        "HTML": 46
+      },
+      "examples": [
+        {
+          "job_title": "后端工程师",
+          "family": "后端",
+          "salary_year": null
+        },
+        {
+          "job_title": "JAVA工程师",
+          "family": "后端",
+          "salary_year": 22.75
+        },
+        {
+          "job_title": "软件开发工程师",
+          "family": "后端",
+          "salary_year": 29.4
+        },
+        {
+          "job_title": "Java",
+          "family": "后端",
+          "salary_year": 42.0
+        },
+        {
+          "job_title": "Java服务器端开发工程师",
+          "family": "后端",
+          "salary_year": null
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "size": 317,
+      "dominant_family": "数据",
+      "family_purity": 0.845,
+      "family_mix": {
+        "数据": 268,
+        "后端": 33,
+        "测试运维": 7
+      },
+      "keywords": [
+        "数据",
+        "分析",
+        "据分析",
+        "数据分",
+        "业务",
+        "统计",
+        "运营",
+        "工作",
+        "能力",
+        "的数据"
+      ],
+      "top_skills": {
+        "数据分析": 198,
+        "Excel": 124,
+        "SQL": 102,
+        "沟通能力": 74,
+        "Python": 56,
+        "数据挖掘": 51,
+        "大数据": 46,
+        "Hive": 21
+      },
+      "examples": [
+        {
+          "job_title": "数据分析师",
+          "family": "数据",
+          "salary_year": 13.8
+        },
+        {
+          "job_title": "数据分析师",
+          "family": "数据",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "数据分析师",
+          "family": "数据",
+          "salary_year": 12.6
+        },
+        {
+          "job_title": "数据分析师",
+          "family": "数据",
+          "salary_year": 9.0
+        },
+        {
+          "job_title": "数据分析",
+          "family": "数据",
+          "salary_year": 6.0
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "size": 310,
+      "dominant_family": "产品运营",
+      "family_purity": 0.945,
+      "family_mix": {
+        "产品运营": 293,
+        "数据": 10,
+        "测试运维": 3
+      },
+      "keywords": [
+        "产品",
+        "需求",
+        "运营",
+        "用户",
+        "能力",
+        "分析",
+        "产品经",
+        "品经理",
+        "市场",
+        "设计"
+      ],
+      "top_skills": {
+        "沟通能力": 97,
+        "数据分析": 87,
+        "产品设计": 81,
+        "产品经理": 80,
+        "需求分析": 71,
+        "产品运营": 62,
+        "Axure": 46,
+        "原型设计": 40
+      },
+      "examples": [
+        {
+          "job_title": "产品经理",
+          "family": "产品运营",
+          "salary_year": 21.0
+        },
+        {
+          "job_title": "产品经理",
+          "family": "产品运营",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "产品助理",
+          "family": "产品运营",
+          "salary_year": 7.8
+        },
+        {
+          "job_title": "产品经理",
+          "family": "产品运营",
+          "salary_year": 27.0
+        },
+        {
+          "job_title": "产品经理",
+          "family": "产品运营",
+          "salary_year": 36.0
+        }
+      ]
+    },
+    {
+      "cluster": 7,
+      "size": 303,
+      "dominant_family": "测试运维",
+      "family_purity": 0.779,
+      "family_mix": {
+        "测试运维": 236,
+        "后端": 56,
+        "算法": 4
+      },
+      "keywords": [
+        "系统",
+        "技术",
+        "维护",
+        "运维",
+        "工作",
+        "网络",
+        "设备",
+        "熟悉",
+        "能力",
+        "负责"
+      ],
+      "top_skills": {
+        "沟通能力": 81,
+        "Linux": 70,
+        "SQL": 53,
+        "Python": 33,
+        "Oracle": 32,
+        "MySQL": 24,
+        "C++": 22,
+        "Java": 16
+      },
+      "examples": [
+        {
+          "job_title": "IT工程师",
+          "family": "测试运维",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "分公司技术支持工程师",
+          "family": "测试运维",
+          "salary_year": 10.8
+        },
+        {
+          "job_title": "系统实施运维/技术支持",
+          "family": "测试运维",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "IT技术支持/维护工程师",
+          "family": "测试运维",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "IT硬件网络工程师",
+          "family": "测试运维",
+          "salary_year": 6.0
+        }
+      ]
+    },
+    {
+      "cluster": 5,
+      "size": 261,
+      "dominant_family": "产品运营",
+      "family_purity": 0.46,
+      "family_mix": {
+        "产品运营": 120,
+        "数据": 66,
+        "测试运维": 61
+      },
+      "keywords": [
+        "运营",
+        "工作",
+        "负责",
+        "能力",
+        "管理",
+        "客户",
+        "公司",
+        "产品",
+        "销售",
+        "数据"
+      ],
+      "top_skills": {
+        "沟通能力": 55,
+        "数据分析": 51,
+        "Excel": 25,
+        "广告": 20,
+        "产品运营": 17,
+        "SQL": 10,
+        "项目管理": 10,
+        "敏捷": 6
+      },
+      "examples": [
+        {
+          "job_title": "全媒体运营师",
+          "family": "数据",
+          "salary_year": 7.5
+        },
+        {
+          "job_title": "运营经理-互联网",
+          "family": "产品运营",
+          "salary_year": 24.0
+        },
+        {
+          "job_title": "互联网运营产品专员/助理（五险+全勤）",
+          "family": "产品运营",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "商品运营",
+          "family": "产品运营",
+          "salary_year": 15.0
+        },
+        {
+          "job_title": "运营专员（活动策划方向）",
+          "family": "产品运营",
+          "salary_year": 13.8
+        }
+      ]
+    },
+    {
+      "cluster": 9,
+      "size": 201,
+      "dominant_family": "测试运维",
+      "family_purity": 0.91,
+      "family_mix": {
+        "测试运维": 183,
+        "后端": 17,
+        "算法": 1
+      },
+      "keywords": [
+        "测试",
+        "测试工",
+        "件测",
+        "件测试",
+        "软件测",
+        "用例",
+        "测试用",
+        "试用例",
+        "自动",
+        "试工程"
+      ],
+      "top_skills": {
+        "Python": 63,
+        "软件测试": 54,
+        "Java": 42,
+        "Linux": 42,
+        "C++": 39,
+        "沟通能力": 34,
+        "自动化测试": 32,
+        "性能测试": 29
+      },
+      "examples": [
+        {
+          "job_title": "测试工程师",
+          "family": "测试运维",
+          "salary_year": 6.6
+        },
+        {
+          "job_title": "测试工程师",
+          "family": "测试运维",
+          "salary_year": 6.6
+        },
+        {
+          "job_title": "测试工程师",
+          "family": "测试运维",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "测试工程师",
+          "family": "测试运维",
+          "salary_year": 9.0
+        },
+        {
+          "job_title": "测试工程师",
+          "family": "测试运维",
+          "salary_year": 9.0
+        }
+      ]
+    },
+    {
+      "cluster": 8,
+      "size": 193,
+      "dominant_family": "设计",
+      "family_purity": 0.896,
+      "family_mix": {
+        "设计": 173,
+        "前端": 11,
+        "产品运营": 3
+      },
+      "keywords": [
+        "设计",
+        "视觉",
+        "工作",
+        "公司",
+        "创意",
+        "平面",
+        "制作",
+        "品牌",
+        "面设计",
+        "能力"
+      ],
+      "top_skills": {
+        "Photoshop": 59,
+        "广告": 55,
+        "沟通能力": 42,
+        "视觉设计": 39,
+        "H5": 16,
+        "敏捷": 7,
+        "CSS": 6,
+        "设计规范": 6
+      },
+      "examples": [
+        {
+          "job_title": "美工/平面设计师/视觉设计师",
+          "family": "设计",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "美工设计",
+          "family": "设计",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "视觉设计师（信息中心）",
+          "family": "设计",
+          "salary_year": 16.2
+        },
+        {
+          "job_title": "美工",
+          "family": "设计",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "平面视觉设计师",
+          "family": "设计",
+          "salary_year": 18.6
+        }
+      ]
+    },
+    {
+      "cluster": 6,
+      "size": 187,
+      "dominant_family": "测试运维",
+      "family_purity": 0.866,
+      "family_mix": {
+        "测试运维": 162,
+        "产品运营": 10,
+        "后端": 10
+      },
+      "keywords": [
+        "游戏",
+        "测试",
+        "双休",
+        "福利",
+        "工作",
+        "员工",
+        "待遇",
+        "五险",
+        "一金",
+        "五险一"
+      ],
+      "top_skills": {
+        "沟通能力": 47,
+        "软件测试": 18,
+        "性能测试": 8,
+        "Java": 5,
+        "测试开发": 4,
+        "安全测试": 4,
+        "需求分析": 4,
+        "C#": 3
+      },
+      "examples": [
+        {
+          "job_title": "游戏测试实习生/双休+项目奖金",
+          "family": "测试运维",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "游戏测试助理/游戏爱好者优先",
+          "family": "测试运维",
+          "salary_year": 8.4
+        },
+        {
+          "job_title": "软件测试工程师/实习生",
+          "family": "测试运维",
+          "salary_year": 7.8
+        },
+        {
+          "job_title": "游戏测试+双休+五险一金",
+          "family": "测试运维",
+          "salary_year": 6.0
+        },
+        {
+          "job_title": "游戏测试助理",
+          "family": "测试运维",
+          "salary_year": 10.8
+        }
+      ]
+    }
+  ],
+  "usage": "技能簇用于岗位族画像的技能标签来源，不参与薪资分位计算"
+}

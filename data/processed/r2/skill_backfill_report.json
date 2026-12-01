@@ -1,0 +1,12 @@
+{
+  "total": 7782,
+  "backfilled": 2519,
+  "with_skill_after": 3369,
+  "coverage_after": 0.4329,
+  "backfill_by_source": {
+    "nowcoder_school": 200,
+    "sz_opendata": 945,
+    "zhilian_tianchi": 1374
+  },
+  "dict_words": 200
+}

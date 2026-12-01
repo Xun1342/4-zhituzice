@@ -1,0 +1,324 @@
+[
+ {
+  "company": "腾讯",
+  "url": "https://careers.tencent.com/search.html",
+  "status": 200,
+  "final_url": "https://careers.tencent.com/search.html",
+  "len": 2238,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0,
+  "js": [],
+  "api_hints": []
+ },
+ {
+  "company": "用友",
+  "url": "https://career.yonyou.com/",
+  "status": 200,
+  "final_url": "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/index.html",
+  "len": 3734,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 2,
+  "js": [
+   "https://career.yonyou.com/pb/js/vendor.js?454b8597bd6c12087284",
+   "https://career.yonyou.com/pb/js/home.js?454b8597bd6c12087284"
+  ],
+  "api_hints": [
+   "/positionInfo/listPostNum/",
+   "/seminar/listSeminar/",
+   "/seminar/listSeminarCity/",
+   "/seminar/listSeminarCityAndSchool/",
+   "/suite/dynamic/list/"
+  ]
+ },
+ {
+  "company": "用友",
+  "url": "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/index.html",
+  "status": 200,
+  "final_url": "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/index.html",
+  "len": 3734,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 2,
+  "js": [
+   "https://career.yonyou.com/pb/js/vendor.js?454b8597bd6c12087284",
+   "https://career.yonyou.com/pb/js/home.js?454b8597bd6c12087284"
+  ],
+  "api_hints": [
+   "/positionInfo/listPostNum/",
+   "/seminar/listSeminar/",
+   "/seminar/listSeminarCity/",
+   "/seminar/listSeminarCityAndSchool/",
+   "/suite/dynamic/list/"
+  ]
+ },
+ {
+  "company": "金蝶",
+  "url": "https://app.mokahr.com/campus-recruitment/kingdeehr/166565",
+  "status": 200,
+  "final_url": "https://app.mokahr.com/campus-recruitment/kingdeehr/166565",
+  "len": 82391,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 9,
+  "platform": [
+   "mokahr"
+  ],
+  "json_state": false,
+  "scripts": 7,
+  "js": [
+   "https://static-ats.mokahr.com/moka-fe-public/mage-i18n/javascripts/new_i18n_zh_cn_messages.217e0ad313eeb011995f0518a8204318.js",
+   "https://static-ats.mokahr.com/recruitment-web-client/javascripts/sentry-0391c5210d1478c1df01880d317a7d6b.js"
+  ],
+  "api_hints": [
+   "/api/"
+  ]
+ },
+ {
+  "company": "科大讯飞",
+  "url": "https://www.iflytek.com/",
+  "status": 200,
+  "final_url": "https://www.iflytek.com/",
+  "len": 2971,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0,
+  "js": [],
+  "api_hints": []
+ },
+ {
+  "company": "科大讯飞",
+  "url": "https://campus.iflytek.com/",
+  "status": 200,
+  "final_url": "https://iflytek.zhiye.com:443",
+  "len": 33823,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 15,
+  "platform": [
+   "zhiye",
+   "italent",
+   "beisen"
+  ],
+  "json_state": false,
+  "scripts": 4,
+  "js": [
+   "https://acdn.bstatics.com/ux/beisen-common/ux-outdated-browser/ie-blocker.zhCN-1488188331766.js",
+   "https://acdn.bstatics.com/ux/beisen-common/@beisen/analysis-pms/udcpc-d43fb1d1-2.0.38.min.js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "东软",
+  "url": "https://www.neusoft.com/careers/",
+  "status": null,
+  "final_url": "https://www.neusoft.com/careers/",
+  "len": 0,
+  "ctype": "",
+  "err": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))",
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0
+ },
+ {
+  "company": "中科软",
+  "url": "http://www.sinosoft.com.cn/",
+  "status": null,
+  "final_url": "http://www.sinosoft.com.cn/",
+  "len": 0,
+  "ctype": "",
+  "err": "ConnectTimeout: HTTPConnectionPool(host='www.sinosoft.com.cn', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPConnection(host='www.sinosoft.com.cn', port=80) at 0x1e9354178c0>, 'Connection to www.sinosoft.com.cn timed out. (connect timeout=20)'))",
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0
+ },
+ {
+  "company": "软通动力",
+  "url": "https://career.isoftstone.com/",
+  "status": 200,
+  "final_url": "https://career.isoftstone.com/",
+  "len": 40659,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 8,
+  "js": [
+   "https://career.isoftstone.com/resources/talent/templates/isoftstone/js/jquery.min.js",
+   "https://career.isoftstone.com/resources/common/js/yzb.js?version=2.3.35"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "软通动力",
+  "url": "https://www.isoftstone.com/zh-cn/htmls/campusRecruitment/index.html",
+  "status": 200,
+  "final_url": "https://www.isoftstone.com/zh-cn/htmls/campusRecruitment/index.html",
+  "len": 168823,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 10,
+  "js": [
+   "https://www.isoftstone.com/resources/zh-cn/templates/isoftstone/js/hm.js",
+   "https://www.isoftstone.com/resources/zh-cn/templates/isoftstone/js/hm(1).js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "泛微",
+  "url": "https://www.weaver.com.cn/",
+  "status": 200,
+  "final_url": "https://www.weaver.com.cn/",
+  "len": 187200,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 10,
+  "js": [
+   "https://www.weaver.com.cn/new/libs/jquery/jquery.js",
+   "https://www.weaver.com.cn/new/libs/swiper/js/swiper-bundle.min.js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "泛微",
+  "url": "https://www.weaver.com.cn/join/",
+  "status": 404,
+  "final_url": "https://www.weaver.com.cn/join/",
+  "len": 187200,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 10
+ },
+ {
+  "company": "网龙",
+  "url": "http://www.nd.com.cn/",
+  "status": 200,
+  "final_url": "https://www.nd.com.cn/",
+  "len": 29769,
+  "ctype": "text/html",
+  "err": null,
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 6,
+  "js": [
+   "https://www.nd.com.cn/script/language.js",
+   "https://www.nd.com.cn/script/run_switch_language.js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "网龙",
+  "url": "https://job.nd.com.cn/",
+  "status": null,
+  "final_url": "https://job.nd.com.cn/",
+  "len": 0,
+  "ctype": "",
+  "err": "ConnectionError: HTTPSConnectionPool(host='job.nd.com.cn', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='job.nd.com.cn', port=443): Failed to resolve 'job.nd.com.cn' ([Errno 11001] getaddrinfo failed)\"))",
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0
+ },
+ {
+  "company": "新大陆",
+  "url": "https://www.newlandcomputer.com/",
+  "status": null,
+  "final_url": "https://www.newlandcomputer.com/",
+  "len": 0,
+  "ctype": "",
+  "err": "SSLError: HTTPSConnectionPool(host='www.newlandcomputer.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.newlandcomputer.com'. (_ssl.c:1035)\")))",
+  "job_words": 0,
+  "platform": [],
+  "json_state": false,
+  "scripts": 0
+ },
+ {
+  "company": "新大陆",
+  "url": "https://www.newland.com.cn/",
+  "status": 200,
+  "final_url": "https://www.newland.com.cn/",
+  "len": 83467,
+  "ctype": "text/html; charset=utf8",
+  "err": null,
+  "job_words": 10,
+  "platform": [
+   "zhiye"
+  ],
+  "json_state": false,
+  "scripts": 10,
+  "js": [
+   "https://www.newland.com.cn/lib/template/scheme/js/svg-inject.min.js",
+   "https://www.newland.com.cn/lib/template/scheme/js/jquery.min.js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "星网锐捷",
+  "url": "https://www.star-net.cn/",
+  "status": 200,
+  "final_url": "https://www.star-net.cn/",
+  "len": 38106,
+  "ctype": "text/html; charset=UTF-8",
+  "err": null,
+  "job_words": 2,
+  "platform": [],
+  "json_state": false,
+  "scripts": 4,
+  "js": [
+   "https://www.star-net.cn/js/jquery1.11.0.min.js",
+   "https://www.star-net.cn/js/base64.js"
+  ],
+  "api_hints": []
+ },
+ {
+  "company": "顶点软件",
+  "url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html",
+  "status": 200,
+  "final_url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html",
+  "len": 3738,
+  "ctype": "text/html; charset=utf-8",
+  "err": null,
+  "job_words": 0,
+  "platform": [
+   "hotjob",
+   "wecruit"
+  ],
+  "json_state": false,
+  "scripts": 2,
+  "js": [
+   "https://wecruit.hotjob.cn/pb/js/vendor.js?454b8597bd6c12087284",
+   "https://wecruit.hotjob.cn/pb/js/social.js?454b8597bd6c12087284"
+  ],
+  "api_hints": [
+   "/positionInfo/UnassignedPostDetail/",
+   "/positionInfo/listPosition/",
+   "/positionInfo/listSearchTerm/"
+  ]
+ }
+]

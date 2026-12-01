@@ -1,0 +1,201 @@
+﻿skill_id,skill_std,aliases,job_families,primary_family,skill_type,corpus_freq
+SK001,大模型,LLM|Large Language Model|大语言模型|大模型语言模型|大模型LLM,后端|算法,算法,技术,317
+SK002,C++,cpp|CPlusPlus|C plus plus|C++开发,后端|前端|算法,后端,技术,205
+SK003,Python,Py|Python3|py开发,后端|算法,后端,技术,179
+SK004,沟通能力,,后端|前端|算法|数据|测试|运维|产品|UI,后端,软技能,151
+SK005,分布式系统,分布式,后端|算法,后端,技术,136
+SK006,性能优化,,后端|前端,后端,技术,108
+SK007,Go,Golang,后端,后端,技术,106
+SK008,指标体系,指标,后端|算法|产品,产品,专业能力,92
+SK009,PyTorch,Torch|PyTorch框架|torch框架,后端|算法,算法,工具/平台,89
+SK010,安全合规,安全,后端|算法|产品,后端,技术,89
+SK011,Linux,GNU/Linux|Linux系统|Linux运维,后端,后端,工具/平台,83
+SK012,存储系统,存储,后端|运维,后端,技术,77
+SK013,多模态,Multimodal|Multi-modal|多模态模型|图文多模态,后端|算法,算法,技术,75
+SK014,深度学习,DL|Deep Learning|DeepLearning|深度神经网络,算法,算法,技术,72
+SK015,模型训练,,后端|算法,算法,技术,68
+SK016,机器学习,ML|Machine Learning|机器学习算法,算法,算法,技术,59
+SK017,Java,J2EE|Java EE|Java后端,后端,后端,技术,58
+SK018,监控告警,监控|Monitoring|监控系统|Alert|可观测性监控,后端|运维,运维,技术,56
+SK019,高并发架构,高并发,后端,后端,技术,56
+SK020,Kubernetes,K8s|容器编排K8s|Kube,后端|运维,运维,工具/平台,51
+SK021,数据分析,Data Analysis|数据分析工程师|BI分析|Data Analyst,算法|产品,算法,专业能力,51
+SK022,服务端开发,服务器|Server|服务端|后端服务|Server-side|Server Side,后端|前端,后端,技术,45
+SK023,TensorFlow,TF|TF框架|谷歌深度学习框架,后端|算法,算法,工具/平台,44
+SK024,自然语言处理,NLP|Natural Language Processing|文本理解|语言模型,算法,算法,技术,38
+SK025,Transformer,Trm|Transformer架构|注意力机制,后端|算法,算法,技术,37
+SK026,UE5,Unreal Engine 5|UE5引擎|虚幻5|Unreal5,后端|前端,前端,工具/平台,36
+SK027,原型设计,原型|Prototype|Axure原型|PRD原型|线框图,后端|产品|UI,产品,专业能力,36
+SK028,跨团队协作,,后端|前端|算法|数据|测试|运维|产品|UI,产品,软技能,36
+SK029,产品设计,,产品,产品,专业能力,35
+SK030,强化学习,RL|Reinforcement Learning|RL算法|强化学习算法,后端|算法,算法,技术,35
+SK031,项目管理,Project Management|PMO|进度管理|Project Manager,后端|前端|算法|数据|测试|运维|产品|UI,产品,软技能,35
+SK032,UE4,,前端,前端,工具/平台,29
+SK033,云计算,,产品,产品,专业能力,29
+SK034,计算机视觉,CV|Computer Vision|图像识别|视觉算法,算法,算法,技术,29
+SK035,需求分析,Requirement Analysis|需求梳理|需求调研|Requirements,后端|产品|UI,产品,专业能力,29
+SK036,SQL,结构化查询语言|SQL语句|数据库查询,后端|算法|数据|产品,数据,工具/平台,28
+SK037,微服务,Microservice|Micro Service|微服务架构|微服务开发,后端,后端,工具/平台,28
+SK038,云原生,Cloud Native|CloudNative|云原生架构|云原生技术,后端|运维,运维,专业能力,27
+SK039,数据驱动,,后端|前端|算法|数据|测试|运维|产品|UI,产品,软技能,27
+SK040,游戏引擎,,后端|前端,后端,专业能力,26
+SK041,Shell,,后端|测试|运维,运维,工具/平台,25
+SK042,召回,,后端|算法,算法,专业能力,25
+SK043,广告,,算法|产品,算法,专业能力,25
+SK044,AIGC,,后端|算法|产品,后端,技术,24
+SK045,MySQL,关系型数据库MySQL,后端,后端,工具/平台,24
+SK046,TypeScript,TS|Type Script,后端|前端,前端,技术,24
+SK047,Docker,容器Docker|Docker容器|Docker镜像,后端|运维,运维,工具/平台,23
+SK048,Spark,Apache Spark|Spark计算引擎|SparkSQL,后端|算法|数据,数据,工具/平台,22
+SK049,Unity,Unity3D|Unity引擎|U3D,后端|前端|UI,前端,工具/平台,22
+SK050,自动化测试,Automated Testing|Auto Test|自动化用例|UI自动化,后端|测试,测试,技术,20
+SK051,Redis,缓存Redis|Redis缓存,后端,后端,工具/平台,19
+SK052,排序,,后端|算法,算法,专业能力,18
+SK053,敏捷,,后端|前端|算法|数据|测试|运维|产品|UI,产品,软技能,18
+SK054,Flink,Apache Flink|实时计算Flink|流式计算,后端|算法|数据,数据,工具/平台,17
+SK055,JavaScript,JS|Java Script,后端|前端,前端,技术,17
+SK056,交互设计,IXD|Interaction Design|UE设计|交互设计师,产品|UI,UI,专业能力,17
+SK057,Android,,后端|前端,前端,工具/平台,16
+SK058,C#,CSharp|C Sharp|ASP.NET,后端|前端,前端,技术,16
+SK059,CI/CD,CICD|持续集成持续部署|CI CD|流水线CI/CD,后端|前端|运维,运维,工具/平台,16
+SK060,小程序开发,小程序|Mini Program|微信小程序|MiniProgram,后端|前端|算法|产品,前端,工具/平台,16
+SK061,风控,,算法|产品,算法,专业能力,16
+SK062,React,ReactJS|React.js|React Native|RN,后端|算法|前端,前端,工具/平台,15
+SK063,iOS,,后端|前端,前端,工具/平台,15
+SK064,Unreal,,前端|产品|UI,前端,工具/平台,14
+SK065,推荐系统,Recommendation|RecSys|推荐算法|推荐引擎,后端|算法|产品,算法,专业能力,14
+SK066,支付,,后端|产品,产品,专业能力,14
+SK067,消息队列,,后端,后端,工具/平台,14
+SK068,视觉设计,Visual Design|视觉传达|平面设计|Visual,UI,UI,专业能力,14
+SK069,设计规范,Design System|组件库规范|Design Guideline,UI,UI,专业能力,14
+SK070,Figma,Figma设计工具|在线设计Figma,UI,UI,工具/平台,12
+SK071,TCP/IP,,后端,后端,工具/平台,12
+SK072,多线程,,后端|前端|产品,后端,技术,12
+SK073,Photoshop,PS|Adobe Photoshop|图像处理PS,UI,UI,工具/平台,11
+SK074,用户研究,User Research|用研|用户调研|UR,产品|UI,产品,专业能力,10
+SK075,Node.js,,后端|前端,前端,工具/平台,9
+SK076,测试用例设计,测试用例|Test Case Design|用例设计|测试方案|Test Case,后端|测试,测试,技术,9
+SK077,跨端,,后端|产品|前端,前端,技术,9
+SK078,Vue,Vue.js|VueJS|Vue3|Vue2|Nuxt,后端|前端,前端,工具/平台,8
+SK079,特征工程,,算法,算法,技术,8
+SK080,负载均衡,,后端,后端,技术,8
+SK081,HTTP,,后端,后端,技术,7
+SK082,Hadoop,Hadoop生态|HDFS|大数据框架Hadoop,后端|算法|数据,数据,工具/平台,7
+SK083,Hive,Hive数仓|HiveQL|数据仓库Hive,后端|算法,算法,技术,7
+SK084,埋点,,后端|产品,后端,技术,7
+SK085,Kafka,消息队列Kafka|Kafka消息中间件,后端,后端,技术,6
+SK086,Spring,,后端,后端,技术,6
+SK087,Spring Boot,SpringBoot|Spring Boot框架|SB,后端,后端,技术,6
+SK088,性能测试,Performance Testing|压力测试|Load Test|并发测试,后端|测试,测试,技术,6
+SK089,知识图谱,,后端|算法,算法,技术,6
+SK090,ClickHouse,CH|列式数据库ClickHouse|CK,后端|数据,数据,工具/平台,5
+SK091,DevOps,开发运维一体化|DevOps实践|研发运维,后端|前端|运维,运维,工具/平台,5
+SK092,HTML,HTML5|HyperText Markup Language|页面结构,后端|算法,后端,技术,5
+SK093,JVM,,后端,后端,技术,5
+SK094,Spring Cloud,SpringCloud|SpringCloud微服务|SC,后端,后端,工具/平台,5
+SK095,数据仓库,DW|Data Warehouse|数仓|Data Warehouse建模,数据,数据,专业能力,5
+SK096,数据清洗,,算法,算法,技术,5
+SK097,竞品分析,Competitive Analysis|竞品调研|竞品对比|Benchmark分析,产品,产品,专业能力,5
+SK098,Electron,,后端,后端,技术,4
+SK099,Flutter,,后端,后端,技术,4
+SK100,Git,版本控制Git|GitLab|代码版本管理,产品,产品,工具/平台,4
+SK101,Kotlin,,后端,后端,技术,4
+SK102,PRD,,产品,产品,技术,4
+SK103,回归测试,Regression Test|回归用例|回归验证,后端|测试,测试,技术,4
+SK104,数据建模,Data Modeling|维度建模|数仓建模|数据模型设计,数据,数据,专业能力,4
+SK105,数据治理,Data Governance|数据质量管理|数据标准|Metadata管理,算法,算法,技术,4
+SK106,模型部署,,后端|算法,算法,专业能力,4
+SK107,ETL,Extract Transform Load|数据抽取转换加载|数据集成|ETL开发,算法,算法,技术,3
+SK108,Elasticsearch,,后端,后端,技术,3
+SK109,MyBatis,,后端,后端,技术,3
+SK110,Nginx,反向代理Nginx|Web服务器Nginx|网关Nginx,后端,后端,技术,3
+SK111,Sketch,,UI,UI,工具/平台,3
+SK112,Swift,,后端,后端,技术,3
+SK113,Vite,,后端,后端,技术,3
+SK114,加密,,后端,后端,技术,3
+SK115,BERT,Bidirectional Encoder|BERT模型|预训练语言模型,后端,后端,技术,2
+SK116,CSS,CSS3|层叠样式表|样式表,后端,后端,技术,2
+SK117,Gradle,,后端,后端,技术,2
+SK118,Grafana,,运维,运维,工具/平台,2
+SK119,Jenkins,,后端,后端,工具/平台,2
+SK120,PHP,PHP开发,后端,后端,技术,2
+SK121,Presto,,后端,后端,技术,2
+SK122,Prometheus,,运维,运维,工具/平台,2
+SK123,Webpack,,后端,后端,技术,2
+SK124,A/B测试,,产品,产品,技术,1
+SK125,Axure,,UI,UI,工具/平台,1
+SK126,Bash,,后端,后端,技术,1
+SK127,ELK,,运维,运维,技术,1
+SK128,Excel,,产品,产品,技术,1
+SK129,HBase,分布式数据库HBase|HBase存储,后端,后端,技术,1
+SK130,MapReduce,,产品,产品,技术,1
+SK131,MongoDB,,后端,后端,技术,1
+SK132,Netty,,后端,后端,技术,1
+SK133,Oracle,Oracle数据库|OCI,后端,后端,技术,1
+SK134,RabbitMQ,消息队列RabbitMQ|Rabbit MQ,后端,后端,技术,1
+SK135,Selenium,,后端,后端,技术,1
+SK136,Tableau,,产品,产品,技术,1
+SK137,gRPC,,后端,后端,技术,1
+SK138,Golang,Go|Go语言,,,,
+SK139,分布式,Distributed|分布式系统|分布式架构|分布式开发,,,,
+SK140,全栈开发,Full Stack|Fullstack|全栈|全栈工程师|Full-stack,,,,
+SK141,RESTful API,REST|Restful|REST API|HTTP接口|Rest接口,,,,
+SK142,Go语言,Golang|Go,,,,
+SK143,PostgreSQL,Postgres|PG数据库|psql,,,,
+SK144,前端开发,Frontend|Front-end|FE|Web前端|前端工程师,,,,
+SK145,小程序,Mini Program|微信小程序|MiniProgram|小程序开发,,,,
+SK146,Angular,AngularJS|Angular.js|ng|Angular框架,,,,
+SK147,jQuery,JQuery|jq|jQuery库,,,,
+SK148,小程序前端,Mini Program FE|微信小程序前端|小程序界面,,,,
+SK149,Web开发,Web|Web开发工程师|网页开发|Web前端,,,,
+SK150,移动端开发,Mobile|客户端开发|App开发|Mobile Development,,,,
+SK151,H5,H5开发|HTML5页面|移动H5|H5页面,,,,
+SK152,监督微调,SFT|Supervised Fine-Tuning|微调|模型微调|Fine-tuning,,,,
+SK153,人类反馈强化学习,RLHF|Reinforcement Learning from Human Feedback|对齐训练,,,,
+SK154,推荐算法,Recommendation Algorithm|推荐系统算法|召回排序,,,,
+SK155,搜索算法,Search Algorithm|检索算法|搜索排序|搜索引擎算法,,,,
+SK156,RAG,Retrieval-Augmented Generation|检索增强生成|检索增强|RAG生成,,,,
+SK157,Agent,智能体|Agentic|AI Agent|代理|Agent智能体,,,,
+SK158,模型后训练,Post-training|Post training|后训练|模型对齐,,,,
+SK159,大模型推理,LLM Inference|模型推理|推理加速|Inference优化,,,,
+SK160,数据挖掘,Data Mining|DM|挖掘算法|Data Mining算法,,,,
+SK161,用户画像,User Profile|User Portrait|画像标签|用户标签体系,,,,
+SK162,数据开发,Data Development|数仓开发|数据工程|Data Engineer,,,,
+SK163,大数据,Big Data|大数据开发|大数据平台|BigData,,,,
+SK164,NoSQL,NoSql|非关系型数据库|NoSQL数据库,,,,
+SK165,向量数据库,Vector Database|向量检索库|Embedding存储|向量库,,,,
+SK166,报表开发,Report|BI报表|数据报表|报表工具,,,,
+SK167,Python数据处理,Pandas|NumPy|pandas数据分析,,,,
+SK168,软件测试,Testing|Test|QA|质量保证|测试工程师,,,,
+SK169,接口测试,API Testing|Interface Test|接口自动化|Postman测试,,,,
+SK170,测试开发,SDET|Test Development|测开|测试开发工程师,,,,
+SK171,单元测试,Unit Test|UT|单元用例|JUnit测试,,,,
+SK172,黑盒测试,Black Box|黑盒|功能测试|Black-box Testing,,,,
+SK173,白盒测试,White Box|白盒|代码级测试|White-box Testing,,,,
+SK174,持续测试,Continuous Testing|CI测试|流水线测试|DevOps测试,,,,
+SK175,缺陷管理,Bug Management|缺陷跟踪|Bug跟踪|Issue管理,,,,
+SK176,移动端测试,Mobile Testing|App测试|兼容性测试|手机端测试,,,,
+SK177,安全测试,Security Testing|渗透测试|漏洞测试|Security Test,,,,
+SK178,测试框架,Test Framework|自动化框架|Pytest|JUnit框架,,,,
+SK179,运维开发,Ops Development|SRE开发|运维工具开发|DevOps开发,,,,
+SK180,SRE,Site Reliability Engineering|站点可靠性工程|稳定性工程师,,,,
+SK181,基础设施,Infrastructure|Infra|基础架构|IT基础设施,,,,
+SK182,部署发布,Deployment|发布部署|上线发布|Deploy,,,,
+SK183,Shell脚本,Shell|Bash|bash脚本|Shell编程,,,,
+SK184,服务器运维,Server Ops|主机运维|系统运维|运维工程师,,,,
+SK185,容器化,Containerization|容器技术|容器部署|Container,,,,
+SK186,产品经理,PM|Product Manager|产品策划|产品负责人,,,,
+SK187,产品策划,Product Planning|策划|产品规划|Product Planner,,,,
+SK188,PRD撰写,PRD|Product Requirement Document|产品需求文档|需求文档,,,,
+SK189,数据分析产品,Product Data|数据产品经理|Data PM,,,,
+SK190,产品运营,Product Operation|运营策划|用户运营|Operation,,,,
+SK191,路线图规划,Roadmap|产品路线图|版本规划|产品规划图,,,,
+SK192,需求优先级,Priority|需求排序|P0/P1需求|优先级管理,,,,
+SK193,UI设计,UI|User Interface|界面设计|UI视觉设计,,,,
+SK194,插画设计,Illustration|原画|插画师|Illustrator,,,,
+SK195,Maya,maya|Autodesk Maya|3D建模Maya|Maya建模,,,,
+SK196,3D设计,3D Design|三维设计|3D建模|3D Artist,,,,
+SK197,动效设计,Motion Design|动效|交互动效|Animation设计,,,,
+SK198,用户体验设计,UX|User Experience|体验设计|UED,,,,
+SK199,图标设计,Icon Design|图标|Icon|界面图标,,,,
+SK200,原型图,Wireframe|低保真原型|线框稿|Mockup,,,,

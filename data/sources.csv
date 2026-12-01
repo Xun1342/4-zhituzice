@@ -1,0 +1,19 @@
+﻿source_id,name,level,type,url,license,fields,access,used_in,status,note
+S01,国家统计局·国家数据,A,统计接口,https://data.stats.gov.cn,政府公开信息，免费查询；引用须标注来源与年份,行业平均工资、就业人员数、年度,网页逐项查询,,registered_unused,本轮全国参考分位（profiles 的 NATIONAL 7 行）由市场样本聚合，不是本接口数值；登记备查，不冒充已用，待补全国接口数值后再改状态
+S02,人力资源和社会保障部·企业薪酬调查信息,A,分位校验,https://www.mohrss.gov.cn/SYrlzyhshbzb/laodongguanxi_/fwyd/202607/t20260708_579822.html,政府公开信息，引用标注来源与年份,职业中类 P25/P50/P75（万元/年）,网页抓取一次，结果落 ingest_report.json,data/real/ingest_report.json（national_mohrss 段，用于校验本地分位不跑偏）,used,只做校验，不当报价依据
+S03,福建省统计局·城镇单位就业人员年平均工资,A,统计公报,https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm；https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm,政府公开信息，引用标注来源与年份，不二次分发,行业平均工资、增长率、年度,网页表格，人工转录,data/real/industry_wage.json（福建 4 行，2024/2025 两年）,used,行业工资趋势段的三段数据来源
+S04,福州市统计局,A,统计公报,http://tjj.fuzhou.gov.cn,政府公开信息，引用标注来源与年份,本地行业工资（计划用）,网页查询,,registered_unused,本轮未取到可用表格，报价仍用省级与市场样本；登记备查，不冒充已用
+S05,巨潮资讯网（A 股年报）,A,年报原文,http://www.cninfo.com.cn,公开披露文件，引用标注公司、年度、页码，不二次分发 PDF,员工人数、支付给职工的现金、营业收入、研发人员占比,按公司代码检索年度报告 PDF，PyMuPDF 取表,data/real/companies_full.json（A 股 9 家）,used,每家公司 source_url 已写入 companies_full.json，可逐条回溯
+S06,香港交易所披露易（港股年报）,A,年报原文,https://www.hkexnews.hk,公开披露文件，引用标注公司、年度、页码，不二次分发 PDF,雇员总数、雇员福利开支、营业收入,按股票代码检索年报 PDF；港币列示先按当年平均汇率折算,data/real/companies_full.json（港股 3 家）；data/images/hk_nd/ 年报截图 3 张,used,腾讯「雇员福利开支」口径不可比，已按计划书剔除，不进人均比较
+S07,上交所 / 深交所,A,原始披露场所,http://www.sse.com.cn；http://www.szse.cn,公开披露文件,与巨潮同一批年报,本轮经巨潮镜像获取，未直接调两所接口,,registered_mirror,登记为原始披露场所，实际取数走巨潮；不重复计一次来源
+S08,统计局年度页表格截图（图像源）,A,图像/OCR,https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm；https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm,政府公开信息截图，仅存档比对，不二次分发,行业平均工资表（2024、2025 两页）,浏览器截表格区域 → 本机 OCR → 与接口值逐一比对,data/images/r3_stats/fj2024.png；data/images/r3_stats/fj2025.png；data/processed/r3_stats_ocr_compare.json；data/processed/r3_stats_ocr_compare.md,used,项目「图像类异构数据」的正式证据，非可选校验
+S09,IBM HR Analytics Attrition（Kaggle 开源）,开源,风险先验,https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset,Kaggle 公开数据集（社区许可），仅作特征先验,"1,470 条员工记录、237 条离职、岗位/职级/满意度等特征",下载 CSV，离线训练，产物落 data/processed/algo_review 与 family_risk_prior.json,data/real/family_risk_prior.json；data/real/model_calibration.json；data/processed/algo_review/,used,外部样本只提供排序先验；企业未填离职数据时只给分档不给比例
+S10,中国统计年鉴,A,年鉴,https://www.stats.gov.cn/sj/ndsj/,政府公开信息，引用标注年份,行业就业与工资（计划用）,网页查询,,registered_unused,本轮未取数，登记备查
+S11,智联招聘·天池数据集,B,招聘平台样本,https://tianchi.aliyun.com/dataset/,平台公开数据集，仅用于市场样本聚合，不对外分发原始记录,岗位名、城市、薪资、技能、JD 文本,离线 CSV，按 19 字段契约清洗,data/real/market_samples.json（1786 条）,used,只做分位样本，不用单条记录下结论
+S12,猎聘（福建/福州在招岗位）,B,招聘平台样本,https://www.liepin.com,公开岗位卡片信息，仅采集卡片字段，不采简历与联系方式,岗位名、城市、薪资、技能,限速抓取岗位卡片，遇验证码即停,data/real/market_samples.json（704 条）,used,地方样本主力；限速与熔断记录见采集日志
+S13,牛客网·校招岗位,B,招聘平台样本,https://www.nowcoder.com,公开岗位卡片信息,岗位名、城市、薪资、技能,按公司页抓取，失败即熔断,data/real/market_samples.json（442 条）,used,校招样本偏低薪，分位时与社招分层统计
+S14,深圳开放数据平台,B,政府开放数据（岗位）,https://opendata.sz.gov.cn,政府开放数据许可，允许再利用,岗位名称、薪资区间、区域,下载 CSV,data/real/market_samples.json（235 条）,used,异地对标样本，用于验证口径而非本地报价
+S15,企业官网招聘页（网易/用友等）,B,企业公开岗位,https://hr.163.com；https://www.yonyou.com,企业公开岗位页面，仅采公开卡片,岗位名、职责、要求、技能、发布时间、原始链接,按官网列表页抓取，字段按 19 字段契约,data/real/official_jobs_enriched.csv（1397 条）；data/real/skill_demand.json,used,R1 数据；技能聚类与岗位族边界的证据
+S16,《中华人民共和国劳动合同法》,A,法规原文,https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394622.html,法律法规，公开引用,试用期、工资支付、解除条款,人社部法规页原文，逐条入库,data/real/kb.jsonl（policy 类 36 条）,used,知识库三类来源之一；检索命中必须带条文定位
+S17,内部人事规范示例（本项目自造）,C,演示文档,（无外部来源，本地自造）,本项目自造，仅演示用，不对外分发,薪酬带宽、审批阈值、留人动作,手写入库,data/real/kb.jsonl（caliber 类 69 条）,used,计划书允许的内部人事规范示例；页面已标注「非法规」，不得当合规依据
+S18,BOSS 直聘 / 拉勾（渠道建议引用）,B,渠道信息,https://www.zhipin.com；https://www.lagou.com,仅引用渠道名称，不采数据,渠道名称,不采集,,registered_unused,只出现在执行路径的渠道建议文案里，未取任何数据，登记以免误认为已采

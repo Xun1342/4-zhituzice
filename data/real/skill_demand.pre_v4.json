@@ -1,0 +1,246 @@
+{
+ "算法工程师": [
+  {
+   "skill": "大模型",
+   "count": 17
+  },
+  {
+   "skill": "Angular",
+   "count": 16
+  },
+  {
+   "skill": "Agent",
+   "count": 15
+  },
+  {
+   "skill": "模型后训练",
+   "count": 12
+  },
+  {
+   "skill": "强化学习",
+   "count": 11
+  },
+  {
+   "skill": "监督微调",
+   "count": 10
+  },
+  {
+   "skill": "自然语言处理",
+   "count": 9
+  },
+  {
+   "skill": "ClickHouse",
+   "count": 9
+  },
+  {
+   "skill": "Spring Cloud",
+   "count": 4
+  },
+  {
+   "skill": "推荐系统",
+   "count": 4
+  },
+  {
+   "skill": "人类反馈强化学习",
+   "count": 3
+  },
+  {
+   "skill": "用户研究",
+   "count": 3
+  },
+  {
+   "skill": "小程序",
+   "count": 3
+  },
+  {
+   "skill": "小程序开发",
+   "count": 3
+  },
+  {
+   "skill": "前端开发",
+   "count": 2
+  },
+  {
+   "skill": "大模型推理",
+   "count": 2
+  },
+  {
+   "skill": "数据挖掘",
+   "count": 2
+  },
+  {
+   "skill": "TensorFlow",
+   "count": 2
+  },
+  {
+   "skill": "数据开发",
+   "count": 2
+  },
+  {
+   "skill": "Web开发",
+   "count": 2
+  }
+ ],
+ "后端开发": [
+  {
+   "skill": "全栈开发",
+   "count": 17
+  },
+  {
+   "skill": "Agent",
+   "count": 13
+  },
+  {
+   "skill": "测试开发",
+   "count": 11
+  },
+  {
+   "skill": "Angular",
+   "count": 10
+  },
+  {
+   "skill": "ClickHouse",
+   "count": 9
+  },
+  {
+   "skill": "React",
+   "count": 8
+  },
+  {
+   "skill": "Web开发",
+   "count": 6
+  },
+  {
+   "skill": "服务端开发",
+   "count": 6
+  },
+  {
+   "skill": "测试用例设计",
+   "count": 5
+  },
+  {
+   "skill": "大模型推理",
+   "count": 4
+  },
+  {
+   "skill": "基础设施",
+   "count": 4
+  },
+  {
+   "skill": "小程序开发",
+   "count": 4
+  },
+  {
+   "skill": "黑盒测试",
+   "count": 4
+  },
+  {
+   "skill": "Java",
+   "count": 3
+  },
+  {
+   "skill": "移动端开发",
+   "count": 3
+  },
+  {
+   "skill": "UI设计",
+   "count": 3
+  },
+  {
+   "skill": "Flink",
+   "count": 3
+  },
+  {
+   "skill": "多模态",
+   "count": 2
+  },
+  {
+   "skill": "强化学习",
+   "count": 2
+  },
+  {
+   "skill": "Linux",
+   "count": 2
+  }
+ ],
+ "前端开发": [
+  {
+   "skill": "移动端开发",
+   "count": 2
+  },
+  {
+   "skill": "UE5",
+   "count": 1
+  }
+ ],
+ "软件测试": [
+  {
+   "skill": "软件测试",
+   "count": 17
+  },
+  {
+   "skill": "Agent",
+   "count": 7
+  },
+  {
+   "skill": "测试用例设计",
+   "count": 6
+  },
+  {
+   "skill": "黑盒测试",
+   "count": 4
+  },
+  {
+   "skill": "产品策划",
+   "count": 3
+  },
+  {
+   "skill": "回归测试",
+   "count": 2
+  },
+  {
+   "skill": "基础设施",
+   "count": 2
+  },
+  {
+   "skill": "小程序开发",
+   "count": 2
+  },
+  {
+   "skill": "移动端测试",
+   "count": 2
+  },
+  {
+   "skill": "缺陷管理",
+   "count": 1
+  },
+  {
+   "skill": "Angular",
+   "count": 1
+  },
+  {
+   "skill": "大模型推理",
+   "count": 1
+  },
+  {
+   "skill": "白盒测试",
+   "count": 1
+  },
+  {
+   "skill": "Photoshop",
+   "count": 1
+  },
+  {
+   "skill": "安全测试",
+   "count": 1
+  },
+  {
+   "skill": "自动化测试",
+   "count": 1
+  },
+  {
+   "skill": "产品经理",
+   "count": 1
+  }
+ ]
+}

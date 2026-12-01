@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-11-25",
+  "cases": 10,
+  "checks": 41,
+  "hit": 40,
+  "miss": 0,
+  "wrong": 1,
+  "hit_rate": 0.9756,
+  "rows": [
+    {
+      "id": "c01_标准企业文档",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 120,
+          "want": 120
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "福州",
+          "want": "福州"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 900000.0,
+          "want": 900000
+        },
+        {
+          "field": "positions",
+          "status": "hit",
+          "got": [
+            {
+              "job_family": "后端开发",
+              "headcount": 3
+            }
+          ],
+          "want": [
+            [
+              "后端开发",
+              3
+            ]
+          ]
+        },
+        {
+          "field": "salary_band",
+          "status": "hit",
+          "got": {
+            "min": 195000.0,
+            "max": 286000.0
+          },
+          "want": [
+            195000,
+            286000
+          ]
+        },
+        {
+          "field": "turnover_count",
+          "status": "hit",
+          "got": 18,
+          "want": 18
+        }
+      ]
+    },
+    {
+      "id": "c02_表格承载字段",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 86,
+          "want": 86
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "厦门",
+          "want": "厦门"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 450000.0,
+          "want": 450000
+        },
+        {
+          "field": "positions",
+          "status": "hit",
+          "got": [
+            {
+              "job_family": "前端开发",
+              "headcount": 2
+            }
+          ],
+          "want": [
+            [
+              "前端开发",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_多岗位并发",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 210,
+          "want": 210
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "福州",
+          "want": "福州"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 1200000.0,
+          "want": 1200000
+        },
+        {
+          "field": "positions",
+          "status": "wrong",
+          "got": [
+            {
+              "job_family": "后端开发",
+              "headcount": 4
+            },
+            {
+              "job_family": "测试运维",
+              "headcount": 2
+            }
+          ],
+          "want": [
+            [
+              "后端开发",
+              4
+            ],
+            [
+              "软件测试",
+              2
+            ]
+          ]
+        },
+        {
+          "field": "salary_band",
+          "status": "hit",
+          "got": {
+            "min": 144000.0,
+            "max": 240000.0
+          },
+          "want": [
+            144000,
+            240000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c04_缺预算应追问",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 45,
+          "want": 45
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "泉州",
+          "want": "泉州"
+        },
+        {
+          "field": "positions",
+          "status": "hit",
+          "got": [
+            {
+              "job_family": "算法工程师",
+              "headcount": 2
+            }
+          ],
+          "want": [
+            [
+              "算法工程师",
+              2
+            ]
+          ]
+        },
+        {
+          "field": "budget",
+          "status": "missed_as_expected",
+          "got": null,
+          "want": "应追问"
+        }
+      ]
+    },
+    {
+      "id": "c05_年薪口径",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 320,
+          "want": 320
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "深圳",
+          "want": "深圳"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 2000000.0,
+          "want": 2000000
+        },
+        {
+          "field": "salary_band",
+          "status": "hit",
+          "got": {
+            "min": 300000.0,
+            "max": 450000.0
+          },
+          "want": [
+            300000,
+            450000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_城市冲突",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 150,
+          "want": 150
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 800000.0,
+          "want": 800000
+        }
+      ]
+    },
+    {
+      "id": "c07_分部门加总不符",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 200,
+          "want": 200
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 1000000.0,
+          "want": 1000000
+        },
+        {
+          "field": "conflict",
+          "status": "conflict_hit",
+          "got": "分部门相加与总数不符",
+          "want": "分部门相加与总数不符"
+        }
+      ]
+    },
+    {
+      "id": "c08_年度季度矛盾",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 90,
+          "want": 90
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "广州",
+          "want": "广州"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 1200000.0,
+          "want": 1200000
+        },
+        {
+          "field": "conflict",
+          "status": "conflict_hit",
+          "got": "年度与季度额度矛盾",
+          "want": "年度与季度额度矛盾"
+        }
+      ]
+    },
+    {
+      "id": "c09_缺城市应追问",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 60,
+          "want": 60
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 500000.0,
+          "want": 500000
+        },
+        {
+          "field": "positions",
+          "status": "hit",
+          "got": [
+            {
+              "job_family": "前端开发",
+              "headcount": 2
+            }
+          ],
+          "want": [
+            [
+              "前端开发",
+              2
+            ]
+          ]
+        },
+        {
+          "field": "city",
+          "status": "missed_as_expected",
+          "got": null,
+          "want": "应追问"
+        }
+      ]
+    },
+    {
+      "id": "c10_含离职率与在职",
+      "ok": true,
+      "detail": [
+        {
+          "field": "employees",
+          "status": "hit",
+          "got": 260,
+          "want": 260
+        },
+        {
+          "field": "city",
+          "status": "hit",
+          "got": "福州",
+          "want": "福州"
+        },
+        {
+          "field": "budget",
+          "status": "hit",
+          "got": 1100000.0,
+          "want": 1100000
+        },
+        {
+          "field": "positions",
+          "status": "hit",
+          "got": [
+            {
+              "job_family": "算法工程师",
+              "headcount": 3
+            }
+          ],
+          "want": [
+            [
+              "算法工程师",
+              3
+            ]
+          ]
+        },
+        {
+          "field": "salary_band",
+          "status": "hit",
+          "got": {
+            "min": 336000.0,
+            "max": 504000.0
+          },
+          "want": [
+            336000,
+            504000
+          ]
+        }
+      ]
+    }
+  ]
+}
