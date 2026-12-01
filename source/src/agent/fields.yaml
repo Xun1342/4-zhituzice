@@ -1,0 +1,164 @@
+# B1 字段外置：抽取器与追问器的唯一字段来源
+#
+# 为什么外置：字段名、类型、必填档、追问文案、抽取提示原来散在 extract.py 里，
+# 改一个字段要动代码、改文案要和正则对表；企业文档换一版（多了"编制现状"这种表）
+# 就得改 Python。落成 yaml 后，抽取、追问、LLM 语义补全三处读同一份定义。
+#
+# tier 的含义（决定追问与命中口径，不可随意改）：
+#   decisive  决定性字段，缺失即必须追问（表 5）
+#   corrective 修正性字段，缺失只降低精度，不追问
+#   bonus     加分性字段，缺失不影响主线
+#   semantic  语义型字段，规则抽不到才交大模型，数字字段一律不进这一步
+#   derived   派生/结构字段，由规则顺带产出，不单独追问
+#
+# 注意：key 是对外契约，只能追加、不能改名或换序。
+
+version: 2
+source: "R14 B1 字段外置（抽取器 + 追问器共读）"
+
+fields:
+  - key: employees
+    label: 员工总数
+    type: int
+    tier: decisive
+    unit: 人
+    ask: "公司现有员工总数是多少人？"
+    hint: "同一句里出现 员工/人员/团队/在职/在岗 且紧跟 2–5 位整数 + 人/名；部门人数、招聘人数不算"
+    normalize: "取整数；「XX 人左右的团队」也按整数读"
+
+  - key: city
+    label: 所在城市
+    type: str
+    tier: decisive
+    unit: ""
+    ask: "岗位所在城市是哪一个？"
+    hint: "按城市词典扫描，只认第一个命中；出现多个城市时进冲突待确认，不自行选一个"
+    normalize: "城市名不带「市」后缀"
+
+  - key: positions
+    label: 招聘岗位与人数
+    type: list
+    tier: decisive
+    unit: "人"
+    ask: "本次要招哪些岗位、各招几人？"
+    hint: "招聘/拟招/名额/计划招 语境下的「岗位族 + 人数」；有 L1–L4 级别必须带出（如「后端（L2）3 人」）；与在岗分布互斥"
+    normalize: "job_family 用标准族名；level 只认显式 L1–L4，缺失不猜"
+
+  - key: budget
+    label: 本季度可用预算
+    type: money
+    tier: decisive
+    unit: 元
+    ask: "本季度可用于人力（招聘、留人、调薪）的预算总额是多少？"
+    hint: "必须带 预算/额度/可投入/可用资金/费用总额；「人均」「月薪」「年薪」不是预算"
+    normalize: "万元换算成元；「80 万」=800000"
+
+  - key: salary_band
+    label: 现有岗位薪酬带宽
+    type: dict
+    tier: decisive
+    unit: 元/年
+    ask: "同岗位现有员工的薪酬带宽（下限与上限，月薪或年薪均可）是多少？"
+    hint: "区间必须成对出现（下限-上限，连接符可为 - ~ – — 至 到）；月薪 k 按发薪月数折算（13 薪要读出来），年薪万按 12 个月"
+    normalize: "{min, max} 统一折成元/年"
+
+  - key: turnover_count
+    label: 近 12 个月离职人数
+    type: int
+    tier: corrective
+    unit: 人
+    ask: ""
+    hint: "「离职 人数」紧跟整数 + 人/名；只算主动离职时由企业口径说明覆盖"
+    normalize: "取整数"
+
+  - key: turnover_rate
+    label: 离职率
+    type: ratio
+    tier: derived
+    unit: "%"
+    ask: ""
+    hint: "「离职率」+ 百分比；与 turnover_count 二选一，两者都有时以人数为准"
+    normalize: "百分数转小数（15% → 0.15）"
+
+  - key: turnover_by_family
+    label: 分族离职人数
+    type: list
+    tier: derived
+    unit: 人
+    ask: ""
+    hint: "离职/流失 语境下逐族出现的「族名 + 人数」；这是风险模型唯一的企业实测证据"
+    normalize: "族名用标准名"
+
+  - key: avg_tenure
+    label: 平均在职时长
+    type: float
+    tier: corrective
+    unit: 年
+    ask: ""
+    hint: "「平均在职」+ N 年；不把「2 年 3 个月」折算成小数年"
+    normalize: "保留一位小数"
+
+  - key: benefit_ratio
+    label: 社保与福利成本占比
+    type: ratio
+    tier: corrective
+    unit: "%"
+    ask: ""
+    hint: "必须带 社保/福利/公积金 语境再取百分比，否则会把同一段的离职率、到岗率读错"
+    normalize: "百分数转小数"
+
+  - key: hire_cycle
+    label: 当前平均招聘周期
+    type: float
+    tier: corrective
+    unit: 周
+    ask: ""
+    hint: "招聘周期/到岗周期/平均到岗/招聘时长 + 周/月/天；月按 4.3 周、天按 1/7 周折算"
+    normalize: "统一折成周，保留一位小数"
+
+  - key: business_line
+    label: 主营业务
+    type: str
+    tier: bonus
+    semantic: true
+    unit: ""
+    desc: "公司主要做什么业务"
+    ask: ""
+    hint: "只摘原文，≤60 字，必须带「文档第 N 段」定位；找不到就返回 null，不许概括"
+    normalize: "原文摘录，不改写"
+
+  - key: pain_points
+    label: 用人痛点
+    type: str
+    tier: bonus
+    semantic: true
+    unit: ""
+    desc: "用人上的主要痛点"
+    ask: ""
+    hint: "痛点/问题/困难/卡点 段落；命中的是标题时顺延到下一段正文，标题本身不算痛点"
+    normalize: "≤80 字"
+
+  - key: headcount_by_family
+    label: 分族在岗人数
+    type: dict
+    tier: derived
+    unit: 人
+    ask: ""
+    hint: "在岗/现有/在职/分布/编制现状 语境下的「族名 + 人数」；与 positions 互斥，不能当成本次编制"
+    normalize: "{族名: 人数}"
+
+# 追问器的总约束（生成式改写也只允许在这条约束内动措辞）
+question_policy:
+  max_per_round: 3
+  max_chars: 40
+  rules:
+    - "只能问 decisive 字段，不得新增字段"
+    - "问题里不得出现任何数字（人数、金额、年限都不行）"
+    - "不给建议、不给结论，只问事实"
+    - "不超过 40 字，一句话"
+
+# 抽取器的总约束（写进 LLM 语义补全的系统提示）
+extract_policy:
+  evidence: "每个值必须带文档段落定位，没有定位等于没有"
+  conflict: "同一字段多个值时标记待确认，不自行取舍"
+  number_rule: "数字字段只走规则，绝不交大模型补"

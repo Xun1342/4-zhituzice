@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% set active = 'mirror' %}
+{% block title %}求职参考 · 职途智策{% endblock %}
+
+{% block content %}
+<h1>求职参考</h1>
+<p class="lead">用同一套市场数据，查某个岗位在某座城市的价位，作为谈薪参考。本页复用薪资分位接口，不做额外推理。</p>
+
+<div class="card tight">
+  <div class="ask" style="grid-template-columns:220px 220px 220px 120px; align-items:end">
+    <div><label class="hint">岗位族</label>
+      <select id="fam">{% for f in ["后端","前端","算法","数据","测试运维","产品运营","设计"] %}<option>{{ f }}</option>{% endfor %}</select></div>
+    <div><label class="hint">城市</label>
+      <select id="city">{% for c in ["福州","厦门","杭州","上海","深圳","北京","广州","成都"] %}<option>{{ c }}</option>{% endfor %}</select></div>
+    <div><label class="hint">你的工作年限</label>
+      <select id="yrs"><option value="1">0-1 年</option><option value="2" selected>2-3 年</option>
+        <option value="5">4-6 年</option><option value="8">7 年以上</option></select></div>
+    <div><button class="btn" id="go">看行情</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <div id="out"><div class="empty">选择后查看</div></div>
+</div>
+
+<figure class="photo cap-below" data-reveal data-parallax style="margin:22px 0 0">
+  <img src="{{ url_for('static', filename='img/team_work.webp') }}"
+       srcset="{{ url_for('static', filename='img/team_work@900.webp') }} 900w,
+               {{ url_for('static', filename='img/team_work.webp') }} 1600w"
+       sizes="(max-width:1080px) 94vw, 900px"
+       alt="一张长桌上几个人各自对着笔记本，屏幕上开着代码与文档" loading="lazy" decoding="async">
+  <div class="cap">入职前确认分工：协作对象与负责范围。
+    <span class="src">Photo · Unsplash License</span></div>
+</figure>
+{% endblock %}
+
+{% block scripts %}
+<script>
+/** 年限→职级只是"选查询口径"，价位本身全部由后端按 (族,城,级别) 实测返回，
+    前端不再自己乘折价系数——这是本轮把"换视角"和"编数字"分开的关键。 */
+const YRS_TO_LEVEL = { 1:"L1", 2:"L2", 5:"L3", 8:"L4" };
+
+/** 分位刻度尺：与「市场与分位」页同一个组件，单位万元。
+    中位钉在真实比例位置上，P25–P75 画成区间带——不做"填充 50%"的假进度条。 */
+function ruler(lo, mid, hi) {
+  const span = (hi - lo) || 1;
+  const vmin = lo - span * 0.3, vmax = hi + span * 0.3;
+  const at = v => Math.max(0, Math.min(100, (v - vmin) / (vmax - vmin) * 100));
+  const f = v => `${v.toFixed(1)} 万`;
+  return `<div class="ruler"><div class="scale">
+      <div class="base"></div>
+      <div class="band" style="left:${at(lo)}%;width:${at(hi) - at(lo)}%"></div>
+      <div class="tick" style="left:${at(lo)}%"><em>P25 ${f(lo)}</em></div>
+      <div class="tick" style="left:${at(hi)}%"><em>P75 ${f(hi)}</em></div>
+      <div class="pin" style="left:${at(mid)}%"><i>中位 ${f(mid)}</i></div>
+    </div>
+    <div class="axis"><span>${f(vmin)}</span><span>${f(vmax)}</span></div>
+  </div>`;
+}
+
+async function look() {
+  const fam = EL("#fam").value, city = EL("#city").value, yrs = Number(EL("#yrs").value);
+  const level = YRS_TO_LEVEL[yrs] || "L2";
+  EL("#out").innerHTML = `<div class="empty">查询中…</div>`;
+  try {
+    const q = `/api/percentile?job_family=${encodeURIComponent(fam)}&city=${encodeURIComponent(city)}&level=${level}`;
+    const p = await api(q);
+    const lab = FALLBACK_LABEL[p.fallback_level] || { text:"口径未知", cls:"warn" };
+    const p25 = Number(p.p25) * 10000, p50 = Number(p.p50) * 10000, p75 = Number(p.p75) * 10000;
+    const coef = p.basis === "coefficient";
+    const thin = Number(p.sample_size) < 30;
+
+    const words = coef
+      ? `该级别同城实测仅 ${num(p.sample_size)} 条，${wan(p50)} 为按族中位折算的参考值，不是该级别实测中位；谈薪以岗位实际要求为准。`
+      : (thin
+        ? `该级别仅 ${num(p.sample_size)} 条样本，${wan(p50)} 只能作为量级参考；谈薪不低于 ${wan(p25)}，也不把 ${wan(p75)} 当作标准价。`
+        : (level === "L1" || level === "L2"
+          ? `按 ${level} 计算，市场中位 ${wan(p50)}；报价低于 ${wan(p25)} 时建议与其他机会对比。`
+          : `按 ${level} 计算，中位 ${wan(p50)}；向 ${wan(p75)} 谈薪需有可量化的项目产出支撑。`));
+
+    EL("#out").innerHTML = `
+      <div><strong style="font-size:16px">${city} · ${fam} · ${level}</strong>
+        ${p.fallback_level > 1 ? tag(lab.text, lab.cls)
+          : (coef ? tag("按职级系数折算，非该级实测", "warn")
+                  : (thin ? tag(`同城同族实测 · 样本 ${num(p.sample_size)} 条`, "warn") : tag("标准口径", "ok")))}
+        ${thin ? tag(`${num(p.sample_size)} 条低于 30 条门槛，价位仅参考`, "warn") : ""}
+        ${p.fallback_level > 1 ? tag("该城样本不足，已降级", "warn") : ""}</div>
+      <div style="margin-top:16px">${ruler(p25 / 10000, p50 / 10000, p75 / 10000)}</div>
+      <div class="kv" style="margin-top:14px">
+        <div class="k">市场中位（${level}）</div><div><strong>${wan(p50)}/年</strong></div>
+        <div class="k">参考区间 P25–P75</div><div><strong>${wan(p25)} ~ ${wan(p75)}/年</strong>
+          ${coef ? tag("按级别系数折算，非该级实测", "warn") : (thin ? tag("样本偏薄，仅参考", "warn") : tag("同城该级别实测", "ok"))}</div>
+        <div class="k">样本量</div><div>${coef
+          ? `${num(p.sample_size)} 条本格实测 · 按族口径折算（族级等效 ${p.n_eff ? num(p.n_eff) : "—"} 条）`
+          : `${num(p.sample_size)} 条 · 等效 ${p.n_eff ? num(p.n_eff) : "—"} 条 · 更新 ${(p.updated_at||"").slice(0,10)}`}</div>
+      </div>
+      <div class="quote" style="margin-top:14px">${words}</div>
+      <p class="hint" style="margin-top:10px">${p.method ? "口径说明：" + p.method + "。" : ""}
+        价位来自招聘平台公开岗位卡片，年包口径（中位月薪×发薪月数）。不构成薪酬承诺。</p>`;
+  } catch (e) {
+    EL("#out").innerHTML = `<div class="bar danger">${errText(e)}</div>`;
+  }
+}
+EL("#go").onclick = look;
+// 换岗位族 / 城市 / 年限都该立刻重算，不该让用户再点一次"看行情"
+["#fam", "#city", "#yrs"].forEach(sel => EL(sel).addEventListener("change", look));
+look();
+</script>
+{% endblock %}

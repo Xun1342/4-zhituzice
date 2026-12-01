@@ -1,0 +1,5 @@
+# 图像通道依赖（scripts/ocr_channel.py、image_corpus_300.py）
+# Windows 专用：winocr 调系统 OCR，pywin32 提供 COM；Linux 没有对应轮子，不要往服务器装
+winocr==0.0.15; sys_platform == "win32"
+pywin32==312; sys_platform == "win32"
+Pillow==13.0.0

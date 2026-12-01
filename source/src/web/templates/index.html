@@ -1,0 +1,597 @@
+{% extends "base.html" %}
+{% set active = 'upload' %}
+{% block title %}上传需求 · 职途智策{% endblock %}
+
+{% block content %}
+<div class="hero2">
+  <div class="phead" style="margin-bottom:0">
+    <div class="kicker"><svg class="ic"><use href="#i-info"/></svg>招聘方案测算</div>
+    <h1>上传用人需求，生成可追溯的招聘方案</h1>
+    <p>上传用人需求文档（组织、编制、预算、离职情况），先列出已读到与缺失的字段，补齐后生成季度方案；每个数字可回溯至原文或数据源。</p>
+    <ul class="path">
+      <li><b>01</b>字段抽取 · 标注原文段落</li>
+      <li><b>02</b>缺口确认 · 不自动填数</li>
+      <li><b>03</b>方案生成 · 逐条可追溯</li>
+    </ul>
+  </div>
+  <figure class="photo" data-parallax data-reveal style="margin:0">
+    <img src="{{ url_for('static', filename='img/office_corridor.webp') }}"
+         srcset="{{ url_for('static', filename='img/office_corridor@900.webp') }} 900w,
+                 {{ url_for('static', filename='img/office_corridor.webp') }} 1600w"
+         sizes="(max-width:1080px) 94vw, 430px"
+         alt="一间现代办公楼的长走廊，玻璃隔断里是还没坐满的工位" loading="eager" decoding="async" fetchpriority="high">
+    <div class="cap">办公区走廊
+      <span class="src">Photo · Unsplash License</span></div>
+  </figure>
+</div>
+
+<div class="vstats">
+  <div class="vs" data-reveal>
+    <div class="k">市场薪资样本</div>
+    <div class="v" id="vSamples">3,167<small>条</small></div>
+    <div class="x" id="vSamplesNote">720 家企业 · 86 个城市 · 当期采集批次</div>
+  </div>
+  <div class="vs" data-reveal data-delay="80">
+    <div class="k">可计算的分位格</div>
+    <div class="v" id="vCells">251<small>格</small></div>
+    <div class="x" id="vCellsNote">91 格过 n≥30 门槛，其余逐级降级并标注</div>
+  </div>
+  <div class="vs" data-reveal data-delay="160">
+    <div class="k">单次推演耗时</div>
+    <div class="v" id="vTime">40<small>秒内</small></div>
+    <div class="x" id="vTimeNote">全局硬超时 · 最多 6 步 · 每次调用都留轨迹</div>
+  </div>
+</div>
+
+<!-- 图像通道：扫描件/截图这条通路一直是跑着的（30 条合成样例 + 真实截图），
+     但页面上只剩上传框一句"也能认"，没有入口。这里给一行能力条，点开看样例。 -->
+<div class="capbar" id="capBar" hidden>
+  <span class="lb"><svg class="ic"><use href="#i-eye"/></svg>图像通道</span>
+  <span class="it">离线 OCR · 字准 <b id="capAcc">—</b></span>
+  <span class="it">合成 <b id="capSynth">—</b> 张 · 真实 <b id="capReal">—</b> 张</span>
+  <span class="it">字段命中 岗位 <b id="capH1">—</b> · 薪资 <b id="capH2">—</b> · 年限 <b id="capH3">—</b></span>
+  <span class="it">待复核 <b id="capRev">—</b> 张</span>
+  <span class="sp"></span>
+  <button class="lnk" id="capToggle" type="button">看样例</button>
+</div>
+<div class="capdrawer" id="capDrawer" hidden></div>
+
+<div class="card intake" data-reveal data-delay="120">
+  <div class="ih">
+    <div class="step">第一步 · 需求文档</div>
+    <h2>上传用人需求</h2>
+    <p class="il">组织、人数、预算、离职情况，写到哪算到哪；读完先列可算项与缺失项。</p>
+  </div>
+
+  <div class="upload" id="drop">
+          <svg class="ill" viewBox="0 0 80 80" fill="none">
+            <rect x="14" y="10" width="36" height="46" rx="5" fill="#EDF4FA" stroke="#C0D5E4" stroke-width="1.6"/>
+            <path d="M38 10v13h12" stroke="#C0D5E4" stroke-width="1.6"/>
+            <path d="M22 30h18M22 37h20M22 44h12" stroke="#9DBFD4" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="57" cy="55" r="15" fill="#0F4C75"/>
+            <path d="M57 63V47m0 0l-5 5m5-5l5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <b>拖入文档，或点击选择（最多 5 份）</b>
+          <span id="limitNote">Word / PDF / Excel 都能读；扫描件和截图里的字也能认</span>
+          <div class="or"><span class="ln"></span><em>或者</em><span class="ln"></span></div>
+          <div style="margin-top:12px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;align-items:center">
+            <a class="btn ghost sm" href="#" id="useSample"><svg class="ic"><use href="#i-doc"/></svg>用示例文档试试</a>
+            <span class="hint" id="uploadTip"></span>
+          </div>
+        </div>
+  </div>
+
+  <input type="file" id="file" accept=".docx,.pdf,.xlsx" multiple hidden>
+
+  <div class="actions" style="margin-top:6px">
+    <button class="btn" id="btnUpload" disabled><svg class="ic"><use href="#i-arrow"/></svg>上传并解析</button>
+    <span class="hint">先核对字段，再生成方案</span>
+  </div>
+  <p class="hint" style="margin-top:8px">文档用于字段抽取与方案推演；开启模型抽取时，相关文本会发送至 DeepSeek 接口。</p>
+
+  <div id="extractEmpty" class="empty" style="margin-top:14px">上传后在此显示读到与缺失的字段。</div>
+
+  <div class="sec" style="margin:30px 0 10px"><span class="bar"></span><b>没有文档：直接描述需求</b>
+    <span class="tail">无需附件</span></div>
+  <textarea id="intakeText" rows="2"
+    style="width:100%;box-sizing:border-box;border:1px solid #d7e0e8;border-radius:10px;padding:12px 14px;font-size:14px;font-family:inherit;line-height:1.75;background:#fff;resize:vertical"
+    placeholder="例：我们在福州，118 人，想招 3 个后端，预算 90 万"></textarea>
+  <div class="actions" style="margin-top:10px">
+    <button class="btn ghost" id="btnIntake"><svg class="ic"><use href="#i-check"/></svg>解析成上下文</button>
+    <span class="hint" id="intakeTip">读出的数可修改</span>
+  </div>
+  <div id="intakeResult" hidden style="margin-top:12px"></div>
+
+  <div id="extractBox" hidden>
+    <div class="divider"></div>
+    <div class="sec"><span class="bar"></span><b>读到的字段</b><span class="tail" id="blocksTag"></span></div>
+    <div class="stat" id="coverage"></div>
+    <div id="missingBar"></div>
+    <div id="pendingBar"></div>
+    <div id="roadBar"></div>
+    <div id="levelBar"></div>
+    <div id="conflictBar"></div>
+
+    <div class="sec" style="margin-top:24px"><span class="bar"></span><b>字段与依据位置</b>
+      <span class="tail">点开可看原文位置<span id="extractMode"></span></span></div>
+    <div class="tblwrap">
+      <table id="fieldTable">
+        <thead><tr><th style="width:120px">字段</th><th style="width:140px">值</th><th style="width:110px">依据位置</th><th>原文片段</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="askBox" hidden>
+      <div class="sec" style="margin-top:24px"><span class="bar"></span><b>需要确认的项</b>
+        <span class="tail" id="askCount"></span></div>
+      <div class="askblk">
+        <div class="ask" id="askList"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btnComplete"><svg class="ic"><use href="#i-check"/></svg>提交确认</button>
+      <button class="btn ghost" id="btnPlan"><svg class="ic"><use href="#i-wb"/></svg>进入推演</button>
+      <span class="hint" id="planTip"></span>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="margin:26px 0 14px"><span class="bar"></span><b>与人工做法、脚本模板对比</b></div>
+<div class="ctab">
+  <table>
+    <thead>
+      <tr><th style="width:24%">场景：下季度招 3 个后端</th><th>人工做法</th><th>脚本模板</th><th class="hl">本系统</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="dim">拿到方案要多久</td><td>3 天<small>（翻文档、问同行、Excel 试算）</small></td><td>半天<small>（阈值写死，改一次重来一次）</small></td><td class="hl good">推演约 0.2 秒，整链路上限 40 秒</td></tr>
+      <tr><td class="dim">报价拿什么撑</td><td>HR 经验与同行口头报价</td><td>固定区间，无样本量</td><td class="hl good">P50 18.2 万（福州后端实测 n=82）</td></tr>
+      <tr><td class="dim">结论能不能回溯</td><td>不能</td><td class="bad">不能（依据完整度 0.00）</td><td class="hl good">每条附原文段落或数据字段（0.99）</td></tr>
+      <tr><td class="dim">预算从 90 万砍到 70 万</td><td>整体重做</td><td>改公式，易漏项</td><td class="hl good">改预算即重算，自动生成三套备选</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const LABELS = {
+  employees:"员工总数", city:"所在城市", positions:"招聘岗位与人数", budget:"本季度可用预算",
+  salary_band:"现有岗位薪酬带宽", turnover_count:"近 12 个月离职人数", turnover_rate:"离职率",
+  avg_tenure:"平均在职时长", benefit_ratio:"社保福利占比", hire_cycle:"平均招聘周期",
+  business_line:"业务方向", pain_points:"主要痛点",
+  headcount_by_family:"各岗位族在岗人数", turnover_by_family:"离职集中的岗位族",
+};
+/** 上传上限与后缀以 /api/health 的 limits 为准（后端从 config.yaml 读），
+    这里只保留一份兜底值，接口拿不到时也不会把页面卡死。 */
+const LIMITS = { maxMB: 20, ext: [".docx", ".pdf", ".xlsx"] };
+function renderLimits() {
+  EL("#limitNote").innerHTML =
+    `${LIMITS.ext.join(" / ")} · 单个不超过 ${LIMITS.maxMB}MB · 最多 5 份一起读`;
+}
+/** 三张统计卡同理：规模随数据目录变（mock 与 real 差两个数量级），不能写死在模板里 */
+function renderDataset(ds) {
+  if (!ds || !ds.samples) return;
+  const modeTip = ds.mode === "real" ? "当期采集批次" : "可复现演示基线";
+  EL("#vSamples").innerHTML = `${num(ds.samples)}<small>条</small>`;
+  EL("#vSamplesNote").textContent =
+    `${num(ds.companies)} 家企业 · ${num(ds.cities)} 个城市 · ${modeTip}`;
+  if (ds.cells) {
+    EL("#vCells").innerHTML = `${num(ds.cells)}<small>格</small>`;
+    EL("#vCellsNote").textContent =
+      `${num(ds.cells_over_threshold)} 格过 n≥${ds.threshold} 门槛，其余逐级降级并标注`;
+  }
+}
+renderLimits();
+(async () => {
+  try {
+    const h = await api("/api/health");
+    const l = h.limits || {};
+    if (l.upload_max_mb) LIMITS.maxMB = Number(l.upload_max_mb);
+    if (Array.isArray(l.upload_allowed_ext) && l.upload_allowed_ext.length) LIMITS.ext = l.upload_allowed_ext;
+    renderLimits();
+    if (l.tool_timeout_sec) {
+      EL("#vTime").innerHTML = `${l.tool_timeout_sec}<small>秒内</small>`;
+      EL("#vTimeNote").textContent = `整链路超时上限 · 最多 ${l.max_steps} 步 · 每步留痕`;
+    }
+    renderDataset(h.dataset);
+  } catch (e) { /* 接口不可达时沿用兜底值 */ }
+})();
+
+/** 图像通道能力条：/api/image-channel 只回统计与样例前 100 字，不回整份 OCR 原文
+    （原文里有识别错的人名，不该外露）。接口没跑过时整条不显示，不占位。 */
+(async () => {
+  let ch = null;
+  try { ch = await api("/api/image-channel"); } catch (e) { return; }
+  const bar = EL("#capBar"), drawer = EL("#capDrawer"), btn = EL("#capToggle");
+  EL("#capAcc").textContent = Math.round((Number(ch.char_acc_avg) || 0) * 100) + "%";
+  EL("#capSynth").textContent = num(ch.synth_count);
+  EL("#capReal").textContent = num(ch.real_count);
+  EL("#capRev").textContent = num(ch.needs_review);
+  const hit = ch.hit || {};
+  const pct = v => Math.round((Number(v) || 0) * 100) + "%";
+  EL("#capH1").textContent = pct(hit.job_title);
+  EL("#capH2").textContent = pct(hit.salary_year);
+  EL("#capH3").textContent = pct(hit.work_year);
+  const rows = (ch.samples || []).map(s => `<tr>
+      <td class="mono">${s.file || "—"}</td>
+      <td>${s.kind === "real_shot" ? "真实截图" : "合成样例"}</td>
+      <td>${s.need_review ? tag("需复核", "warn") : tag("可直接用", "ok")}</td>
+      <td class="mono">${(s.ocr_head || "").slice(0, 60)}…</td></tr>`).join("");
+  drawer.innerHTML = `
+    <table><thead><tr><th>文件</th><th>类型</th><th>复核</th><th>OCR 前 60 字</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="4">暂无样例</td></tr>`}</tbody></table>
+    <p style="margin:10px 0 0">合成样例是渲染出的招聘截图，用来量字准与字段命中；真实截图取自统计局页面表格区域。
+      字准 ${Math.round((Number(ch.char_acc_avg) || 0) * 100)}%，识别结果一律带"复核"标记，误识只标注、不自动改数。</p>`;
+  bar.hidden = false;
+  btn.onclick = () => {
+    drawer.hidden = !drawer.hidden;
+    btn.textContent = drawer.hidden ? "看样例" : "收起";
+  };
+})();
+let fileId = null, fileIds = [], extract = null, lastName = "", picked = [];
+
+const drop = EL("#drop"), fileInput = EL("#file");
+drop.addEventListener("click", () => fileInput.click());
+["dragover","dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { if (e.dataTransfer.files.length) pick(e.dataTransfer.files); });
+fileInput.addEventListener("change", () => fileInput.files.length && pick(fileInput.files));
+
+function pick(files) {
+  const arr = Array.from(files || []);
+  if (!arr.length) return;
+  const bad = [];
+  arr.forEach(f => {
+    const ext = "." + (f.name.split(".").pop() || "").toLowerCase();
+    if (LIMITS.ext.indexOf(ext) < 0) { bad.push(`${f.name} 类型不支持`); return; }
+    if (f.size > LIMITS.maxMB * 1024 * 1024) { bad.push(`${f.name} 超过 ${LIMITS.maxMB}MB`); return; }
+    if (!picked.some(p => p.name === f.name && p.size === f.size)) picked.push(f);
+  });
+  if (picked.length > 5) picked = picked.slice(0, 5);
+  EL("#uploadTip").textContent = bad.length
+    ? bad.join("；")
+    : `已选 ${picked.length} 份：${picked.map(f => f.name).join("、")}`;
+  EL("#btnUpload").disabled = picked.length === 0;
+  EL("#btnUpload").onclick = uploadAll;
+}
+
+async function uploadAll() {
+  const btn = EL("#btnUpload");
+  btn.disabled = true; btn.textContent = "解析中…";
+  try {
+    fileIds = [];
+    lastName = picked.length === 1 ? picked[0].name : `${picked.length} 份文档`;
+    for (const f of picked) {
+      const fd = new FormData(); fd.append("file", f);
+      const up = await api("/api/upload", { method:"POST", form: fd });
+      fileIds.push(up.file_id);
+    }
+    fileId = fileIds[0];
+    extract = fileIds.length > 1
+      ? await api("/api/extract_multi", { method:"POST", body: { file_ids: fileIds } })
+      : await api("/api/extract", { method:"POST", body: { file_id: fileIds[0] } });
+    render();
+  } catch (e) {
+    EL("#uploadTip").textContent = errText(e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<svg class="ic"><use href="#i-arrow"/></svg>上传并解析';
+  }
+}
+
+function render() {
+  EL("#extractEmpty").hidden = true;
+  EL("#extractBox").hidden = false;
+  const src = extract.source || null;
+  const srcTxt = src && src.source_type === "pdf+ocr"
+    ? `PDF 扫描件 · OCR ${(src.ocr_pages || []).length} 页`
+    : src && src.source_type === "pdf" ? `PDF ${src.page_count || ""} 页`
+    : src && src.source_type === "xlsx" ? `Excel ${src.sheet_count || ""} 张表`
+    : "";
+  EL("#blocksTag").textContent = `读完 ${extract.blocks_count || 0} 个文本块${srcTxt ? " · " + srcTxt : ""}`;
+
+  const cov = extract.coverage || {};
+  EL("#coverage").innerHTML = `
+    <div class="box"><div class="n">${cov.decisive_hit || "—"}</div><div class="l">关键字段</div></div>
+    <div class="box"><div class="n">${cov.corrective_hit || "—"}</div><div class="l">影响结论</div></div>
+    <div class="box"><div class="n">${cov.bonus_hit || "—"}</div><div class="l">背景信息</div></div>
+    <div class="box"><div class="n">${extract.blocks_count || 0}</div><div class="l">可回溯段落</div></div>`;
+
+  // 缺失字段：先说清"没读到什么"，不让用户以为方案是全的
+  const miss = extract.missing || [];
+  // 多文档：逐份报覆盖率，别让人以为"合并=每份都读全了"
+  const srcList = (extract.sources || []).map(s =>
+    `${s.name}：${(s.coverage || {}).decisive_hit || "—"} 决定性 / ${s.blocks || 0} 块${s.source && s.source.source_type === "pdf+ocr" ? "（含 OCR）" : ""}`
+  ).join("；");
+  const srcNote = srcList ? `<div class="conflict" style="border-color:#cfe1ee;background:#f7fbfe">
+      <div class="hd"><b>${(extract.sources || []).length} 份文档分别读到什么</b></div>
+      <div style="padding:0 4px 8px;color:#234;font-size:13px">${srcList}</div></div>` : "";
+  // OCR 来源必须显式降权：扫描件数字会误识（2.3 年被读成 23 年），不能当成已核实
+  const ocrNote = (extract.review && extract.review.ocr) ? `<div class="conflict" style="border-color:#e8d9a8;background:#fffaf0">
+      <div class="hd"><svg class="ic" style="stroke:#b8862a"><use href="#i-warn"/></svg>
+      扫描件文字由 OCR 识别，小数位与连接符易错</div>
+      <div style="padding:0 4px 8px;color:#5d4a1e;font-size:13px">已做空格、断数字与区间连接符的归一，但识别不可逆，进推演前请核对字段表。</div>
+    </div>` : "";
+  EL("#missingBar").innerHTML = srcNote + ocrNote + (miss.length ? `<div class="conflict" style="border-color:#e8d9a8;background:#fffaf0">
+      <div class="hd"><svg class="ic" style="stroke:#b8862a"><use href="#i-warn"/></svg>
+      还缺 ${miss.length} 项信息</div>
+      <ul>${miss.map(f => `<li><b>${LABELS[f] || f}</b>${["city","positions"].indexOf(f) >= 0 ? " · 没有它出不了方案" : " · 没有它结论会打折"}</li>`).join("")}</ul>
+      <details class="det"><summary>缺的部分怎么处理</summary><div class="db">
+        <p>缺项不会自动补数，方案中标注降级，并在追问里向你要。</p>
+        <p>城市、岗位这两个决定性项缺失时不出方案。</p>
+      </div></details>
+    </div>` : "");
+
+  // 岗位级别没读到时必须说清：报价会改用族默认口径，这是口径差异，不是小瑕疵
+  const posV = ((extract.fields || {}).positions || {}).value || [];
+  const noLevel = Array.isArray(posV) && posV.some(p => !p.level);
+  EL("#levelBar").innerHTML = noLevel ? `<div class="conflict" style="border-color:#e8d9a8;background:#fffaf0">
+      <div class="hd"><svg class="ic" style="stroke:#b8862a"><use href="#i-warn"/></svg>
+      岗位没写职级</div>
+      <div style="padding:2px 4px 0;color:#5d4a1e;font-size:13px">报价将按全岗位平均分位给，可能与目标职级不符。</div>
+      <details class="det"><summary>会差在哪</summary><div class="db">
+        <p>同岗初级与高级薪资可差一倍，未写职级只能按平均分位报价。</p>
+        <p>补一个职级（如 L2）即可；不补则标注待确认。</p>
+      </div></details>
+    </div>` : "";
+
+  // 冲突：必须让用户确认，系统不替人做决定
+  const cf = extract.conflicts || [];
+  EL("#conflictBar").innerHTML = cf.length ? `<div class="conflict">
+      <div class="hd"><svg class="ic" style="stroke:var(--warn)"><use href="#i-warn"/></svg>
+      有 ${cf.length} 处对不上，需要你定一个</div>
+      <ul>${cf.map(c => c.reason
+        ? `<li><b>${LABELS[c.field] || c.field}</b> · ${c.reason}：${(c.values || []).join(" ↔ ")}（来源 ${(c.sources || []).join(" / ")}）</li>`
+        : `<li><b>${LABELS[c.field] || c.field}</b> · ${c.type}：${c.hint}</li>`).join("")}</ul>
+      <details class="det"><summary>为什么它不自己选</summary><div class="db">
+        <p>同一字段在文件里出现不同值，系统只提示冲突，由你确认后重跑。</p>
+      </div></details>
+    </div>` : "";
+
+  // OCR 通路：字段表里带小标记，点开看原图裁片；低置信的只进「待确认」不进口径
+  const ROADS = { text: "正文文字", ocr: "扫描页上的字", image: "文档里的图", xlsx: "表格", nl: "对话里说的" };
+  const cropUrl = (p) => {
+    if (!p) return "";
+    const seg = String(p).replace(/\\/g, "/").split("/").filter(Boolean);
+    if (seg.length < 2) return "";
+    return `/api/crop/${encodeURIComponent(seg[seg.length - 2])}/${encodeURIComponent(seg[seg.length - 1])}`;
+  };
+  const rc = extract.road_coverage || {};
+  const dr = extract.decisive_by_road || {};
+  const rcKeys = Object.keys(rc);
+  EL("#roadBar").innerHTML = rcKeys.length > 1 ? `<div class="conflict" style="border-color:#cfe1ee;background:#f7fbfe">
+      <div class="hd"><b>各来源读取量</b></div>
+      <ul>${rcKeys.map(k => `<li><b>${ROADS[k] || k}</b>：${(rc[k] || {}).blocks || 0} 段文字 ·
+        认出 ${(rc[k] || {}).fields || 0} 个信息${dr[k] ? `（其中 ${dr[k]} 个影响结论` : ""}`).join("")}</ul>
+      <details class="det"><summary>图片来源为何偏少</summary><div class="db">
+        <p>正文数字可直接读取，截图需先 OCR 再判断，识别不准的会丢弃。</p>
+        <p>两行差值即该文件图片通道相对文本通道的信息损失。</p>
+      </div></details>
+    </div>` : "";
+
+  const pend = extract.pending || [];
+  const imgFields = Object.values(extract.fields || {}).filter(v => v.road === "ocr" || v.road === "image");
+  const minConf = extract.ocr_min_confidence != null ? Number(extract.ocr_min_confidence).toFixed(2) : "-";
+  EL("#pendingBar").innerHTML = pend.length ? `<div class="conflict" style="border-color:#e8d9a8;background:#fffaf0">
+      <div class="hd"><svg class="ic" style="stroke:#b8862a"><use href="#i-warn"/></svg>
+      ${pend.length} 个来自图片的数值置信度不足，暂不采用</div>
+      <ul>${pend.map(p => `<li><b>${LABELS[p.field] || p.field}</b>：认出来是「${p.value ?? "-"}」${p.page ? " · 第 " + p.page + " 页" : ""}
+        ${p.image ? `<button class="ocrb" data-img="${cropUrl(p.image)}" data-full="${cropUrl(p.image_full)}">看原图</button>` : ""}</li>`).join("")}</ul>
+      <details class="det"><summary>置信度如何判定</summary><div class="db">
+        <p>每个数值按字形与版面打分（门槛 ${minConf}），分低多因字形断裂、乱码或缺字段词。</p>
+        <p>这是规则分，<b>不是模型概率</b>；低于门槛的不进结论，在此待核对。</p>
+      </div></details>
+    </div>` : (imgFields.length ? `<div class="conflict" style="border-color:#dfe7ee;background:#fbfcfd">
+      <div class="hd"><b>图里读到 ${imgFields.length} 个数，都用上了</b></div>
+      <details class="det"><summary>辨认图片来源</summary><div class="db">
+        <p>带「OCR」标记即来自图片，点击可看裁片；低于 ${minConf} 的进「待确认」。</p>
+      </div></details>
+    </div>` : "");
+
+  const tb = EL("#fieldTable tbody");
+  tb.innerHTML = Object.entries(extract.fields || {}).map(([k, v]) => {
+    let val = v.value;
+    if (k === "positions" && Array.isArray(val)) {
+      val = val.map(p => `${p.job_family} × ${p.headcount ?? "?"}${p.level ? "（" + p.level + "）" : ""}`).join("；");
+    } else if (k === "salary_band" && val && typeof val === "object") {
+      val = `${wan(val.min)} ~ ${wan(val.max)}`;
+    } else if (k === "budget") {
+      val = wan(val);
+    } else if (k === "turnover_rate") {
+      val = (Number(val) * 100).toFixed(1) + "%";
+    } else if (k === "benefit_ratio") {
+      val = (Number(val) * 100).toFixed(0) + "%";
+    } else if (k === "hire_cycle") {
+      val = `${val} 周`;
+    } else if (k === "avg_tenure") {
+      val = `${val} 年`;
+    } else if (k === "headcount_by_family" && val && typeof val === "object") {
+      // 后端 JSON 默认按键名排序，直接展示会变成"前端 18、后端 34、数据 8"这种读不懂的顺序；
+      // 在岗人数按多少倒序排，谁是人头大头一眼看得出来
+      val = Object.entries(val).sort((a, b) => Number(b[1]) - Number(a[1]))
+        .map(([f, n]) => `${f} ${n}`).join("、") + " 人";
+    } else if (k === "turnover_by_family" && Array.isArray(val)) {
+      val = val.join("、");
+    }
+    const byLlm = String(v.source || "").indexOf("llm") === 0;
+    const badge = v.source === "llm-cache"
+      ? '<span class="llmbadge cache" title="同一份文档重跑，命中本地缓存，未重复调用模型">缓存</span>'
+      : (byLlm ? '<span class="llmbadge">大模型</span>' : "");
+    const isOcr = v.road === "ocr" || v.road === "image";
+    const ocrBadge = isOcr
+      ? `<button class="ocrb${v.conf != null && v.conf < 0.75 ? " low" : ""}" data-img="${cropUrl(v.image)}"
+           data-full="${cropUrl(v.image_full)}" title="来源：${ROADS[v.road] || v.road}${v.page ? " 第 " + v.page + " 页" : ""}；${v.why || ""}">OCR ${v.conf != null ? v.conf.toFixed(2) : ""}</button>`
+      : (v.road === "xlsx" ? '<span class="ocrb src">表格</span>' : "");
+    return `<tr><td class="fk">${LABELS[k] || k}${badge}${ocrBadge}</td><td><b>${val ?? "—"}</b></td>
+      <td class="hint">${Array.isArray(v.evidence) ? [...new Set(v.evidence)].join("；") : (v.evidence || "—")}${
+        isOcr && v.page ? `<br><span style="color:#8a7a4a">第 ${v.page} 页 · ${v.why || ""}</span>` : ""}</td>
+      <td class="raw">${(v.raw || "").slice(0, 46)}</td></tr>`;
+  }).join("") || `<tr><td colspan="4" class="empty">没读到任何字段，请检查文档内容</td></tr>`;
+
+  const mode = EL("#extractMode");
+  if (mode) {
+    mode.innerHTML = extract.extractor === "rule+llm"
+      ? `　·　模型补全 ${(extract.llm && extract.llm.filled) || 0} 个字段`
+      : "　·　纯规则读取";
+  }
+
+  // 追问：只问缺失与冲突的决定性字段
+  const qs = extract.questions || [];
+  EL("#askBox").hidden = qs.length === 0;
+  EL("#askCount").textContent = qs.length ? `${qs.length} 个，剩 ${extract.rounds_left} 轮` : "";
+  EL("#askList").innerHTML = qs.map(q => {
+    if (q.field === "salary_band") {
+      return `<div class="askone"><div class="q"><span class="tg">决定性</span>${q.question}</div>
+        <div class="field"><input id="q_min" placeholder="下限（万元/年）"><span class="unit">万 ~</span>
+        <input id="q_max" placeholder="上限（万元/年）"><span class="unit">万 / 年</span></div></div>`;
+    }
+    if (q.field === "positions") {
+      const fams = extract.job_families || ["产品运营","前端","后端","数据","测试运维","算法","设计"];
+      return `<div class="askone"><div class="q"><span class="tg">决定性</span>${q.question}</div>
+        <div class="field"><select id="q_fam">${fams.map(f=>`<option>${f}</option>`).join("")}</select>
+        <input id="q_head" type="number" min="1" placeholder="人数"><span class="unit">人</span></div></div>`;
+    }
+    if (q.field === "budget") {
+      return `<div class="askone"><div class="q"><span class="tg">决定性</span>${q.question}</div>
+        <div class="field"><input id="q_budget" placeholder="如 90"><span class="unit">万元</span></div></div>`;
+    }
+    return `<div class="askone"><div class="q"><span class="tg">修正性</span>${q.question}</div>
+      <div class="field"><input id="q_${q.field}" placeholder="请填写"></div></div>`;
+  }).join("");
+
+  EL("#btnComplete").onclick = complete;
+  EL("#btnPlan").onclick = goPlan;
+}
+
+function collectAnswers() {
+  const a = {};
+  if (EL("#q_min") && EL("#q_max")) {
+    const lo = parseFloat(EL("#q_min").value), hi = parseFloat(EL("#q_max").value);
+    if (!isNaN(lo) && !isNaN(hi)) a.salary_band = { min: lo * 10000, max: hi * 10000 };
+  }
+  if (EL("#q_fam") && EL("#q_head") && EL("#q_head").value) {
+    a.positions = [{ job_family: EL("#q_fam").value, headcount: parseInt(EL("#q_head").value) }];
+  }
+  if (EL("#q_budget") && EL("#q_budget").value) a.budget = parseFloat(EL("#q_budget").value) * 10000;
+  ["employees","city","turnover_count"].forEach(f => {
+    const el = EL("#q_" + f);
+    if (el && el.value) a[f] = f === "city" ? el.value : parseFloat(el.value);
+  });
+  return a;
+}
+
+async function complete() {
+  const tip = EL("#planTip");
+  try {
+    const r = await api("/api/complete", { method:"POST", body: {
+      fields: extract.fields, answers: collectAnswers(), rounds_left: extract.rounds_left }});
+    extract.merged = r.merged; extract.still_missing = r.still_missing; extract.rounds_left = r.rounds_left;
+    tip.textContent = r.note + (r.still_missing.length ? ` 仍缺：${r.still_missing.map(f=>LABELS[f]||f).join("、")}` : "");
+    EL("#btnPlan").disabled = !r.can_plan;
+  } catch (e) { tip.textContent = errText(e); }
+}
+
+function buildContext() {
+  const f = (extract.merged && Object.keys(extract.merged).length) ? extract.merged : {};
+  const raw = extract.fields || {};
+  const val = k => (f[k] !== undefined ? f[k] : (raw[k] ? raw[k].value : null));
+  let positions = val("positions");
+  if (positions && !Array.isArray(positions)) positions = [positions];
+  const band = val("salary_band");
+  return {
+    employees: val("employees"), city: val("city"),
+    budget: val("budget"), positions: positions || [],
+    salary_band: band && band.min ? band : null,
+    turnover_rate: val("turnover_rate"),
+    // 留人金额要靠这两个字段才算得出来，文档里抽到就一路带进推演，抽不到就留空（后端会标降级）
+    headcount_by_family: val("headcount_by_family") || null,
+    turnover_by_family: val("turnover_by_family") || null,
+  };
+}
+
+function goPlan() {
+  const ctx = buildContext();
+  if (!ctx.city || !ctx.positions || !ctx.positions.length) {
+    EL("#planTip").textContent = "缺城市或招聘岗位，无法出方案。这两项必须有，其余缺失只降级。";
+    return;
+  }
+  sessionStorage.setItem("zz_context", JSON.stringify(ctx));
+  if (lastName) sessionStorage.setItem("zz_source", lastName);
+  location.href = "/workbench";
+}
+
+EL("#btnIntake").onclick = async () => {
+  const text = (EL("#intakeText").value || "").trim();
+  const tip = EL("#intakeTip"), out = EL("#intakeResult");
+  if (!text) { tip.textContent = "请写明城市、在岗人数、招聘岗位与人数，有预算更好"; return; }
+  tip.textContent = "解析中…";
+  try {
+    const r = await api("/api/intake", { method:"POST", body: { text } });
+    const c = r.context || {};
+    const pos = (c.positions || []).map(p => `${p.job_family} × ${p.headcount}${p.level ? "（" + p.level + "）" : ""}`).join("、") || "—";
+    out.hidden = false;
+    out.innerHTML = `<div class="conflict" style="border-color:#cfe1ee;background:#f7fbfe">
+      <div class="hd"><b>解析结果（${r.parsed_fields.length} 类信息）</b></div>
+      <div style="padding:0 4px 10px;font-size:13.5px;line-height:2">
+        城市：<b>${c.city || "未识别"}</b><br>
+        在岗人数：<b>${c.employees ? c.employees + " 人" : "未识别"}</b><br>
+        招聘岗位：<b>${pos}</b><br>
+        预算：<b>${c.budget ? wan(c.budget) : "未识别"}</b><br>
+        薪酬带宽：<b>${c.salary_band ? wan(c.salary_band.min) + " ~ " + wan(c.salary_band.max) : "未识别"}</b>
+      </div>
+      ${(r.notes || []).length ? `<div style="padding:0 4px 6px;color:#5d4a1e;font-size:13px">${r.notes.join("；")}</div>` : ""}
+      ${(r.missing || []).length ? `<div style="padding:0 4px 6px;color:#5d4a1e;font-size:13px">未识别：${r.missing.map(f => LABELS[f] || f).join("、")}（进推演后按降级口径处理）</div>` : ""}
+      <div style="padding:6px 4px 10px"><button class="btn" id="btnIntakePlan"><svg class="ic"><use href="#i-wb"/></svg>用此上下文推演</button></div>
+    </div>`;
+    EL("#btnIntakePlan").onclick = () => {
+      sessionStorage.setItem("zz_context", JSON.stringify(c));
+      sessionStorage.setItem("zz_source", "口述需求（对话式录入）");
+      location.href = "/workbench";
+    };
+    tip.textContent = `已识别 ${r.parsed_fields.length} 类信息，${(r.missing || []).length} 项待补`;
+  } catch (e) {
+    tip.textContent = errText(e);
+  }
+};
+
+EL("#useSample").onclick = (e) => {
+  e.preventDefault();
+  // 浏览器不允许程序化把文件塞进 input，只能给一份真 docx，让评审拖回来——比提示仓库路径实用
+  const a = document.createElement("a");
+  a.href = "/static/sample_s1.docx";
+  a.download = "sample_s1.docx";
+  document.body.appendChild(a); a.click(); a.remove();
+  EL("#uploadTip").textContent = "示例已下载（118 人 / 福州 / 招 3 个后端 / 预算 90 万），拖回上传框即可";
+};
+
+// 字段表里的 OCR 小标记：点开看这一行的原图裁片，另给整图入口。
+// 不给裁片就等于让人"相信 OCR"，给了才能自己核对——这是复核成本最低的做法。
+function openCrop(src, full, note) {
+  if (!src) return;
+  let layer = document.getElementById("cropLayer");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.id = "cropLayer";
+    layer.className = "croplayer";
+    layer.innerHTML = `<div class="cropcard">
+      <div class="crophd"><b id="cropTitle">原图裁片</b><button class="cropx" id="cropClose">×</button></div>
+      <div class="cropbody"><img id="cropImg" alt="原图裁片"></div>
+      <div class="cropft" id="cropNote"></div>
+    </div>`;
+    document.body.appendChild(layer);
+    layer.addEventListener("click", (ev) => {
+      if (ev.target === layer || ev.target.id === "cropClose") layer.remove();
+    });
+  }
+  document.getElementById("cropImg").src = src;
+  document.getElementById("cropNote").innerHTML =
+    (note || "") + (full && full !== src
+      ? ` · <a href="${full}" target="_blank" rel="noopener">看整页/整图</a>` : "");
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest(".ocrb") : null;
+  if (b && b.dataset.img) { ev.preventDefault(); openCrop(b.dataset.img, b.dataset.full, b.title); }
+});
+</script>
+{% endblock %}

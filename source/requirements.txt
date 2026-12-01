@@ -1,0 +1,12 @@
+# 职途智策 — 线上服务运行依赖（Python 3.13 / Windows 与 Linux 均实测）
+#
+# 装这一份就能起 Web 服务：src/ 下的 agent / web / common 只用到 Flask、PyYAML、python-docx。
+# 数据处理、采集、OCR、句向量各自拆到独立文件，部署机不必装——
+# 上一版把 torch / selenium / winocr 全塞在这里，Linux ECS 上 pip 会直接失败（pywin32 没有 Linux 轮子），
+# 而 288MB 的 torch 也不是 2 核 4G 的机器该背的。
+Flask==3.1.3
+PyYAML==6.0.2
+python-docx==1.2.0
+
+# WSGI 服务器：只有 Linux 有 gunicorn；Windows 本地开发用 flask run 或 _run5000.py
+gunicorn==23.0.0; sys_platform != "win32"

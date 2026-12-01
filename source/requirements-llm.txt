@@ -1,0 +1,4 @@
+# 大模型接入（可选，默认不装）
+# 只有把 config.yaml 的 llm.enabled 改成 true 才需要这份依赖。
+# DeepSeek 与火山方舟都是 OpenAI 兼容协议，这个 SDK 两家通用。
+openai>=1.40.0

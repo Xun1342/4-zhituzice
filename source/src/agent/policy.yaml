@@ -1,0 +1,82 @@
+﻿# 留人策略规则（由 skills/retention-strategy/SKILL.md 转出）
+# 为什么要有这个文件：留人动作原先写死在 orchestrator.py 里，口径只能靠读代码；
+# 转成 policy 后，规则与代码分开，"为什么这么建议"可直接引用本文件。
+# 本文件只放规则、优先级与文案；所有数值在 config.yaml 的 policy 段，禁止在这里写数字。
+version: 2
+source: skills/retention-strategy/SKILL.md
+
+# 硬约束：任何候选动作先过这五条，有一条不过就不能被选中（policy_engine 逐条判定并留痕）
+hard_constraints:
+  - key: budget_cap
+    name: 留人成本不超过预算份额
+    rule: 总成本 ≤ 总预算 × budget_split.retain，且不挤占招聘预算
+  - key: band_ceiling
+    name: 调薪后薪资不越带宽上限
+    rule: P50 × (1 + 调薪档) ≤ 带宽上限；越界则降档，并标注"受带宽约束"
+  - key: head_bound
+    name: 覆盖人数不超过在岗人数
+    rule: 覆盖人数 ≤ 该族在岗人数
+  - key: low_risk_skip
+    name: 低风险族不投留人预算
+    rule: 风险分档为低 → 只登记观察，不花留人预算
+  - key: no_name
+    name: 不点名
+    rule: 无花名册只给岗位族与名额编号，不出现个人姓名
+
+modes:
+  - key: tight
+    name: 保编制
+    trigger: 总成本逼近预算
+    action: 优先减招聘人数
+    dont: 不为省钱把 L3 岗压成 L2
+  - key: shield
+    name: 保关键人
+    trigger: 族风险分档=高
+    action: 定向调薪
+    dont: 不全员普调
+  - key: adjust
+    name: 调薪对冲
+    trigger: 带宽内仍有空间
+    action: 按 raise_bands 取档
+    dont: 不越过带宽上限
+  - key: build
+    name: 培训补位
+    trigger: 预算不足以调薪
+    action: 人均培训费替代加薪
+    dont: 不把培训当调薪的等价物上报
+  - key: restructure
+    name: 结构调优
+    trigger: 某族长期招不到
+    action: 改招相邻族或降级招
+    dont: 不虚构内部转岗节省成本
+  - key: watch
+    name: 观察
+    trigger: 族风险分档=低
+    action: 不动作，只登记
+    dont: 不为花完预算而花
+
+# 七条排序，逐条过，前一条否决后一条。type=veto 为否决项，type=score 用于同分排序。
+order:
+  - key: hard_constraint
+    name: 是否违反预算与编制硬约束
+    type: veto
+  - key: cover_high
+    name: 是否覆盖高风险族
+    type: veto
+  - key: protect_core
+    name: 是否保住不可替代岗位
+    type: veto
+  - key: within_cap
+    name: 成本是否在留人上限内
+    type: veto
+  - key: reversible
+    name: 是否可逆（培训可逆优先于调薪）
+    type: score
+  - key: hire_cycle
+    name: 对到岗周期的影响（不延误招聘优先）
+    type: score
+  - key: long_term_cost
+    name: 长期成本（替换成本按 replace_cost_ratio 折算）
+    type: score
+
+disclaimer: 留人金额是测算值，最终由 HR 决定；系统只给名额与人均预算，不指定个人

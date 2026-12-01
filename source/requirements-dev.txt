@@ -1,0 +1,7 @@
+# 仅算法实验（R4-9）与评测脚本需要，线上服务不需要装
+# 这两包体积大（xgboost 带 openmp 运行库），部署机装了会白白多吃几十 MB
+scikit-learn==1.9.1
+xgboost==3.4.1
+
+# 可选：本机装了 Word 时用来把 docx 目录页码算实（导出时自动调用，缺了就跳过）
+pywin32; sys_platform == "win32"

@@ -1,0 +1,7 @@
+# 数据处理依赖（scripts/build_*.py、merge_*.py、eval.py）
+# 只在生成数据时用，线上服务不装也能跑
+pandas==3.1.1
+numpy==2.5.4
+requests==2.34.2
+urllib3==2.8.0
+Pillow==13.0.0

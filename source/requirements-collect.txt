@@ -1,0 +1,6 @@
+# 采集与句向量依赖（scripts/collect_*.py、skill_clusters.py）
+# 只在采集/重算技能簇的机器上装；含 torch 约 288MB，2 核 4G 的 ECS 不要装
+selenium==4.53.0
+# 首次跑需设 HF_ENDPOINT=https://hf-mirror.com（校园网直连 huggingface 会被重置）
+sentence-transformers==6.3.0
+torch==2.15.0

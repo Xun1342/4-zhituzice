@@ -1,0 +1,1471 @@
+{
+ "switches": {
+  "market": true,
+  "risk": true,
+  "toolcall": true
+ },
+ "blocks": {
+  "summary": {
+   "lines": [
+    "本次计划招 3 人（后端开发 3 人），城市 福州。",
+    "按市场 P50 报价，总成本约 74.9 万，预算 90.0 万 内可执行，结余 15.1 万。",
+    "主要风险：后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考；后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）"
+   ],
+   "employees": 118,
+   "city": "福州"
+  },
+  "hiring_plan": [
+   {
+    "job_family": "后端开发",
+    "headcount": 3,
+    "level": "L2",
+    "priority": "高",
+    "reason": "市场样本 23 条，P50 14.5 万"
+   }
+  ],
+  "salary_advice": [
+   {
+    "job_family": "后端开发",
+    "offer_range": [
+     123500.0,
+     271800.0
+    ],
+    "recommend": 153304.92,
+    "market_percentile": "样本不足（实测），P50 仅参考",
+    "band_check": "企业未提供带宽，无法判断倒挂",
+    "warning": "样本低于 30 条门槛，报价为参考值，不宜对外承诺"
+   }
+  ],
+  "retention": [
+   {
+    "job_family": "后端开发",
+    "risk_level": "高",
+    "headcount": 34,
+    "covered": 10,
+    "cost": 174600.0,
+    "action": "留谈 + 覆盖 10 人调薪 10% + 培训",
+    "mode": "保关键人",
+    "mode_key": "shield",
+    "dont": "不全员普调",
+    "raise_ratio": 0.1,
+    "roi": 0.947,
+    "expected_leavers": 6.1,
+    "constraints": [
+     {
+      "key": "band_ceiling",
+      "name": "调薪后薪资不越带宽上限",
+      "pass": true,
+      "note": "企业未提供带宽，跳过此项校验"
+     },
+     {
+      "key": "head_bound",
+      "name": "覆盖人数不超过在岗人数",
+      "pass": true,
+      "note": "覆盖 10 ≤ 在岗 34"
+     },
+     {
+      "key": "low_risk_skip",
+      "name": "低风险族不投留人预算",
+      "pass": true,
+      "note": "该族为高风险"
+     },
+     {
+      "key": "no_name",
+      "name": "不点名",
+      "pass": true,
+      "note": "只给族与名额"
+     }
+    ],
+    "note": "高风险：覆盖 10/34 人，调薪 10%、培训含，ROI 0.947"
+   },
+   {
+    "job_family": "算法工程师",
+    "risk_level": "高",
+    "headcount": 4,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 0.7,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "数据开发",
+    "risk_level": "中",
+    "headcount": 8,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.1,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "测试运维",
+    "risk_level": "中",
+    "headcount": 12,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.1,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "前端开发",
+    "risk_level": "中",
+    "headcount": 18,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.6,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   }
+  ],
+  "strategy": {
+   "rows": [
+    {
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "headcount": 34,
+     "p50": 144600.0,
+     "expected_leavers": 6.1,
+     "risk_score": 0.837,
+     "cover": 10,
+     "raise_ratio": 0.1,
+     "train": true,
+     "cost": 174600.0,
+     "benefit": 165386.25,
+     "roi": 0.947,
+     "mode": "保关键人",
+     "mode_key": "shield",
+     "action": "留谈 + 覆盖 10 人调薪 10% + 培训",
+     "dont": "不全员普调",
+     "reason": "高风险：覆盖 10/34 人，调薪 10%、培训含，ROI 0.947",
+     "constraints": [
+      {
+       "key": "band_ceiling",
+       "name": "调薪后薪资不越带宽上限",
+       "pass": true,
+       "note": "企业未提供带宽，跳过此项校验"
+      },
+      {
+       "key": "head_bound",
+       "name": "覆盖人数不超过在岗人数",
+       "pass": true,
+       "note": "覆盖 10 ≤ 在岗 34"
+      },
+      {
+       "key": "low_risk_skip",
+       "name": "低风险族不投留人预算",
+       "pass": true,
+       "note": "该族为高风险"
+      },
+      {
+       "key": "no_name",
+       "name": "不点名",
+       "pass": true,
+       "note": "只给族与名额"
+      }
+     ],
+     "candidates": [
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.0,
+       "train": false,
+       "unit_cost": 0.0,
+       "cost": 0.0,
+       "kept_leavers": 1.83,
+       "benefit": 82693.12,
+       "roi": null,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.0,
+       "train": true,
+       "unit_cost": 3000.0,
+       "cost": 30000.0,
+       "kept_leavers": 2.74,
+       "benefit": 124039.69,
+       "roi": 4.135,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.05,
+       "train": true,
+       "unit_cost": 10230.0,
+       "cost": 102300.0,
+       "kept_leavers": 2.74,
+       "benefit": 124039.69,
+       "roi": 1.213,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.1,
+       "train": true,
+       "unit_cost": 17460.0,
+       "cost": 174600.0,
+       "kept_leavers": 3.66,
+       "benefit": 165386.25,
+       "roi": 0.947,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.15,
+       "train": true,
+       "unit_cost": 24690.0,
+       "cost": 246900.0,
+       "kept_leavers": 4.27,
+       "benefit": 192950.63,
+       "roi": 0.781,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      }
+     ],
+     "degraded": []
+    },
+    {
+     "job_family": "算法工程师",
+     "risk_level": "高",
+     "headcount": 4,
+     "p50": null,
+     "expected_leavers": 0.7,
+     "risk_score": 0.78,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "算法工程师 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "数据开发",
+     "risk_level": "中",
+     "headcount": 8,
+     "p50": null,
+     "expected_leavers": 1.1,
+     "risk_score": 0.648,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "数据开发 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "测试运维",
+     "risk_level": "中",
+     "headcount": 12,
+     "p50": null,
+     "expected_leavers": 1.1,
+     "risk_score": 0.446,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "测试运维 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "前端开发",
+     "risk_level": "中",
+     "headcount": 18,
+     "p50": null,
+     "expected_leavers": 1.6,
+     "risk_score": 0.41,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "前端开发 缺市场 P50，未给留人金额"
+     ]
+    }
+   ],
+   "total_cost": 174600.0,
+   "covered": 10,
+   "cap": 325106.55000000005,
+   "unspent": 150506.55,
+   "roi_total": 0.947,
+   "reading": "财务口径总 ROI 0.947，低于升档门槛 1.0：高风险族按 policy 仍保底（留人属业务连续性支出，不按投资收益衡量），但不再扩面、不加档；结余留作缓冲，不为花完而花。",
+   "order_trace": [
+    {
+     "key": "hard_constraint",
+     "name": "是否违反预算与编制硬约束",
+     "type": "veto",
+     "pass": true,
+     "note": "五条硬约束全部通过"
+    },
+    {
+     "key": "cover_high",
+     "name": "是否覆盖高风险族",
+     "type": "veto",
+     "pass": true,
+     "note": "有基准的高风险族均覆盖至少 1 个名额（1/2 族）；缺市场分位、只给动作：算法工程师"
+    },
+    {
+     "key": "protect_core",
+     "name": "是否保住不可替代岗位",
+     "type": "veto",
+     "pass": true,
+     "note": "核心族（在岗占比≥25%）均给了调薪"
+    },
+    {
+     "key": "within_cap",
+     "name": "成本是否在留人上限内",
+     "type": "veto",
+     "pass": true,
+     "note": "留人成本 17.5 万 ≤ 上限 32.5 万"
+    },
+    {
+     "key": "reversible",
+     "name": "是否可逆（培训可逆优先于调薪）",
+     "type": "score",
+     "pass": true,
+     "note": "含培训的投入占 100%（培训可逆，优先于普调）"
+    },
+    {
+     "key": "hire_cycle",
+     "name": "对到岗周期的影响（不延误招聘优先）",
+     "type": "score",
+     "pass": true,
+     "note": "留人动作不改变招聘人数与报价，到岗周期不受影响"
+    },
+    {
+     "key": "long_term_cost",
+     "name": "长期成本（替换成本按 replace_cost_ratio 折算）",
+     "type": "score",
+     "pass": true,
+     "note": "期望挽回 16.5 万，投入 17.5 万，总 ROI 0.95"
+    }
+   ],
+   "sensitivity": [
+    {
+     "raise_ratio": 0.05,
+     "cost": 102300.0,
+     "benefit": 124039.69,
+     "roi": 1.213,
+     "over_cap": false
+    },
+    {
+     "raise_ratio": 0.1,
+     "cost": 174600.0,
+     "benefit": 165386.25,
+     "roi": 0.947,
+     "over_cap": false
+    },
+    {
+     "raise_ratio": 0.15,
+     "cost": 246900.0,
+     "benefit": 192950.63,
+     "roi": 0.781,
+     "over_cap": false
+    }
+   ],
+   "notes": [],
+   "params": {
+    "elasticity": {
+     "0.05": 0.3,
+     "0.1": 0.45,
+     "0.15": 0.55
+    },
+    "train_eff": 0.15,
+    "roi_floor": 1.0,
+    "high_cover": 0.3,
+    "mid_cover": 0.15,
+    "max_cover": 0.6,
+    "core_share": 0.25,
+    "raise_by_risk": {
+     "高": 0.1,
+     "中": 0.05
+    }
+   }
+  },
+  "budget": {
+   "recruit": 574893.45,
+   "retain": 30000.0,
+   "adjust": 144600.0,
+   "total": 749493.45,
+   "budget": 900000,
+   "margin": 150506.55,
+   "compliant": true,
+   "default_split": {
+    "recruit": 0.5,
+    "retain": 0.4,
+    "adjust": 0.1
+   },
+   "config_split": {
+    "recruit": 0.6,
+    "retain": 0.3,
+    "adjust": 0.1
+   },
+   "split_basis": "核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成",
+   "note": "核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成",
+   "replace_proxy": 187373.36
+  },
+  "execution": {
+   "channel_priority": [
+    "招聘平台（BOSS/拉勾）",
+    "公司官网校招",
+    "内部推荐"
+   ],
+   "time_to_hire": {
+    "后端开发": [
+     3,
+     5
+    ]
+   },
+   "milestones": [
+    "第 1 周发布并筛简历",
+    "第 2-3 周面试与报价",
+    "第 4 周起发 offer 并入职"
+   ],
+   "tradeoff_order": []
+  },
+  "evidence": [
+   {
+    "claim": "后端开发 P50 报价 14.5 万（样本不足，参考）",
+    "source_type": "市场数据（样本不足）",
+    "loc": "市场数据 福州后端开发 样本 23 条，低于 30 条门槛，口径 L1"
+   },
+   {
+    "claim": "总成本 74.9 万",
+    "source_type": "预算测算",
+    "loc": "成本四项：新招含 25% 招聘管理系数，替换成本为估算值"
+   },
+   {
+    "claim": "初中级岗位试用期三个月，高级岗位六个月，试用期薪资不低于转正的八成。",
+    "source_type": "法规原文",
+    "loc": "内部人事规范示例 试用期",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "试用期薪资不低于转正薪资的 80%，且不低于当地最低工资标准；高级岗位试用期不超过六个月，初中级不超过三个月，同一用人单…",
+    "source_type": "法规原文",
+    "loc": "内部人事规范示例 试用期薪资",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "从业人员含在岗职工、劳务派遣人员及其他从业人员；在岗职工仅指本单位签订劳动合同并由本单位发放工资的人员。人均薪酬分母用哪…",
+    "source_type": "法规原文",
+    "loc": "统计局口径说明 从业人员与在岗职工",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "后端开发 风险分档 高",
+    "source_type": "风险模型",
+    "loc": "行业基线分档（同城同规模估算），只给高/中/低排序，不给比例"
+   },
+   {
+    "claim": "风险只给分档：后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中",
+    "source_type": "风险模型（行业基线）",
+    "loc": "未获企业实际离职数据，按同城同规模行业基线 13.96% 排序；预计 10.6 人仅用于预算测算，不作承诺，置信度低"
+   },
+   {
+    "claim": "后端开发 留人覆盖 10 人，17.5 万",
+    "source_type": "预算测算",
+    "loc": "留人上限取预算 40%（核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成）；后端开发 覆盖 10 人、调薪 10%、ROI 0.947；风险分档 高（先验 34 人在岗）"
+   }
+  ],
+  "risks": {
+   "assumptions": [
+    "报价以市场 P50 为基准，实际发出前需按候选人情况微调",
+    "在岗年薪缺失时以市场 P50 代替，会低估或高估留人成本",
+    "替换成本按总成本 × 25% 折算，为估算值，非净收益"
+   ],
+   "gaps": [
+    "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+    "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）",
+    "算法工程师 缺市场 P50，未给留人金额",
+    "数据开发 缺市场 P50，未给留人金额",
+    "测试运维 缺市场 P50，未给留人金额",
+    "前端开发 缺市场 P50，未给留人金额"
+   ],
+   "not_applicable": [
+    "本方案不适用于 50 人以下、无独立薪酬体系的小团队",
+    "港股与 A 股人均薪酬口径不同，跨市场比较不成立"
+   ],
+   "disclaimer": "风险分档只用于排干预优先级，不代表具体离职概率",
+   "exposure": {
+    "basis": "industry_baseline",
+    "percent_display": false,
+    "confidence": "低",
+    "notice": "未获企业实际离职数据，风险判断仅基于同城同规模行业基线，置信度低；预计流失人数仅用于预算测算，不作承诺",
+    "expected_leavers_total": 10.6,
+    "annual_rate": 0.1396,
+    "ibm_base_rate": 0.1612,
+    "b": 1.0,
+    "by_family": [
+     {
+      "job_family": "后端开发",
+      "headcount": 34,
+      "expected_leavers": 6.1,
+      "risk_level": "高"
+     },
+     {
+      "job_family": "算法工程师",
+      "headcount": 4,
+      "expected_leavers": 0.7,
+      "risk_level": "高"
+     },
+     {
+      "job_family": "数据开发",
+      "headcount": 8,
+      "expected_leavers": 1.1,
+      "risk_level": "中"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 12,
+      "expected_leavers": 1.1,
+      "risk_level": "中"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 18,
+      "expected_leavers": 1.6,
+      "risk_level": "中"
+     }
+    ],
+    "note": "未获企业实际离职数据：风险只给分档与排序，预计流失人数仅用于预算测算，不作承诺"
+   }
+  },
+  "memo": {
+   "title": "福州 · 3 人招聘与留存决策备忘录",
+   "audience": "面向：HR 负责人 / 用人部门负责人 / 财务 BP",
+   "sections": [
+    {
+     "h": "一、结论先行",
+     "p": "结论：这 3 个人可以招，总成本 74.9 万，预算 90.0 万内可执行，留 15.1 万 作缓冲。岗位组合是后端开发 3 人，城市福州。"
+    },
+    {
+     "h": "二、现状与数据口径",
+     "p": "公司约 118 人，本季度可用预算 90.0 万；在岗分布以后端开发 34 人、前端开发 18 人、测试运维 12 人为主。报价口径：1 个族样本不足或按职级系数折算（只作参考）。"
+    },
+    {
+     "h": "三、分岗位族报价",
+     "p": "逐族报价：后端开发 L2 15.3 万（样本不足，参考价 23 条）。"
+    },
+    {
+     "h": "四、备选方案与取舍",
+     "p": "取舍顺序：先顺延（只影响时间），再降级（影响能力），最后减人（直接影响目标）。 降级：把部分岗位从中级降到初级、按 P25 报价，全组约省 11.2 万，但产出能力与上手速度同步下降，需要有人带。 减人：少招 1 个报价最高的岗位，约省 19.2 万，编制目标达不成，属最后手段。"
+    },
+    {
+     "h": "五、成本构成",
+     "p": "新招 57.5 万（含 25% 招聘管理系数，覆盖发布、面试、背调与入职管理）；留人 3.0 万（调薪 + 培训，覆盖高风险族关键人）；常规调薪 14.5 万；结余 15.1 万。另需说明：招错一个人的替换成本按 25% 折算，约 18.7 万，这是代理值，不进预算表。"
+    },
+    {
+     "h": "六、风险与应对",
+     "p": "1. 后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考；2. 后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）；3. 算法工程师 缺市场 P50，未给留人金额；4. 未获企业实际离职数据，风险只按行业基线分档排序（后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中），不给比例，置信度低；5. 预计流失人数只用于预算测算，不作承诺；补填近 12 个月离职人数后自动改口径。"
+    },
+    {
+     "h": "七、落地节奏（30 / 60 / 90 天）",
+     "p": "0–14 天：确认预算额度与职级口径，发布职位；同步启动高风险族留谈，名单由部门负责人给，HR 只做记录不做承诺；15–63 天：面试与报价，报价不得越过带宽上限；超出上限的候选人走特批，不在现场加价；63–90 天：发 offer 并跟进入职，第 30 天复盘一次到岗率与预算执行率；偏差超过 10% 需按新参数重算。"
+    },
+    {
+     "h": "八、待决事项",
+     "p": "（1）样本不足的族，是否接受按参考价先招，还是等样本补齐再定价；（2）留人预算优先保哪几个族，名单需业务负责人确认。"
+    },
+    {
+     "h": "九、适用范围",
+     "p": "本备忘录只覆盖本次编制、本季度预算内的报价与留人安排；不含长期薪酬结构调整、股权激励与组织架构重设。涉及裁员、跨城搬迁等动作，须另做合规评估，不在本方案结论内。"
+    }
+   ],
+   "word_count": 1007,
+   "plan_levels": "后端开发L2",
+   "evidence_index": [
+    {
+     "n": 1,
+     "claim": "后端开发 P50 报价 14.5 万（样本不足，参考）",
+     "loc": "市场数据 福州后端开发 样本 23 条，低于 30 条门槛，口径 L1",
+     "source_type": "市场数据（样本不足）"
+    },
+    {
+     "n": 2,
+     "claim": "总成本 74.9 万",
+     "loc": "成本四项：新招含 25% 招聘管理系数，替换成本为估算值",
+     "source_type": "预算测算"
+    },
+    {
+     "n": 3,
+     "claim": "初中级岗位试用期三个月，高级岗位六个月，试用期薪资不低于转正的八成。",
+     "loc": "内部人事规范示例 试用期",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 4,
+     "claim": "试用期薪资不低于转正薪资的 80%，且不低于当地最低工资标准；高级岗位试用期不超过六个月，初中级不超过三个月，同一用人单…",
+     "loc": "内部人事规范示例 试用期薪资",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 5,
+     "claim": "从业人员含在岗职工、劳务派遣人员及其他从业人员；在岗职工仅指本单位签订劳动合同并由本单位发放工资的人员。人均薪酬分母用哪…",
+     "loc": "统计局口径说明 从业人员与在岗职工",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 6,
+     "claim": "后端开发 风险分档 高",
+     "loc": "行业基线分档（同城同规模估算），只给高/中/低排序，不给比例",
+     "source_type": "风险模型"
+    },
+    {
+     "n": 7,
+     "claim": "风险只给分档：后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中",
+     "loc": "未获企业实际离职数据，按同城同规模行业基线 13.96% 排序；预计 10.6 人仅用于预算测算，不作承诺，置信度低",
+     "source_type": "风险模型（行业基线）"
+    },
+    {
+     "n": 8,
+     "claim": "后端开发 留人覆盖 10 人，17.5 万",
+     "loc": "留人上限取预算 40%（核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成）；后端开发 覆盖 10 人、调薪 10%、ROI 0.947；风险分档 高（先验 34 人在岗）",
+     "source_type": "预算测算"
+    }
+   ],
+   "note": "本文由方案测算结果按固定模板装配，数字与依据链一一对应；调整任一输入后需重跑，不手工改数。",
+   "polish": {
+    "used": false,
+    "reason": "disabled"
+   }
+  },
+  "roster": {
+   "mode": "名额清单（脱敏）",
+   "total_covered": 10,
+   "groups": [
+    {
+     "job_family": "后端开发",
+     "covered": 10,
+     "headcount": 34,
+     "risk_level": "高",
+     "action": "留谈 + 调薪 10% + 培训",
+     "idx_from": "后端开发-01",
+     "idx_to": "后端开发-10",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0,
+     "subtotal": 174600.0
+    }
+   ],
+   "rows": [
+    {
+     "idx": "后端开发-01",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-02",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-03",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-04",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-05",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-06",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-07",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-08",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-09",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-10",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    }
+   ],
+   "uncovered": [
+    {
+     "job_family": "算法工程师",
+     "headcount": 4,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "数据开发",
+     "headcount": 8,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "测试运维",
+     "headcount": 12,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "前端开发",
+     "headcount": 18,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    }
+   ],
+   "basis": "按各族覆盖人数与风险档位生成名额；编号是「岗位族+序号」，不是姓名或工号",
+   "how_to_use": "把编号替换成花名册里的实际工号；具体选谁由 HR 按绩效与不可替代性排序，系统只给名额与人均预算，不指定个人",
+   "limits": "无真实花名册，本清单不是员工名单；在职区间为族级推断，非个人事实（平均在职缺失，未做推断）；人均=调薪+培训：调薪计入预算「常规调薪」，培训计入「留人」，与预算块里的留人金额不是同一口径，不要相加"
+  },
+  "script": {
+   "jd": [
+    {
+     "job_family": "后端开发",
+     "level": "L2",
+     "title": "福州 · 后端开发（L2）",
+     "band": "12.3 万 ~ 27.2 万（P25–P75）",
+     "p50": "14.5 万",
+     "samples": 23,
+     "must": [
+      "熟悉至少一门后端语言（Java/Go/Python）",
+      "能独立设计接口与数据表",
+      "有线上问题排查经验"
+     ],
+     "nice": [
+      "Java、C++、Python、SQL 相关经验"
+     ],
+     "selling": [
+      "薪资按福州实测 P50 14.5 万 定档（样本 23 条，低于 30 条会注明）",
+      "编制已批，L2 级 3 人，走完流程即可发 offer"
+     ],
+     "avoid": "不写「薪资面议」「能力强者可放宽」；这两句会把筛选成本转回 HR"
+    }
+   ],
+   "talk": [
+    {
+     "scene": "初筛电话（30 秒说清）",
+     "lines": [
+      "这个岗位在福州，后端开发 L2，招 3 个，编制已批。",
+      "预算区间 12.3 万 ~ 27.2 万，落到你身上主要看经验和当前包。",
+      "流程是两轮技术加一轮 HR，最快 3 周出结果。"
+     ]
+    },
+    {
+     "scene": "发 offer（先给区间再给数）",
+     "lines": [
+      "我们的定位是福州市场 P50（14.5 万），你这个级别给到 P50 偏上。",
+      "企业没有给出现有同岗带宽，这个 offer 只能按市场分位判断，不能说「在带宽内」。",
+      "一次性说清：base、年终月数、社保公积金基数、试用期比例，不留模糊项。"
+     ]
+    },
+    {
+     "scene": "候选人要价高出上限（P75 或企业自报带宽）",
+     "lines": [
+      "先确认差距：是 base 差，还是总包差（年终/补贴）。",
+      "若超上限 10% 以内：走带宽外审批，附一句「稀缺性理由 + 6 个月内不再调薪」。",
+      "若超 20%：改谈职级或改谈入职时间，不硬顶；硬顶会造成同岗内部不公平。"
+     ]
+    },
+    {
+     "scene": "候选人说别家给得更高",
+     "lines": [
+      "先问清楚对方口径：是否含年终、是否含股票、是否 13/14 薪。",
+      "用我们的 P75（27.2 万）作为比较锚点，说明我们的数是不含浮动的高确定性部分。",
+      "给不了更多钱时给确定性：编制、汇报线、试用期比例、调薪窗口。"
+     ]
+    }
+   ],
+   "note": "JD 的「必须」按岗位族通用能力写，具体项目要求需业务负责人补一句；话术里的金额全部来自本次推演的分位与带宽，不是市场部的宣传口径",
+   "review": "对外发布前，JD 需删去内部预算与分位表述，只保留带宽与要求"
+  },
+  "compliance": {
+   "items": [
+    {
+     "key": "notice",
+     "name": "招聘告知义务",
+     "group": "招聘",
+     "status": "ok",
+     "status_label": "已满足",
+     "detail": "方案已列明岗位、城市、报价区间；面谈时还须书面告知工作条件与职业危害",
+     "action": "",
+     "law": {
+      "kb_id": "K183",
+      "section": "第八条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位招用劳动者时，应当如实告知劳动者工作内容、工作条件、工作地点、职业危害、安全生产状况、劳动报酬，以及劳动者要求了解的其他情况；用人单位有权了解劳动者与劳动合同直接相关的基本情况，劳动者"
+     },
+     "has_source": true
+    },
+    {
+     "key": "no_fee",
+     "name": "禁止收费、押金、扣证件",
+     "group": "招聘",
+     "status": "ok",
+     "status_label": "已满足",
+     "detail": "系统不涉及向候选人收费、押金或扣证件；发给候选人的材料里也不要出现此类条款",
+     "action": "",
+     "law": {
+      "kb_id": "K184",
+      "section": "第九条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位招用劳动者，不得扣押劳动者的居民身份证和其他证件，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "contract",
+     "name": "30 日内订立书面合同",
+     "group": "合同",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "新员工到岗之日起 30 日内须订立书面劳动合同（先签后上岗更稳）",
+     "action": "把合同模板与签约日期写进入职清单",
+     "law": {
+      "kb_id": "K185",
+      "section": "第十条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "建立劳动关系，应当订立书面劳动合同。已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。用人单位与劳动者在用工前订立劳动合同的，劳动关系自用工之日起建立。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "probation_cap",
+     "name": "试用期上限",
+     "group": "合同",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "合同期限未在文档中给出，无法自动判定试用期是否超上限；按法条：合同 3 个月–1 年 ≤1 个月，1–3 年 ≤2 个月，3 年以上 ≥6 个月上限；同一人只能约定一次试用期",
+     "action": "签约前核对合同期与试用期天数",
+     "law": {
+      "kb_id": "K188",
+      "section": "第十九条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。同一用人单位与同一劳"
+     },
+     "has_source": true
+    },
+    {
+     "key": "probation_pay",
+     "name": "试用期工资下限",
+     "group": "薪酬",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "文档未给带宽，无法算 80% 下限；试用期工资按约定工资的 80% 且不低于当地最低工资执行",
+     "action": "补带宽或当地最低工资标准",
+     "law": {
+      "kb_id": "K189",
+      "section": "第二十条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "social_reg",
+     "name": "30 日内社保登记",
+     "group": "社保",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "用工之日起 30 日内办理社保登记（五险同办，不得以试用期为由拖延）",
+     "action": "入职清单加一条社保登记",
+     "law": {
+      "kb_id": "K209",
+      "section": "第五十八条",
+      "source": "《中华人民共和国社会保险法》（2010年通过，2018年12月29日修正）",
+      "excerpt": "用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。未办理社会保险登记的，由社会保险经办机构核定其应当缴纳的社会保险费。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "social_base",
+     "name": "社保缴费基数",
+     "group": "社保",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "缴费基数按当地社保经办机构口径核定（通常按上年月平均工资，设上下限）；系统不掌握当地基数，不做金额判定",
+     "action": "由 HR 按参保地基数核定，不按报价倒推",
+     "law": {
+      "kb_id": "K210",
+      "section": "第六十条",
+      "source": "《中华人民共和国社会保险法》（2010年通过，2018年12月29日修正）",
+      "excerpt": "用人单位应当自行申报、按时足额缴纳社会保险费，非因不可抗力等法定事由不得缓缴、减免。职工应当缴纳的社会保险费由用人单位代扣代缴，用人单位应当按月将缴纳社会保险费的明细情况告知本人。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "overtime_pay",
+     "name": "加班工资 150/200/300",
+     "group": "工时",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "方案没有把工作量分摊给在职员工，加班工资条款不触发",
+     "action": "",
+     "law": {
+      "kb_id": "K198",
+      "section": "第十三条",
+      "source": "《工资支付暂行规定》（劳部发〔1994〕489号，1995年1月1日施行）",
+      "excerpt": "用人单位在劳动者完成劳动定额或规定的工作任务后，根据实际需要安排劳动者在法定标准工作时间以外工作的，应按以下标准支付工资：（一）用人单位依法安排劳动者在日法定标准工作时间以外延长工作时间的，按"
+     },
+     "has_source": true
+    },
+    {
+     "key": "hours_cap",
+     "name": "每月加班工时上限",
+     "group": "工时",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "方案没有把工作量分摊给在职员工，工时上限不触发",
+     "action": "",
+     "law": null,
+     "has_source": false
+    },
+    {
+     "key": "raise_written",
+     "name": "调薪须书面变更",
+     "group": "薪酬",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "调薪属劳动合同约定内容变更，须协商一致并采用书面形式（补充协议或调薪单）",
+     "action": "调薪名单与书面确认一起归档",
+     "law": {
+      "kb_id": "K190",
+      "section": "第三十五条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位与劳动者协商一致，可以变更劳动合同约定的内容。变更劳动合同，应当采用书面形式。变更后的劳动合同文本由用人单位和劳动者各执一份。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "noncompete",
+     "name": "竞业限制",
+     "group": "合同",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "本方案岗位不涉及高级/核心岗位，竞业限制不触发",
+     "action": "",
+     "law": null,
+     "has_source": false
+    },
+    {
+     "key": "settle",
+     "name": "离职一次付清",
+     "group": "离职",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "解除或终止劳动合同时一次付清工资，离职结算单与最后一个月工资同日完成",
+     "action": "离职清单加“一次付清”勾选项",
+     "law": {
+      "kb_id": "K197",
+      "section": "第九条",
+      "source": "《工资支付暂行规定》（劳部发〔1994〕489号，1995年1月1日施行）",
+      "excerpt": "劳动关系双方依法解除或终止劳动合同时，用人单位应在解除或终止劳动合同时一次付清劳动者工资。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "personal_info",
+     "name": "个人信息告知与同意",
+     "group": "数据",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "本次未走简历/证件截图 OCR，个人信息处理条款不触发",
+     "action": "",
+     "law": {
+      "kb_id": "K213",
+      "section": "第十七条",
+      "source": "《中华人民共和国个人信息保护法》（2021年8月20日通过，2021年11月1日施行）",
+      "excerpt": "个人信息处理者在处理个人信息前，应当以显著方式、清晰易懂的语言真实、准确、完整地向个人告知下列事项：（一）个人信息处理者的名称或者姓名和联系方式；（二）个人信息的处理目的、处理方式，处理的个人"
+     },
+     "has_source": true
+    },
+    {
+     "key": "three_period",
+     "name": "三期女职工保护",
+     "group": "离职",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "清单只到岗位与名额，不涉及具体人员；如涉及孕期/产期/哺乳期员工，单独走法务",
+     "action": "",
+     "law": {
+      "kb_id": "K215",
+      "section": "第五条",
+      "source": "《女职工劳动保护特别规定》（国务院令第619号，2012年4月28日公布施行）",
+      "excerpt": "用人单位不得因女职工怀孕、生育、哺乳降低其工资、予以辞退、与其解除劳动或者聘用合同。"
+     },
+     "has_source": true
+    }
+   ],
+   "counts": {
+    "ok": 2,
+    "todo": 4,
+    "legal": 3,
+    "na": 5
+   },
+   "legal_items": [
+    "试用期上限",
+    "试用期工资下限",
+    "社保缴费基数"
+   ],
+   "todo_items": [
+    "30 日内订立书面合同",
+    "30 日内社保登记",
+    "调薪须书面变更",
+    "离职一次付清"
+   ],
+   "page": [
+    "共 14 项：已满足 2、按规办理 4、需法务确认 3、不适用 5",
+    "交法务：试用期上限、试用期工资下限、社保缴费基数",
+    "交 HR 执行：30 日内订立书面合同、30 日内社保登记、调薪须书面变更、离职一次付清",
+    "依据：知识库 36 条法规原文（人社部/中国政府网/全国人大网）；未收录条文的事项只标“需法务确认”，不做自动判定"
+   ],
+   "notice": "本清单只做提示，不构成法律意见；最终以法务与参保地口径为准",
+   "facts": {
+    "hire_n": 3,
+    "raise_any": true,
+    "retain_any": true,
+    "workload_spread": false,
+    "band_min": null,
+    "offer_min": 153304.92,
+    "senior": false,
+    "turnover_known": false,
+    "ocr": false
+   }
+  },
+  "competitor": {
+   "available": true,
+   "city": "福州",
+   "ours_avg_pay_wan": 15.33,
+   "peer_mean_avg_pay_wan": 27.85,
+   "relaxed": true,
+   "companies": [
+    {
+     "name": "顶点软件",
+     "stock_code": "603383.SH",
+     "employees": 1672,
+     "scale_ratio": 14.17,
+     "avg_pay_wan": 20.04,
+     "rd_ratio": 0.3517,
+     "year": 2025,
+     "gap_wan": -4.71
+    },
+    {
+     "name": "网龙",
+     "stock_code": "0777.HK",
+     "employees": 3994,
+     "scale_ratio": 33.85,
+     "avg_pay_wan": null,
+     "rd_ratio": null,
+     "year": 2025,
+     "gap_wan": null
+    },
+    {
+     "name": "新大陆",
+     "stock_code": "000997.SZ",
+     "employees": 6703,
+     "scale_ratio": 56.81,
+     "avg_pay_wan": 23.49,
+     "rd_ratio": 0.5362,
+     "year": 2024,
+     "gap_wan": -8.16
+    },
+    {
+     "name": "星网锐捷",
+     "stock_code": "002396.SZ",
+     "employees": 10304,
+     "scale_ratio": 87.32,
+     "avg_pay_wan": 40.02,
+     "rd_ratio": 0.4663,
+     "year": 2025,
+     "gap_wan": -24.69
+    }
+   ],
+   "lines": [
+    "同城可比 4 家（年报口径）：顶点软件 1672 人、网龙 3994 人、新大陆 6703 人、星网锐捷 10304 人",
+    "我方平均年薪 15.33 万，对标均值 27.85 万，差 -12.52 万",
+    "口径：对标为上市公司全员人均薪酬（含销售、职能等全部岗位），我方为本次招聘岗位平均，两者口径不同，仅作量级参考",
+    "同城没有同规模可比对象，已放宽到全部上市公司，规模差见 scale_ratio，不能当同规模结论用"
+   ],
+   "source": "上市公司年报（companies_full.json，带 source_url）",
+   "note": "同城无同规模可比对象，已放宽到同城全部上市公司，规模差异见 scale_ratio，不可直接当同规模结论使用"
+  },
+  "survey": {
+   "filled": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "number",
+     "dim": "hard",
+     "label": "近 12 个月主动离职人数",
+     "unit": "人",
+     "hint": "只算员工主动提出离职；裁员、合同到期不续不算"
+    },
+    {
+     "id": "q2",
+     "type": "number",
+     "dim": "hard",
+     "label": "期初在岗人数",
+     "unit": "人"
+    },
+    {
+     "id": "q3",
+     "type": "number",
+     "dim": "hard",
+     "label": "期末在岗人数",
+     "unit": "人"
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "dim": "pay",
+     "label": "因薪酬低于同城同岗而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "dim": "growth",
+     "label": "因晋升/成长受限而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "type": "choice",
+     "dim": "manager",
+     "label": "因直接主管的管理方式而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "type": "choice",
+     "dim": "intensity",
+     "label": "因加班/强度而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "type": "choice",
+     "dim": "market",
+     "label": "被同城同行挖走的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    }
+   ],
+   "notice": "只算主动离职；分母取期初期末均值；有花名册时以花名册为准",
+   "hint": "填 q1–q3 即可把风险从行业基线换成企业实测；q4–q8 决定钱往哪投"
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "salary_percentile",
+   "args": {
+    "job_family": "后端开发",
+    "city": "福州",
+    "level": "L2"
+   },
+   "ok": true,
+   "summary": "P50 14.5 万，样本 23，口径 L1",
+   "elapsed_ms": 0.5
+  },
+  {
+   "step": 2,
+   "tool": "attrition_risk",
+   "args": {
+    "profile": "…"
+   },
+   "ok": true,
+   "summary": "5 个岗位族分档（行业基线，未获企业离职数据，只给分档）",
+   "elapsed_ms": 1.1
+  },
+  {
+   "step": 3,
+   "tool": "budget_calc",
+   "args": {
+    "items": "…",
+    "budget": 900000.0
+   },
+   "ok": true,
+   "summary": "总成本 74.9 万，结余 15.1 万，合规 True",
+   "elapsed_ms": 0.0
+  },
+  {
+   "step": 4,
+   "tool": "retrieve_policy",
+   "args": {
+    "query": "试用期 劳动合同 工资支付 社保",
+    "top_k": 4
+   },
+   "ok": true,
+   "summary": "命中 4 条依据",
+   "elapsed_ms": 1488.0
+  },
+  {
+   "step": 4,
+   "tool": "company_benchmark",
+   "args": {
+    "city": "福州",
+    "employees": 118.0,
+    "top_k": 5
+   },
+   "ok": true,
+   "summary": "同城对标 4 家",
+   "derived": true,
+   "elapsed_ms": 0.6
+  }
+ ],
+ "degraded": [
+  "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+  "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）",
+  "算法工程师 缺市场 P50，未给留人金额",
+  "数据开发 缺市场 P50，未给留人金额",
+  "测试运维 缺市场 P50，未给留人金额",
+  "前端开发 缺市场 P50，未给留人金额"
+ ],
+ "steps_used": 4,
+ "risk_model": {
+  "r_real": null,
+  "b": 1.0,
+  "source": "行业基线 16.12%（同城同规模估算，非企业实际）",
+  "calibrated": false,
+  "r_base": 0.1612,
+  "r_level_used": 0.1396,
+  "k_local": 0.8659,
+  "k_local_n": 1,
+  "expected_total_leavers": 10.6,
+  "basis": "industry_baseline",
+  "confidence": "低",
+  "percent_display": false,
+  "notice": "未获企业实际离职数据，风险判断仅基于同城同规模行业基线，置信度低；预计流失人数仅用于预算测算，不作承诺"
+ }
+}

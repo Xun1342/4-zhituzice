@@ -1,0 +1,2957 @@
+{% extends "base.html" %}
+{% set active = 'workbench' %}
+{% block title %}推演工作台 · 职途智策{% endblock %}
+
+{% block content %}
+<div class="phead">
+  <div class="kicker"><svg class="ic"><use href="#i-wb"/></svg>推演工作台</div>
+  <h1>招聘决策与推演过程</h1>
+  <p>一份需求文档生成一套方案，另附两套备选与让步演练。各项结论均可点击查看出处。</p>
+</div>
+
+<div class="taskbar">
+  <div>
+    <div class="id">TASK · <span id="taskId">S1</span></div>
+    <div class="tt" id="taskTitle">—</div>
+    <div class="meta">
+      <span><svg class="ic"><use href="#i-tool"/></svg><span id="stepMeta">—</span></span>
+      <span><svg class="ic"><use href="#i-link"/></svg><span id="evMeta">—</span></span>
+      <span><svg class="ic"><use href="#i-clock"/></svg><span id="msMeta">—</span></span>
+      <span style="color:var(--warn)" id="degMeta"></span>
+      <span class="srcmark warn" id="srcTag">—</span>
+    </div>
+  </div>
+  <div class="st">
+    <span class="pill low" id="statePill">等待推演</span>
+    <span class="ver" id="verTag">提案 —</span>
+  </div>
+</div>
+
+<div class="actions" style="margin:-6px 0 20px">
+  <button class="btn" id="run"><svg class="ic"><use href="#i-arrow"/></svg>开始推演</button>
+  <button class="btn ghost" id="sample">载入示例数据</button>
+  <button class="btn ghost" id="export"><svg class="ic"><use href="#i-doc"/></svg>导出建议书</button>
+  <span class="hint" id="status">等待推演</span>
+</div>
+
+<div class="decision" id="hero" hidden>
+  <div class="dhead">
+    <span class="cap">决策提案</span>
+    <span class="vtag" id="dVer">v1</span>
+    <span class="st"><span class="pill" id="compliantPill">—</span></span>
+  </div>
+  <div class="dgrade" id="dGradeBox" hidden>
+    <span class="g" id="dGrade">—</span>
+    <span class="gt"><b id="dGradeLabel">—</b><i id="dGradePass">—</i>
+      <em class="gnote">评级看的是这一版方案<b>依据够不够、预算超没超</b>，与下面「方案 A/B/C 三选一」不是一回事。</em>
+    </span>
+    <ul class="crit" id="dCrit"></ul>
+  </div>
+  <h2 id="verdict">—</h2>
+  <div class="ds" id="verdictSub"></div>
+
+  <div class="nums">
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-chart"/></svg>建议报价</div>
+      <div class="v" id="mOffer">—</div>
+      <div class="x" id="mOfferNote">—</div>
+    </div>
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-money"/></svg>总成本</div>
+      <div class="v" id="mTotal">—</div>
+      <div class="x">含招聘开销系数</div>
+    </div>
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-pin"/></svg>结余</div>
+      <div class="v" id="mMargin">—</div>
+      <div class="x" id="mMarginNote">—</div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="cap2"><svg class="ic sm"><use href="#i-layers"/></svg>预算分配 · 可用 <span id="budgetName">—</span> 万</div>
+    <div class="segs">
+      <div id="stRecruit"></div><div id="stAdjust"></div><div id="stRetain"></div><div id="stLeft"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#C3D8E6"></i>新招</span>
+      <span><i style="background:#E8D5BA"></i>常规调薪</span>
+      <span><i style="background:#CBE0D6"></i>留人</span>
+      <span><i style="background:#EDF0F3"></i>结余</span>
+    </div>
+  </div>
+
+  <div class="dbridge">
+    <svg class="ic"><use href="#i-arrow"/></svg>
+    <span>以下为备选方案对比、方案建议与依据明细。</span>
+  </div>
+</div>
+
+<div class="card" id="cmpWrap" hidden>
+  <div class="sec"><span class="bar"></span><b>备选方案对比</b>
+    <span class="tail">同一需求，三种取舍：动要求、动人数</span></div>
+  <p class="cmpintro" id="cmpIntro"></p>
+  <div class="cmp" id="cmpBox"></div>
+</div>
+
+<div class="card" id="advWrap" hidden>
+  <div class="sec"><span class="bar"></span><b>方案建议</b>
+    <span class="tail" id="advMeta">按三套方案的数字给出</span></div>
+  <div id="advBox"><div class="empty">推演完成后生成</div></div>
+</div>
+
+<div class="card" id="logWrap" hidden>
+  <div class="sec"><span class="bar"></span><b>决策记录</b>
+    <span class="tail">保存决策，90 天后回填实际结果</span></div>
+  <div id="logBox"></div>
+</div>
+
+<div id="quality" class="stat" hidden></div>
+<div id="degradeBar"></div>
+
+<div class="card memo-card" id="cardMemo" hidden>
+  <div class="sec"><span class="bar"></span><b>决策备忘录</b>
+    <span class="tail" id="memoMeta">给管理层的一页纸</span></div>
+  <div id="memo"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardStrategy" hidden>
+  <div class="sec"><span class="bar"></span><b>留人方案</b>
+    <span class="tail" id="strategyMeta">按岗位族列覆盖、成本与 ROI</span></div>
+  <div id="strategy"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardRoster" hidden>
+  <div class="sec"><span class="bar"></span><b>留人名额</b>
+    <span class="tail" id="rosterMeta">覆盖人数与人均预算</span></div>
+  <div id="roster"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardScript" hidden>
+  <div class="sec"><span class="bar"></span><b>JD 与谈薪话术</b>
+    <span class="tail" id="scriptMeta">岗位描述与四类谈薪场景</span></div>
+  <div id="script"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardCompliance" hidden>
+  <div class="sec"><span class="bar"></span><b>合规检查清单</b>
+    <span class="tail" id="complianceMeta">按本次方案判定，标注谁去办</span></div>
+  <div id="compliance"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardCompetitor" hidden>
+  <div class="sec"><span class="bar"></span><b>同城对标</b>
+    <span class="tail" id="competitorMeta">同城上市公司年报口径</span></div>
+  <div id="competitor"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardSurvey" hidden>
+  <div class="sec"><span class="bar"></span><b>离职归因问卷</b>
+    <span class="tail" id="surveyMeta">3 项硬数据 + 5 项归因</span></div>
+  <div id="survey"><div class="empty">推演后生成</div></div>
+</div>
+
+<div class="card" id="cardOffer" hidden>
+  <div class="sec"><span class="bar"></span><b>offer 校验</b>
+    <span class="tail">输入年薪，判档并给审批路径</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+    <select id="ofFam" style="padding:8px 10px;border:1px solid #d7e0e8;border-radius:8px;width:200px"></select>
+    <select id="ofLv" style="padding:8px 10px;border:1px solid #d7e0e8;border-radius:8px;width:110px">
+      <option>L1</option><option selected>L2</option><option>L3</option><option>L4</option>
+    </select>
+    <input id="ofYear" type="number" placeholder="年薪（万元）"
+      style="padding:8px 10px;border:1px solid #d7e0e8;border-radius:8px;width:150px">
+    <button class="btn" id="btnOffer">校验</button>
+    <span class="hint" id="ofTip">按当前城市分位判档</span>
+  </div>
+  <div id="offerOut"></div>
+</div>
+
+<div class="card" id="cardBlocks">
+  <div class="sec"><span class="bar"></span><b>方案明细</b><span class="tail">全部结论带出处</span></div>
+  <div id="blocks"><div class="empty">尚未推演。点「开始推演」，或载入示例数据。</div></div>
+</div>
+
+<div class="card" id="cardTrace">
+  <div class="sec"><span class="bar"></span><b>工具调用记录</b><span class="tail">按调用顺序列出入参与返回</span></div>
+  <div class="trace" id="trace"><div class="empty">暂无轨迹</div></div>
+</div>
+
+<div class="card" id="cardEv">
+  <div class="sec"><span class="bar"></span><b>依据索引</b><span class="tail" id="evTail">—</span></div>
+  <ul class="ev-list" id="evidence"><li class="empty">暂无依据</li></ul>
+  <div class="fnline" style="margin-top:14px">点击结论可高亮其出处；无出处者在上方标红。</div>
+</div>
+{% endblock %}
+
+
+<script type="application/json" id="demoPlanData">
+{
+ "switches": {
+  "market": true,
+  "risk": true,
+  "toolcall": true
+ },
+ "blocks": {
+  "summary": {
+   "lines": [
+    "本次计划招 3 人（后端开发 3 人），城市 福州。",
+    "按市场 P50 报价，总成本约 74.9 万，预算 90.0 万 内可执行，结余 15.1 万。",
+    "主要风险：后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考；后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）"
+   ],
+   "employees": 118,
+   "city": "福州"
+  },
+  "hiring_plan": [
+   {
+    "job_family": "后端开发",
+    "headcount": 3,
+    "level": "L2",
+    "priority": "高",
+    "reason": "市场样本 23 条，P50 14.5 万"
+   }
+  ],
+  "salary_advice": [
+   {
+    "job_family": "后端开发",
+    "offer_range": [
+     123500.0,
+     271800.0
+    ],
+    "recommend": 153304.92,
+    "market_percentile": "样本不足（实测），P50 仅参考",
+    "band_check": "企业未提供带宽，无法判断倒挂",
+    "warning": "样本低于 30 条门槛，报价为参考值，不宜对外承诺"
+   }
+  ],
+  "retention": [
+   {
+    "job_family": "后端开发",
+    "risk_level": "高",
+    "headcount": 34,
+    "covered": 10,
+    "cost": 174600.0,
+    "action": "留谈 + 覆盖 10 人调薪 10% + 培训",
+    "mode": "保关键人",
+    "mode_key": "shield",
+    "dont": "不全员普调",
+    "raise_ratio": 0.1,
+    "roi": 0.947,
+    "expected_leavers": 6.1,
+    "constraints": [
+     {
+      "key": "band_ceiling",
+      "name": "调薪后薪资不越带宽上限",
+      "pass": true,
+      "note": "企业未提供带宽，跳过此项校验"
+     },
+     {
+      "key": "head_bound",
+      "name": "覆盖人数不超过在岗人数",
+      "pass": true,
+      "note": "覆盖 10 ≤ 在岗 34"
+     },
+     {
+      "key": "low_risk_skip",
+      "name": "低风险族不投留人预算",
+      "pass": true,
+      "note": "该族为高风险"
+     },
+     {
+      "key": "no_name",
+      "name": "不点名",
+      "pass": true,
+      "note": "只给族与名额"
+     }
+    ],
+    "note": "高风险：覆盖 10/34 人，调薪 10%、培训含，ROI 0.947"
+   },
+   {
+    "job_family": "算法工程师",
+    "risk_level": "高",
+    "headcount": 4,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 0.7,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "数据开发",
+    "risk_level": "中",
+    "headcount": 8,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.1,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "测试运维",
+    "risk_level": "中",
+    "headcount": 12,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.1,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   },
+   {
+    "job_family": "前端开发",
+    "risk_level": "中",
+    "headcount": 18,
+    "covered": 0,
+    "cost": null,
+    "action": "先补该族市场分位，再定调薪幅度",
+    "mode": "待补基准价",
+    "mode_key": "restructure",
+    "dont": "不虚构内部转岗节省成本",
+    "raise_ratio": 0.0,
+    "roi": null,
+    "expected_leavers": 1.6,
+    "constraints": [],
+    "note": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+   }
+  ],
+  "strategy": {
+   "rows": [
+    {
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "headcount": 34,
+     "p50": 144600.0,
+     "expected_leavers": 6.1,
+     "risk_score": 0.837,
+     "cover": 10,
+     "raise_ratio": 0.1,
+     "train": true,
+     "cost": 174600.0,
+     "benefit": 165386.25,
+     "roi": 0.947,
+     "mode": "保关键人",
+     "mode_key": "shield",
+     "action": "留谈 + 覆盖 10 人调薪 10% + 培训",
+     "dont": "不全员普调",
+     "reason": "高风险：覆盖 10/34 人，调薪 10%、培训含，ROI 0.947",
+     "constraints": [
+      {
+       "key": "band_ceiling",
+       "name": "调薪后薪资不越带宽上限",
+       "pass": true,
+       "note": "企业未提供带宽，跳过此项校验"
+      },
+      {
+       "key": "head_bound",
+       "name": "覆盖人数不超过在岗人数",
+       "pass": true,
+       "note": "覆盖 10 ≤ 在岗 34"
+      },
+      {
+       "key": "low_risk_skip",
+       "name": "低风险族不投留人预算",
+       "pass": true,
+       "note": "该族为高风险"
+      },
+      {
+       "key": "no_name",
+       "name": "不点名",
+       "pass": true,
+       "note": "只给族与名额"
+      }
+     ],
+     "candidates": [
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.0,
+       "train": false,
+       "unit_cost": 0.0,
+       "cost": 0.0,
+       "kept_leavers": 1.83,
+       "benefit": 82693.12,
+       "roi": null,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.0,
+       "train": true,
+       "unit_cost": 3000.0,
+       "cost": 30000.0,
+       "kept_leavers": 2.74,
+       "benefit": 124039.69,
+       "roi": 4.135,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.05,
+       "train": true,
+       "unit_cost": 10230.0,
+       "cost": 102300.0,
+       "kept_leavers": 2.74,
+       "benefit": 124039.69,
+       "roi": 1.213,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.1,
+       "train": true,
+       "unit_cost": 17460.0,
+       "cost": 174600.0,
+       "kept_leavers": 3.66,
+       "benefit": 165386.25,
+       "roi": 0.947,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      },
+      {
+       "job_family": "后端开发",
+       "risk_level": "高",
+       "headcount": 34,
+       "p50": 144600.0,
+       "cover": 10,
+       "raise_ratio": 0.15,
+       "train": true,
+       "unit_cost": 24690.0,
+       "cost": 246900.0,
+       "kept_leavers": 4.27,
+       "benefit": 192950.63,
+       "roi": 0.781,
+       "capped_by_budget": false,
+       "capped_by_band": false
+      }
+     ],
+     "degraded": []
+    },
+    {
+     "job_family": "算法工程师",
+     "risk_level": "高",
+     "headcount": 4,
+     "p50": null,
+     "expected_leavers": 0.7,
+     "risk_score": 0.78,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "算法工程师 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "数据开发",
+     "risk_level": "中",
+     "headcount": 8,
+     "p50": null,
+     "expected_leavers": 1.1,
+     "risk_score": 0.648,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "数据开发 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "测试运维",
+     "risk_level": "中",
+     "headcount": 12,
+     "p50": null,
+     "expected_leavers": 1.1,
+     "risk_score": 0.446,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "测试运维 缺市场 P50，未给留人金额"
+     ]
+    },
+    {
+     "job_family": "前端开发",
+     "risk_level": "中",
+     "headcount": 18,
+     "p50": null,
+     "expected_leavers": 1.6,
+     "risk_score": 0.41,
+     "cover": 0,
+     "raise_ratio": 0.0,
+     "train": false,
+     "cost": 0.0,
+     "benefit": 0.0,
+     "roi": null,
+     "mode": "待补基准价",
+     "mode_key": "restructure",
+     "action": "先补该族市场分位，再定调薪幅度",
+     "dont": "不虚构内部转岗节省成本",
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作",
+     "constraints": [],
+     "candidates": [],
+     "degraded": [
+      "前端开发 缺市场 P50，未给留人金额"
+     ]
+    }
+   ],
+   "total_cost": 174600.0,
+   "covered": 10,
+   "cap": 325106.55000000005,
+   "unspent": 150506.55,
+   "roi_total": 0.947,
+   "reading": "财务口径总 ROI 0.947，低于升档门槛 1.0：高风险族按 policy 仍保底（留人属业务连续性支出，不按投资收益衡量），但不再扩面、不加档；结余留作缓冲，不为花完而花。",
+   "order_trace": [
+    {
+     "key": "hard_constraint",
+     "name": "是否违反预算与编制硬约束",
+     "type": "veto",
+     "pass": true,
+     "note": "五条硬约束全部通过"
+    },
+    {
+     "key": "cover_high",
+     "name": "是否覆盖高风险族",
+     "type": "veto",
+     "pass": true,
+     "note": "有基准的高风险族均覆盖至少 1 个名额（1/2 族）；缺市场分位、只给动作：算法工程师"
+    },
+    {
+     "key": "protect_core",
+     "name": "是否保住不可替代岗位",
+     "type": "veto",
+     "pass": true,
+     "note": "核心族（在岗占比≥25%）均给了调薪"
+    },
+    {
+     "key": "within_cap",
+     "name": "成本是否在留人上限内",
+     "type": "veto",
+     "pass": true,
+     "note": "留人成本 17.5 万 ≤ 上限 32.5 万"
+    },
+    {
+     "key": "reversible",
+     "name": "是否可逆（培训可逆优先于调薪）",
+     "type": "score",
+     "pass": true,
+     "note": "含培训的投入占 100%（培训可逆，优先于普调）"
+    },
+    {
+     "key": "hire_cycle",
+     "name": "对到岗周期的影响（不延误招聘优先）",
+     "type": "score",
+     "pass": true,
+     "note": "留人动作不改变招聘人数与报价，到岗周期不受影响"
+    },
+    {
+     "key": "long_term_cost",
+     "name": "长期成本（替换成本按 replace_cost_ratio 折算）",
+     "type": "score",
+     "pass": true,
+     "note": "期望挽回 16.5 万，投入 17.5 万，总 ROI 0.95"
+    }
+   ],
+   "sensitivity": [
+    {
+     "raise_ratio": 0.05,
+     "cost": 102300.0,
+     "benefit": 124039.69,
+     "roi": 1.213,
+     "over_cap": false
+    },
+    {
+     "raise_ratio": 0.1,
+     "cost": 174600.0,
+     "benefit": 165386.25,
+     "roi": 0.947,
+     "over_cap": false
+    },
+    {
+     "raise_ratio": 0.15,
+     "cost": 246900.0,
+     "benefit": 192950.63,
+     "roi": 0.781,
+     "over_cap": false
+    }
+   ],
+   "notes": [],
+   "params": {
+    "elasticity": {
+     "0.05": 0.3,
+     "0.1": 0.45,
+     "0.15": 0.55
+    },
+    "train_eff": 0.15,
+    "roi_floor": 1.0,
+    "high_cover": 0.3,
+    "mid_cover": 0.15,
+    "max_cover": 0.6,
+    "core_share": 0.25,
+    "raise_by_risk": {
+     "高": 0.1,
+     "中": 0.05
+    }
+   }
+  },
+  "budget": {
+   "recruit": 574893.45,
+   "retain": 30000.0,
+   "adjust": 144600.0,
+   "total": 749493.45,
+   "budget": 900000,
+   "margin": 150506.55,
+   "compliant": true,
+   "default_split": {
+    "recruit": 0.5,
+    "retain": 0.4,
+    "adjust": 0.1
+   },
+   "config_split": {
+    "recruit": 0.6,
+    "retain": 0.3,
+    "adjust": 0.1
+   },
+   "split_basis": "核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成",
+   "note": "核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成",
+   "replace_proxy": 187373.36
+  },
+  "execution": {
+   "channel_priority": [
+    "招聘平台（BOSS/拉勾）",
+    "公司官网校招",
+    "内部推荐"
+   ],
+   "time_to_hire": {
+    "后端开发": [
+     3,
+     5
+    ]
+   },
+   "milestones": [
+    "第 1 周发布并筛简历",
+    "第 2-3 周面试与报价",
+    "第 4 周起发 offer 并入职"
+   ],
+   "tradeoff_order": []
+  },
+  "evidence": [
+   {
+    "claim": "后端开发 P50 报价 14.5 万（样本不足，参考）",
+    "source_type": "市场数据（样本不足）",
+    "loc": "市场数据 福州后端开发 样本 23 条，低于 30 条门槛，口径 L1"
+   },
+   {
+    "claim": "总成本 74.9 万",
+    "source_type": "预算测算",
+    "loc": "成本四项：新招含 25% 招聘管理系数，替换成本为估算值"
+   },
+   {
+    "claim": "初中级岗位试用期三个月，高级岗位六个月，试用期薪资不低于转正的八成。",
+    "source_type": "法规原文",
+    "loc": "内部人事规范示例 试用期",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "试用期薪资不低于转正薪资的 80%，且不低于当地最低工资标准；高级岗位试用期不超过六个月，初中级不超过三个月，同一用人单…",
+    "source_type": "法规原文",
+    "loc": "内部人事规范示例 试用期薪资",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "从业人员含在岗职工、劳务派遣人员及其他从业人员；在岗职工仅指本单位签订劳动合同并由本单位发放工资的人员。人均薪酬分母用哪…",
+    "source_type": "法规原文",
+    "loc": "统计局口径说明 从业人员与在岗职工",
+    "url": "data/real/policy_snippets.jsonl"
+   },
+   {
+    "claim": "后端开发 风险分档 高",
+    "source_type": "风险模型",
+    "loc": "行业基线分档（同城同规模估算），只给高/中/低排序，不给比例"
+   },
+   {
+    "claim": "风险只给分档：后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中",
+    "source_type": "风险模型（行业基线）",
+    "loc": "未获企业实际离职数据，按同城同规模行业基线 13.96% 排序；预计 10.6 人仅用于预算测算，不作承诺，置信度低"
+   },
+   {
+    "claim": "后端开发 留人覆盖 10 人，17.5 万",
+    "source_type": "预算测算",
+    "loc": "留人上限取预算 40%（核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成）；后端开发 覆盖 10 人、调薪 10%、ROI 0.947；风险分档 高（先验 34 人在岗）"
+   }
+  ],
+  "risks": {
+   "assumptions": [
+    "报价以市场 P50 为基准，实际发出前需按候选人情况微调",
+    "在岗年薪缺失时以市场 P50 代替，会低估或高估留人成本",
+    "替换成本按总成本 × 25% 折算，为估算值，非净收益"
+   ],
+   "gaps": [
+    "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+    "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）",
+    "算法工程师 缺市场 P50，未给留人金额",
+    "数据开发 缺市场 P50，未给留人金额",
+    "测试运维 缺市场 P50，未给留人金额",
+    "前端开发 缺市场 P50，未给留人金额"
+   ],
+   "not_applicable": [
+    "本方案不适用于 50 人以下、无独立薪酬体系的小团队",
+    "港股与 A 股人均薪酬口径不同，跨市场比较不成立"
+   ],
+   "disclaimer": "风险分档只用于排干预优先级，不代表具体离职概率",
+   "exposure": {
+    "basis": "industry_baseline",
+    "percent_display": false,
+    "confidence": "低",
+    "notice": "未获企业实际离职数据，风险判断仅基于同城同规模行业基线，置信度低；预计流失人数仅用于预算测算，不作承诺",
+    "expected_leavers_total": 10.6,
+    "annual_rate": 0.1396,
+    "ibm_base_rate": 0.1612,
+    "b": 1.0,
+    "by_family": [
+     {
+      "job_family": "后端开发",
+      "headcount": 34,
+      "expected_leavers": 6.1,
+      "risk_level": "高"
+     },
+     {
+      "job_family": "算法工程师",
+      "headcount": 4,
+      "expected_leavers": 0.7,
+      "risk_level": "高"
+     },
+     {
+      "job_family": "数据开发",
+      "headcount": 8,
+      "expected_leavers": 1.1,
+      "risk_level": "中"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 12,
+      "expected_leavers": 1.1,
+      "risk_level": "中"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 18,
+      "expected_leavers": 1.6,
+      "risk_level": "中"
+     }
+    ],
+    "note": "未获企业实际离职数据：风险只给分档与排序，预计流失人数仅用于预算测算，不作承诺"
+   }
+  },
+  "memo": {
+   "title": "福州 · 3 人招聘与留存决策备忘录",
+   "audience": "面向：HR 负责人 / 用人部门负责人 / 财务 BP",
+   "sections": [
+    {
+     "h": "一、结论先行",
+     "p": "结论：这 3 个人可以招，总成本 74.9 万，预算 90.0 万内可执行，留 15.1 万 作缓冲。岗位组合是后端开发 3 人，城市福州。"
+    },
+    {
+     "h": "二、现状与数据口径",
+     "p": "公司约 118 人，本季度可用预算 90.0 万；在岗分布以后端开发 34 人、前端开发 18 人、测试运维 12 人为主。报价口径：1 个族样本不足或按职级系数折算（只作参考）。"
+    },
+    {
+     "h": "三、分岗位族报价",
+     "p": "逐族报价：后端开发 L2 15.3 万（样本不足，参考价 23 条）。"
+    },
+    {
+     "h": "四、备选方案与取舍",
+     "p": "取舍顺序：先顺延（只影响时间），再降级（影响能力），最后减人（直接影响目标）。 降级：把部分岗位从中级降到初级、按 P25 报价，全组约省 11.2 万，但产出能力与上手速度同步下降，需要有人带。 减人：少招 1 个报价最高的岗位，约省 19.2 万，编制目标达不成，属最后手段。"
+    },
+    {
+     "h": "五、成本构成",
+     "p": "新招 57.5 万（含 25% 招聘管理系数，覆盖发布、面试、背调与入职管理）；留人 3.0 万（调薪 + 培训，覆盖高风险族关键人）；常规调薪 14.5 万；结余 15.1 万。另需说明：招错一个人的替换成本按 25% 折算，约 18.7 万，这是代理值，不进预算表。"
+    },
+    {
+     "h": "六、风险与应对",
+     "p": "1. 后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考；2. 后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）；3. 算法工程师 缺市场 P50，未给留人金额；4. 未获企业实际离职数据，风险只按行业基线分档排序（后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中），不给比例，置信度低；5. 预计流失人数只用于预算测算，不作承诺；补填近 12 个月离职人数后自动改口径。"
+    },
+    {
+     "h": "七、落地节奏（30 / 60 / 90 天）",
+     "p": "0–14 天：确认预算额度与职级口径，发布职位；同步启动高风险族留谈，名单由部门负责人给，HR 只做记录不做承诺；15–63 天：面试与报价，报价不得越过带宽上限；超出上限的候选人走特批，不在现场加价；63–90 天：发 offer 并跟进入职，第 30 天复盘一次到岗率与预算执行率；偏差超过 10% 需按新参数重算。"
+    },
+    {
+     "h": "八、待决事项",
+     "p": "（1）样本不足的族，是否接受按参考价先招，还是等样本补齐再定价；（2）留人预算优先保哪几个族，名单需业务负责人确认。"
+    },
+    {
+     "h": "九、适用范围",
+     "p": "本备忘录只覆盖本次编制、本季度预算内的报价与留人安排；不含长期薪酬结构调整、股权激励与组织架构重设。涉及裁员、跨城搬迁等动作，须另做合规评估，不在本方案结论内。"
+    }
+   ],
+   "word_count": 1007,
+   "plan_levels": "后端开发L2",
+   "evidence_index": [
+    {
+     "n": 1,
+     "claim": "后端开发 P50 报价 14.5 万（样本不足，参考）",
+     "loc": "市场数据 福州后端开发 样本 23 条，低于 30 条门槛，口径 L1",
+     "source_type": "市场数据（样本不足）"
+    },
+    {
+     "n": 2,
+     "claim": "总成本 74.9 万",
+     "loc": "成本四项：新招含 25% 招聘管理系数，替换成本为估算值",
+     "source_type": "预算测算"
+    },
+    {
+     "n": 3,
+     "claim": "初中级岗位试用期三个月，高级岗位六个月，试用期薪资不低于转正的八成。",
+     "loc": "内部人事规范示例 试用期",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 4,
+     "claim": "试用期薪资不低于转正薪资的 80%，且不低于当地最低工资标准；高级岗位试用期不超过六个月，初中级不超过三个月，同一用人单…",
+     "loc": "内部人事规范示例 试用期薪资",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 5,
+     "claim": "从业人员含在岗职工、劳务派遣人员及其他从业人员；在岗职工仅指本单位签订劳动合同并由本单位发放工资的人员。人均薪酬分母用哪…",
+     "loc": "统计局口径说明 从业人员与在岗职工",
+     "source_type": "法规原文"
+    },
+    {
+     "n": 6,
+     "claim": "后端开发 风险分档 高",
+     "loc": "行业基线分档（同城同规模估算），只给高/中/低排序，不给比例",
+     "source_type": "风险模型"
+    },
+    {
+     "n": 7,
+     "claim": "风险只给分档：后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中",
+     "loc": "未获企业实际离职数据，按同城同规模行业基线 13.96% 排序；预计 10.6 人仅用于预算测算，不作承诺，置信度低",
+     "source_type": "风险模型（行业基线）"
+    },
+    {
+     "n": 8,
+     "claim": "后端开发 留人覆盖 10 人，17.5 万",
+     "loc": "留人上限取预算 40%（核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成）；后端开发 覆盖 10 人、调薪 10%、ROI 0.947；风险分档 高（先验 34 人在岗）",
+     "source_type": "预算测算"
+    }
+   ],
+   "note": "本文由方案测算结果按固定模板装配，数字与依据链一一对应；调整任一输入后需重跑，不手工改数。",
+   "polish": {
+    "used": false,
+    "reason": "disabled"
+   }
+  },
+  "roster": {
+   "mode": "名额清单（脱敏）",
+   "total_covered": 10,
+   "groups": [
+    {
+     "job_family": "后端开发",
+     "covered": 10,
+     "headcount": 34,
+     "risk_level": "高",
+     "action": "留谈 + 调薪 10% + 培训",
+     "idx_from": "后端开发-01",
+     "idx_to": "后端开发-10",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0,
+     "subtotal": 174600.0
+    }
+   ],
+   "rows": [
+    {
+     "idx": "后端开发-01",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-02",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-03",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-04",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-05",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-06",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-07",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-08",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-09",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    },
+    {
+     "idx": "后端开发-10",
+     "job_family": "后端开发",
+     "risk_level": "高",
+     "tenure_hint": "文档未给平均在职，需从花名册补",
+     "action": "留谈 + 调薪 10% + 培训",
+     "per_capita": 17460.0,
+     "per_capita_raise": 14460.0,
+     "per_capita_train": 3000.0
+    }
+   ],
+   "uncovered": [
+    {
+     "job_family": "算法工程师",
+     "headcount": 4,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "数据开发",
+     "headcount": 8,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "测试运维",
+     "headcount": 12,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    },
+    {
+     "job_family": "前端开发",
+     "headcount": 18,
+     "reason": "缺该族市场 P50，算不出金额；按 policy 只给动作"
+    }
+   ],
+   "basis": "按各族覆盖人数与风险档位生成名额；编号是「岗位族+序号」，不是姓名或工号",
+   "how_to_use": "把编号替换成花名册里的实际工号；具体选谁由 HR 按绩效与不可替代性排序，系统只给名额与人均预算，不指定个人",
+   "limits": "无真实花名册，本清单不是员工名单；在职区间为族级推断，非个人事实（平均在职缺失，未做推断）；人均=调薪+培训：调薪计入预算「常规调薪」，培训计入「留人」，与预算块里的留人金额不是同一口径，不要相加"
+  },
+  "script": {
+   "jd": [
+    {
+     "job_family": "后端开发",
+     "level": "L2",
+     "title": "福州 · 后端开发（L2）",
+     "band": "12.3 万 ~ 27.2 万（P25–P75）",
+     "p50": "14.5 万",
+     "samples": 23,
+     "must": [
+      "熟悉至少一门后端语言（Java/Go/Python）",
+      "能独立设计接口与数据表",
+      "有线上问题排查经验"
+     ],
+     "nice": [
+      "Java、C++、Python、SQL 相关经验"
+     ],
+     "selling": [
+      "薪资按福州实测 P50 14.5 万 定档（样本 23 条，低于 30 条会注明）",
+      "编制已批，L2 级 3 人，走完流程即可发 offer"
+     ],
+     "avoid": "不写「薪资面议」「能力强者可放宽」；这两句会把筛选成本转回 HR"
+    }
+   ],
+   "talk": [
+    {
+     "scene": "初筛电话（30 秒说清）",
+     "lines": [
+      "这个岗位在福州，后端开发 L2，招 3 个，编制已批。",
+      "预算区间 12.3 万 ~ 27.2 万，落到你身上主要看经验和当前包。",
+      "流程是两轮技术加一轮 HR，最快 3 周出结果。"
+     ]
+    },
+    {
+     "scene": "发 offer（先给区间再给数）",
+     "lines": [
+      "我们的定位是福州市场 P50（14.5 万），你这个级别给到 P50 偏上。",
+      "企业没有给出现有同岗带宽，这个 offer 只能按市场分位判断，不能说「在带宽内」。",
+      "一次性说清：base、年终月数、社保公积金基数、试用期比例，不留模糊项。"
+     ]
+    },
+    {
+     "scene": "候选人要价高出上限（P75 或企业自报带宽）",
+     "lines": [
+      "先确认差距：是 base 差，还是总包差（年终/补贴）。",
+      "若超上限 10% 以内：走带宽外审批，附一句「稀缺性理由 + 6 个月内不再调薪」。",
+      "若超 20%：改谈职级或改谈入职时间，不硬顶；硬顶会造成同岗内部不公平。"
+     ]
+    },
+    {
+     "scene": "候选人说别家给得更高",
+     "lines": [
+      "先问清楚对方口径：是否含年终、是否含股票、是否 13/14 薪。",
+      "用我们的 P75（27.2 万）作为比较锚点，说明我们的数是不含浮动的高确定性部分。",
+      "给不了更多钱时给确定性：编制、汇报线、试用期比例、调薪窗口。"
+     ]
+    }
+   ],
+   "note": "JD 的「必须」按岗位族通用能力写，具体项目要求需业务负责人补一句；话术里的金额全部来自本次推演的分位与带宽，不是市场部的宣传口径",
+   "review": "对外发布前，JD 需删去内部预算与分位表述，只保留带宽与要求"
+  },
+  "compliance": {
+   "items": [
+    {
+     "key": "notice",
+     "name": "招聘告知义务",
+     "group": "招聘",
+     "status": "ok",
+     "status_label": "已满足",
+     "detail": "方案已列明岗位、城市、报价区间；面谈时还须书面告知工作条件与职业危害",
+     "action": "",
+     "law": {
+      "kb_id": "K183",
+      "section": "第八条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位招用劳动者时，应当如实告知劳动者工作内容、工作条件、工作地点、职业危害、安全生产状况、劳动报酬，以及劳动者要求了解的其他情况；用人单位有权了解劳动者与劳动合同直接相关的基本情况，劳动者"
+     },
+     "has_source": true
+    },
+    {
+     "key": "no_fee",
+     "name": "禁止收费、押金、扣证件",
+     "group": "招聘",
+     "status": "ok",
+     "status_label": "已满足",
+     "detail": "系统不涉及向候选人收费、押金或扣证件；发给候选人的材料里也不要出现此类条款",
+     "action": "",
+     "law": {
+      "kb_id": "K184",
+      "section": "第九条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位招用劳动者，不得扣押劳动者的居民身份证和其他证件，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "contract",
+     "name": "30 日内订立书面合同",
+     "group": "合同",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "新员工到岗之日起 30 日内须订立书面劳动合同（先签后上岗更稳）",
+     "action": "把合同模板与签约日期写进入职清单",
+     "law": {
+      "kb_id": "K185",
+      "section": "第十条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "建立劳动关系，应当订立书面劳动合同。已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。用人单位与劳动者在用工前订立劳动合同的，劳动关系自用工之日起建立。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "probation_cap",
+     "name": "试用期上限",
+     "group": "合同",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "合同期限未在文档中给出，无法自动判定试用期是否超上限；按法条：合同 3 个月–1 年 ≤1 个月，1–3 年 ≤2 个月，3 年以上 ≥6 个月上限；同一人只能约定一次试用期",
+     "action": "签约前核对合同期与试用期天数",
+     "law": {
+      "kb_id": "K188",
+      "section": "第十九条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。同一用人单位与同一劳"
+     },
+     "has_source": true
+    },
+    {
+     "key": "probation_pay",
+     "name": "试用期工资下限",
+     "group": "薪酬",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "文档未给带宽，无法算 80% 下限；试用期工资按约定工资的 80% 且不低于当地最低工资执行",
+     "action": "补带宽或当地最低工资标准",
+     "law": {
+      "kb_id": "K189",
+      "section": "第二十条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "social_reg",
+     "name": "30 日内社保登记",
+     "group": "社保",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "用工之日起 30 日内办理社保登记（五险同办，不得以试用期为由拖延）",
+     "action": "入职清单加一条社保登记",
+     "law": {
+      "kb_id": "K209",
+      "section": "第五十八条",
+      "source": "《中华人民共和国社会保险法》（2010年通过，2018年12月29日修正）",
+      "excerpt": "用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。未办理社会保险登记的，由社会保险经办机构核定其应当缴纳的社会保险费。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "social_base",
+     "name": "社保缴费基数",
+     "group": "社保",
+     "status": "legal",
+     "status_label": "需法务确认",
+     "detail": "缴费基数按当地社保经办机构口径核定（通常按上年月平均工资，设上下限）；系统不掌握当地基数，不做金额判定",
+     "action": "由 HR 按参保地基数核定，不按报价倒推",
+     "law": {
+      "kb_id": "K210",
+      "section": "第六十条",
+      "source": "《中华人民共和国社会保险法》（2010年通过，2018年12月29日修正）",
+      "excerpt": "用人单位应当自行申报、按时足额缴纳社会保险费，非因不可抗力等法定事由不得缓缴、减免。职工应当缴纳的社会保险费由用人单位代扣代缴，用人单位应当按月将缴纳社会保险费的明细情况告知本人。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "overtime_pay",
+     "name": "加班工资 150/200/300",
+     "group": "工时",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "方案没有把工作量分摊给在职员工，加班工资条款不触发",
+     "action": "",
+     "law": {
+      "kb_id": "K198",
+      "section": "第十三条",
+      "source": "《工资支付暂行规定》（劳部发〔1994〕489号，1995年1月1日施行）",
+      "excerpt": "用人单位在劳动者完成劳动定额或规定的工作任务后，根据实际需要安排劳动者在法定标准工作时间以外工作的，应按以下标准支付工资：（一）用人单位依法安排劳动者在日法定标准工作时间以外延长工作时间的，按"
+     },
+     "has_source": true
+    },
+    {
+     "key": "hours_cap",
+     "name": "每月加班工时上限",
+     "group": "工时",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "方案没有把工作量分摊给在职员工，工时上限不触发",
+     "action": "",
+     "law": null,
+     "has_source": false
+    },
+    {
+     "key": "raise_written",
+     "name": "调薪须书面变更",
+     "group": "薪酬",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "调薪属劳动合同约定内容变更，须协商一致并采用书面形式（补充协议或调薪单）",
+     "action": "调薪名单与书面确认一起归档",
+     "law": {
+      "kb_id": "K190",
+      "section": "第三十五条",
+      "source": "《中华人民共和国劳动合同法》（2007年6月29日通过，2012年12月28日修订，主席令第73号）",
+      "excerpt": "用人单位与劳动者协商一致，可以变更劳动合同约定的内容。变更劳动合同，应当采用书面形式。变更后的劳动合同文本由用人单位和劳动者各执一份。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "noncompete",
+     "name": "竞业限制",
+     "group": "合同",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "本方案岗位不涉及高级/核心岗位，竞业限制不触发",
+     "action": "",
+     "law": null,
+     "has_source": false
+    },
+    {
+     "key": "settle",
+     "name": "离职一次付清",
+     "group": "离职",
+     "status": "todo",
+     "status_label": "按规办理",
+     "detail": "解除或终止劳动合同时一次付清工资，离职结算单与最后一个月工资同日完成",
+     "action": "离职清单加“一次付清”勾选项",
+     "law": {
+      "kb_id": "K197",
+      "section": "第九条",
+      "source": "《工资支付暂行规定》（劳部发〔1994〕489号，1995年1月1日施行）",
+      "excerpt": "劳动关系双方依法解除或终止劳动合同时，用人单位应在解除或终止劳动合同时一次付清劳动者工资。"
+     },
+     "has_source": true
+    },
+    {
+     "key": "personal_info",
+     "name": "个人信息告知与同意",
+     "group": "数据",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "本次未走简历/证件截图 OCR，个人信息处理条款不触发",
+     "action": "",
+     "law": {
+      "kb_id": "K213",
+      "section": "第十七条",
+      "source": "《中华人民共和国个人信息保护法》（2021年8月20日通过，2021年11月1日施行）",
+      "excerpt": "个人信息处理者在处理个人信息前，应当以显著方式、清晰易懂的语言真实、准确、完整地向个人告知下列事项：（一）个人信息处理者的名称或者姓名和联系方式；（二）个人信息的处理目的、处理方式，处理的个人"
+     },
+     "has_source": true
+    },
+    {
+     "key": "three_period",
+     "name": "三期女职工保护",
+     "group": "离职",
+     "status": "na",
+     "status_label": "不适用",
+     "detail": "清单只到岗位与名额，不涉及具体人员；如涉及孕期/产期/哺乳期员工，单独走法务",
+     "action": "",
+     "law": {
+      "kb_id": "K215",
+      "section": "第五条",
+      "source": "《女职工劳动保护特别规定》（国务院令第619号，2012年4月28日公布施行）",
+      "excerpt": "用人单位不得因女职工怀孕、生育、哺乳降低其工资、予以辞退、与其解除劳动或者聘用合同。"
+     },
+     "has_source": true
+    }
+   ],
+   "counts": {
+    "ok": 2,
+    "todo": 4,
+    "legal": 3,
+    "na": 5
+   },
+   "legal_items": [
+    "试用期上限",
+    "试用期工资下限",
+    "社保缴费基数"
+   ],
+   "todo_items": [
+    "30 日内订立书面合同",
+    "30 日内社保登记",
+    "调薪须书面变更",
+    "离职一次付清"
+   ],
+   "page": [
+    "共 14 项：已满足 2、按规办理 4、需法务确认 3、不适用 5",
+    "交法务：试用期上限、试用期工资下限、社保缴费基数",
+    "交 HR 执行：30 日内订立书面合同、30 日内社保登记、调薪须书面变更、离职一次付清",
+    "依据：知识库 36 条法规原文（人社部/中国政府网/全国人大网）；未收录条文的事项只标“需法务确认”，不做自动判定"
+   ],
+   "notice": "本清单只做提示，不构成法律意见；最终以法务与参保地口径为准",
+   "facts": {
+    "hire_n": 3,
+    "raise_any": true,
+    "retain_any": true,
+    "workload_spread": false,
+    "band_min": null,
+    "offer_min": 153304.92,
+    "senior": false,
+    "turnover_known": false,
+    "ocr": false
+   }
+  },
+  "competitor": {
+   "available": true,
+   "city": "福州",
+   "ours_avg_pay_wan": 15.33,
+   "peer_mean_avg_pay_wan": 27.85,
+   "relaxed": true,
+   "companies": [
+    {
+     "name": "顶点软件",
+     "stock_code": "603383.SH",
+     "employees": 1672,
+     "scale_ratio": 14.17,
+     "avg_pay_wan": 20.04,
+     "rd_ratio": 0.3517,
+     "year": 2025,
+     "gap_wan": -4.71
+    },
+    {
+     "name": "网龙",
+     "stock_code": "0777.HK",
+     "employees": 3994,
+     "scale_ratio": 33.85,
+     "avg_pay_wan": null,
+     "rd_ratio": null,
+     "year": 2025,
+     "gap_wan": null
+    },
+    {
+     "name": "新大陆",
+     "stock_code": "000997.SZ",
+     "employees": 6703,
+     "scale_ratio": 56.81,
+     "avg_pay_wan": 23.49,
+     "rd_ratio": 0.5362,
+     "year": 2024,
+     "gap_wan": -8.16
+    },
+    {
+     "name": "星网锐捷",
+     "stock_code": "002396.SZ",
+     "employees": 10304,
+     "scale_ratio": 87.32,
+     "avg_pay_wan": 40.02,
+     "rd_ratio": 0.4663,
+     "year": 2025,
+     "gap_wan": -24.69
+    }
+   ],
+   "lines": [
+    "同城可比 4 家（年报口径）：顶点软件 1672 人、网龙 3994 人、新大陆 6703 人、星网锐捷 10304 人",
+    "我方平均年薪 15.33 万，对标均值 27.85 万，差 -12.52 万",
+    "口径：对标为上市公司全员人均薪酬（含销售、职能等全部岗位），我方为本次招聘岗位平均，两者口径不同，仅作量级参考",
+    "同城没有同规模可比对象，已放宽到全部上市公司，规模差见 scale_ratio，不能当同规模结论用"
+   ],
+   "source": "上市公司年报（companies_full.json，带 source_url）",
+   "note": "同城无同规模可比对象，已放宽到同城全部上市公司，规模差异见 scale_ratio，不可直接当同规模结论使用"
+  },
+  "survey": {
+   "filled": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "number",
+     "dim": "hard",
+     "label": "近 12 个月主动离职人数",
+     "unit": "人",
+     "hint": "只算员工主动提出离职；裁员、合同到期不续不算"
+    },
+    {
+     "id": "q2",
+     "type": "number",
+     "dim": "hard",
+     "label": "期初在岗人数",
+     "unit": "人"
+    },
+    {
+     "id": "q3",
+     "type": "number",
+     "dim": "hard",
+     "label": "期末在岗人数",
+     "unit": "人"
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "dim": "pay",
+     "label": "因薪酬低于同城同岗而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "dim": "growth",
+     "label": "因晋升/成长受限而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "type": "choice",
+     "dim": "manager",
+     "label": "因直接主管的管理方式而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "type": "choice",
+     "dim": "intensity",
+     "label": "因加班/强度而离职的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "type": "choice",
+     "dim": "market",
+     "label": "被同城同行挖走的约占几成",
+     "options": [
+      {
+       "value": 0,
+       "label": "几乎没有"
+      },
+      {
+       "value": 0.15,
+       "label": "一两成"
+      },
+      {
+       "value": 0.4,
+       "label": "三到五成"
+      },
+      {
+       "value": 0.7,
+       "label": "六成以上"
+      }
+     ]
+    }
+   ],
+   "notice": "只算主动离职；分母取期初期末均值；有花名册时以花名册为准",
+   "hint": "填 q1–q3 即可把风险从行业基线换成企业实测；q4–q8 决定钱往哪投"
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "salary_percentile",
+   "args": {
+    "job_family": "后端开发",
+    "city": "福州",
+    "level": "L2"
+   },
+   "ok": true,
+   "summary": "P50 14.5 万，样本 23，口径 L1",
+   "elapsed_ms": 0.5
+  },
+  {
+   "step": 2,
+   "tool": "attrition_risk",
+   "args": {
+    "profile": "…"
+   },
+   "ok": true,
+   "summary": "5 个岗位族分档（行业基线，未获企业离职数据，只给分档）",
+   "elapsed_ms": 1.1
+  },
+  {
+   "step": 3,
+   "tool": "budget_calc",
+   "args": {
+    "items": "…",
+    "budget": 900000.0
+   },
+   "ok": true,
+   "summary": "总成本 74.9 万，结余 15.1 万，合规 True",
+   "elapsed_ms": 0.0
+  },
+  {
+   "step": 4,
+   "tool": "retrieve_policy",
+   "args": {
+    "query": "试用期 劳动合同 工资支付 社保",
+    "top_k": 4
+   },
+   "ok": true,
+   "summary": "命中 4 条依据",
+   "elapsed_ms": 1488.0
+  },
+  {
+   "step": 4,
+   "tool": "company_benchmark",
+   "args": {
+    "city": "福州",
+    "employees": 118.0,
+    "top_k": 5
+   },
+   "ok": true,
+   "summary": "同城对标 4 家",
+   "derived": true,
+   "elapsed_ms": 0.6
+  }
+ ],
+ "degraded": [
+  "后端开发 样本 21.4 条低于 30 门槛（measured），报价仅参考",
+  "后端开发 L2 报价按本地实发校准 ×1.0602（14.5 万 → 15.3 万，n=1）",
+  "算法工程师 缺市场 P50，未给留人金额",
+  "数据开发 缺市场 P50，未给留人金额",
+  "测试运维 缺市场 P50，未给留人金额",
+  "前端开发 缺市场 P50，未给留人金额"
+ ],
+ "steps_used": 4,
+ "risk_model": {
+  "r_real": null,
+  "b": 1.0,
+  "source": "行业基线 16.12%（同城同规模估算，非企业实际）",
+  "calibrated": false,
+  "r_base": 0.1612,
+  "r_level_used": 0.1396,
+  "k_local": 0.8659,
+  "k_local_n": 1,
+  "expected_total_leavers": 10.6,
+  "basis": "industry_baseline",
+  "confidence": "低",
+  "percent_display": false,
+  "notice": "未获企业实际离职数据，风险判断仅基于同城同规模行业基线，置信度低；预计流失人数仅用于预算测算，不作承诺"
+ }
+}
+</script>
+{% block scripts %}
+<script>
+const S1 = { employees:118, city:"福州", budget:900000,
+  positions:[{job_family:"后端开发", headcount:3, level:"L2"}],
+  // 与 tests/scenarios/S1_模拟企业文档.docx 完全同源：五族在岗合计 76 人，
+  // 文档本身缺薪酬带宽与离职率，示例也不再补值——示例和上传跑出同一套数
+  headcount_by_family:{"后端开发":34, "前端开发":18, "测试运维":12, "数据开发":8, "算法工程师":4},
+  turnover_by_family:["后端开发","测试运维","数据开发"] };
+
+let lastPlan = null, lastAlt = null;
+
+const L = {
+  job_family:"岗位族", headcount:"人数", level:"级别", priority:"优先级", reason:"理由",
+  offer_range:"报价区间", recommend:"建议报价", market_percentile:"市场分位", band_check:"倒挂检查",
+  risk_level:"风险", action:"干预动作", cost:"成本",
+  recruit:"新招成本", retain:"留人成本", adjust:"调薪成本", total:"总成本",
+  budget:"预算", margin:"结余", compliant:"合规", channel_priority:"渠道优先级",
+  time_to_hire:"到岗周期", milestones:"里程碑", tradeoff_order:"取舍顺序",
+  assumptions:"假设", gaps:"数据缺口", not_applicable:"不适用",
+};
+
+function ctx() {
+  const s = sessionStorage.getItem("zz_context");
+  try { return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+
+/** 把"这次跑的是谁的文档"摆在任务条上：文档来源 / 示例来源，别让人误以为是系统自己编的数 */
+function markSource(c, isDemo) {
+  const el = EL("#srcTag"); if (!el) return;
+  const name = sessionStorage.getItem("zz_source") || "";
+  const tid = EL("#taskId");
+  if (c && !isDemo) {
+    el.className = "srcmark ok";
+    el.textContent = name ? `来源：上传文档「${name}」` : "来源：首页填写的字段";
+    if (tid) tid.textContent = "文档";
+  } else if (isDemo) {
+    el.className = "srcmark warn";
+    el.innerHTML = `来源：示例数据<a href="/">去上传 →</a>`;
+    if (tid) tid.textContent = "示例";
+  } else {
+    el.className = "srcmark plain";
+    el.innerHTML = `尚无文档<a href="/">去上传 →</a>`;
+    if (tid) tid.textContent = "无";
+  }
+}
+
+async function run(context, opt) {
+  markSource(context, !!(opt && opt.demo));
+  const st = EL("#status");
+  st.textContent = "推演中…";
+  EL("#statePill").textContent = "推演中";
+  try {
+    const plan = await api("/api/plan", { method:"POST", body: { context } });
+    lastPlan = plan;
+    renderPlan(plan);
+    EL("#statePill").textContent = "已完成";
+    st.textContent = `完成 · ${plan.steps_used} 步 · ${(plan.trace||[]).length} 次工具调用`;
+    await runAlt(context, plan);
+  } catch (e) {
+    st.textContent = errText(e);
+    // 断网兜底：优先用模板内联的示例结果（Flask 挂了、连静态文件都拿不到时也能演示）
+    let demo = null;
+    try { demo = JSON.parse(EL("#demoPlanData").textContent); } catch (e3) { }
+    if (!demo) {
+      try { demo = await (await fetch("/static/demo_plan.json")).json(); } catch (e2) { }
+    }
+    if (demo) {
+      lastPlan = demo; renderPlan(demo);
+      EL("#statePill").textContent = "演示模式";
+      st.textContent = "接口不可用，已加载示例结果（演示模式）";
+      EL("#cmpWrap").hidden = true;
+    } else {
+      st.textContent = "接口不可用，示例结果也读不到";
+    }
+  }
+}
+
+/** 备选方案：一个是降一级招，一个是少招 1 人。两个都真跑一遍推演，不靠估算差额。 */
+const DOWN_LV = { L1: "L1", L2: "L1", L3: "L2", L4: "L3" };
+let PLANS = [];          // 三套方案的摘要，交给模型与决策日志共用，避免两处各拼一次
+let LAST_CTX = null;
+
+async function runAlt(context, mainPlan) {
+  const pos = (context.positions || []).slice();
+  const n = pos.reduce((s, p) => s + (p.headcount || 0), 0);
+  if (!pos.length || n < 1) { EL("#cmpWrap").hidden = true; return; }
+
+  const lower = JSON.parse(JSON.stringify(context));
+  lower.positions = pos.map(p => ({ ...p, level: DOWN_LV[p.level || "L2"] || "L2" }));
+  const reduced = JSON.parse(JSON.stringify(context));
+  // 减 1 人不能只盯"最后一个岗位"：它若只有 1 人，max(1, 1-1) 等于没减，
+  // "少招 1 人"就会和原计划同额（厦门 2+1 场景出来是 0.0 万差额）。
+  // 优先减人数最多的岗位；全是 1 人时去掉最后一个族（0 人不合法）。
+  const maxIdx = pos.reduce((b, p, i) => ((p.headcount || 1) > (pos[b].headcount || 1) ? i : b), 0);
+  let reduceNote = "";
+  let cancelFam = "";
+  if ((pos[maxIdx].headcount || 1) > 1) {
+    reduced.positions = pos.map((p, i) =>
+      i === maxIdx ? { ...p, headcount: p.headcount - 1 } : p);
+  } else if (pos.length > 1) {
+    cancelFam = pos[pos.length - 1].job_family;
+    reduced.positions = pos.slice(0, -1);
+    reduceNote = `C 方案取消「${cancelFam}」：该族仅 1 人，减 1 人等于本季不招这一族。`;
+  } else {
+    // 只有 1 个岗位且仅 1 人：减 1 人等于本季零招聘，没有可比方案，不生成 C 卡
+    reduced.positions = [];
+    cancelFam = pos[0].job_family;
+    reduceNote = `仅 ${cancelFam} 1 人，减 1 人即本季不招，未生成 C 方案。`;
+  }
+
+  const variants = [
+    { key: "lower", fam: (lower.positions[0] || {}).job_family,
+      title: "降一档招",
+      why: "招满同样人数，岗位要求降一级，报价随之下调。", ctx: lower },
+  ];
+  if (reduced.positions.length) {
+    variants.push({ key: "fewer", fam: (reduced.positions[0] || {}).job_family,
+      title: "少招 1 人",
+      why: cancelFam
+        ? `取消「${cancelFam}」1 个名额，该族本季不招。`
+        : "少招 1 人，减少招聘与薪资支出，缺口留到下季度。",
+      planNote: cancelFam ? `只招 ${n - 1} 人 · 取消 ${cancelFam}` : "",
+      ctx: reduced });
+  }
+  const got = await Promise.all(variants.map(v =>
+    api("/api/plan", { method: "POST", body: { context: v.ctx } })
+      .then(p => ({ ...v, plan: p })).catch(() => ({ ...v, plan: null }))
+  ));
+  renderCmp(mainPlan, got.filter(v => v.plan), n, reduceNote, context);
+
+  // 三方案摘要只拼这一次：模型判断与决策日志用的是同一份数，不各算各的
+  const total = (p) => Number((((p || {}).blocks || {}).budget || {}).total || 0);
+  const base = total(mainPlan);
+  const pack = (label, plan, ctx, title) => ({
+    label, title, blocks: plan.blocks || {},
+    headcount: (ctx.positions || []).reduce((s, p) => s + (Number(p.headcount) || 0), 0),
+    roster_covered: ((plan.blocks || {}).roster || {}).total_covered,
+    delta: base - total(plan),
+    risk_model: plan.risk_model || null,
+    degraded: plan.degraded || [],
+  });
+  PLANS = [pack("A", mainPlan, context, `按原计划招（招 ${n} 人 · 标准要求）`)]
+    .concat(got.filter(v => v.plan).map(v => pack(
+      v.key === "lower" ? "B" : "C", v.plan, v.ctx,
+      v.key === "lower" ? `降一档招（招 ${n} 人 · 要求降一级）` : `少招 1 人（招 ${n - 1} 人${cancelFam ? `，取消 ${cancelFam}` : ""}）`)));
+  LAST_CTX = context;
+  renderAdvice(context);
+  renderLog();
+}
+
+/** 模型建议卡：把三套方案交出去，只收它的判断与理由；数字回来要过一遍核对 */
+async function renderAdvice(ctx) {
+  const wrap = EL("#advWrap");
+  if (!PLANS.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  EL("#advMeta").textContent = "正在生成建议…";
+  EL("#advBox").innerHTML = '<div class="empty">请求中…</div>';
+  try {
+    const r = await api("/api/advice", { method: "POST", body: {
+      context: ctx, plans: PLANS,
+      degraded: PLANS.flatMap(p => p.degraded || []).slice(0, 4),
+    } });
+    renderAdviceCard(r);
+  } catch (e) {
+    EL("#advBox").innerHTML = `<div class="empty">建议暂不可用：${errText(e)}；规则结论仍有效</div>`;
+    EL("#advMeta").textContent = "建议接口异常";
+  }
+}
+
+function renderAdviceCard(r) {
+  const used = r.used_llm === true;
+  const rec = r.recommend ? String(r.recommend).slice(0, 1) : "—";
+  const hit = (PLANS || []).find(p => p.label === rec);
+  const recName = hit ? String(hit.title).split("（")[0] : "";
+  // 推荐徽章跟着建议卡走，A 卡不再默认挂"推荐"
+  markRec(PLANS.some(p => p.label === rec) ? rec : null);
+  EL("#advMeta").textContent = used
+    ? `${r.model || "模型"} · 已核对 ${r.checked_numbers || 0} 个数字`
+    : (r.mode === "rule_fallback_after_llm" ? "模型调用失败，使用规则结论" : "规则引擎结论 · 未接入大模型");
+
+  const ul = (arr) => `<ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const dropped = r.dropped || [];
+
+  // 默认只亮结论与理由；顾虑、缺口、下一步、剔除记录都收进折叠，需要时再展开
+  const st = r.llm_state || {};
+  const modelLine = (!used && st.reason)
+    ? `<p><b>模型状态</b></p><p>未接入：${st.reason}${st.has_key ? "" : "；本机未设置 " + (st.provider || "deepseek") + " 的 API Key"}。以下结论由规则引擎按三套方案的预算与成本给出。</p>`
+    : "";
+  const more = [
+    modelLine,
+    (r.cautions || []).length ? `<p><b>要注意</b></p>${ul(r.cautions)}` : "",
+    (r.missing || []).length ? `<p><b>还差什么信息</b></p>${ul(r.missing)}` : "",
+    (r.next || []).length ? `<p><b>下一步</b></p>${ul(r.next)}` : "",
+  ].join("");
+  const dropBlock = dropped.length
+    ? `<details class="det"><summary>剔除 ${dropped.length} 条无依据表述</summary><div class="db">
+        ${dropped.map(d => `<p>${d.text}<br><span style="color:#8a6b5c">不存在的数：${(d.bad_numbers || []).join("、")}</span></p>`).join("")}
+        <p>这些数字在证据里找不到，直接剔除，不做改写。</p>
+      </div></details>` : "";
+
+  EL("#advBox").innerHTML = `
+    <div class="advlead">
+      <span class="advrec">推荐 ${rec}${recName ? " · " + recName : ""}</span>
+      <span class="advone">${r.one_liner || "—"}</span>
+    </div>
+    ${(r.why || []).length ? `<div class="advline ok"><b>为什么</b>${ul(r.why)}</div>` : ""}
+    ${more ? `<details class="det"><summary>顾虑、缺口与下一步</summary><div class="db">${more}</div></details>` : ""}
+    ${dropBlock}
+    <div class="fnline">建议仅供参考，最终由负责人确认。</div>`;
+}
+
+/** 决策日志：存一条、看历史、回填实际、记录纠错。三条回流都落在这张卡上 */
+async function renderLog() {
+  const wrap = EL("#logWrap");
+  wrap.hidden = false;
+  EL("#logBox").innerHTML = `
+    <div class="logbar">
+      <button class="btn" id="btnSaveDecision"><svg class="ic"><use href="#i-check"/></svg>保存本次决策</button>
+      <span class="hint" id="saveTip">90 天后回填一次实际结果</span>
+      <button class="btn ghost sm" id="btnClearLog">清空记录</button>
+    </div>
+    <div id="logList"><div class="empty">读取中…</div></div>`;
+  EL("#btnSaveDecision").onclick = saveDecision;
+  EL("#btnClearLog").onclick = clearLog;
+  await loadLog();
+}
+
+async function saveDecision() {
+  if (!PLANS.length) { EL("#saveTip").textContent = "先完成推演再保存"; return; }
+  const rec = document.querySelector(".advrec");
+  const advice = document.querySelector(".advone");
+  // 存的是"这次到底选了哪一版"：以前写死 A + S1 场景，
+  // 换成 S10（北京/140 人/130 万）存进去也显示成 S1 福州 118 人，记录直接失真
+  const recCard = EL("#cmpBox .cmpc.rec");
+  const picked = (recCard && recCard.dataset.label) || "A";
+  const ctx = LAST_CTX || {};
+  const n = (ctx.positions || []).reduce((s, p) => s + (Number(p.headcount) || 0), 0);
+  const scen = [
+    ctx.city || "未知城市",
+    ctx.employees ? `${ctx.employees} 人在职` : "",
+    n ? `招 ${n} 人` : "",
+    ctx.budget ? `预算 ${(Number(ctx.budget) / 10000).toFixed(0)} 万` : "未给预算",
+  ].filter(Boolean).join(" · ");
+  try {
+    const r = await api("/api/decision_log", { method: "POST", body: {
+      context: ctx, plans: PLANS, plan_label: picked,
+      scenario: (ctx.company ? ctx.company + " · " : "") + scen,
+      advice_text: (rec ? rec.textContent + "；" : "") + (advice ? advice.textContent : ""),
+    } });
+    EL("#saveTip").textContent = `已存下（${(r.id || "").slice(0, 8)}）· 一共 ${(r.stats || {}).decisions || 0} 条`;
+    await loadLog();
+  } catch (e) { EL("#saveTip").textContent = errText(e); }
+}
+
+async function loadLog() {
+  const box = EL("#logList");
+  try {
+    const r = await api("/api/decision_log");
+    const items = r.items || [];
+    const cal = (r.calibration || {}).risk || {};
+    const offer = (r.calibration || {}).offer || {};
+    const calNote = (cal.n || 0) > 0
+      ? `<b>上次对账</b>：当时预计走 ${cal.pred} 人，实际走了 ${cal.actual} 人 —— 以后同类估算按 ${Number(cal.k).toFixed(2)} 折算。
+         ${Object.keys(offer).length ? `另有 ${Object.keys(offer).length} 个同城同岗的报价，已按实发修正。` : ""}`
+      : "<b>尚未对账</b>：流失与报价暂按行业基准。";
+    const calDet = `<details class="det"><summary>系数说明</summary><div class="db">
+      <p><b>折算系数</b>＝实际走的人数 ÷ 预计走的人数；小于 1 表示此前高估，后续按实测折算。</p>
+      <p><b>权重</b>：单次回填按一半权重并入，避免一次异常影响后续全部报价；n 表示参与计算的实测次数。</p>
+      <p><b>同城同岗校准</b>：仅同城同族实发工资参与校准，不跨城套用。</p>
+    </div></details>`;
+    if (!items.length) {
+      box.innerHTML = `<div class="calbrief">${calNote}</div>
+        <div class="empty">暂无记录。保存一条后，这里显示决策、对账与改字段记录。</div>${calDet}`;
+      return;
+    }
+    box.innerHTML = `<div class="calbrief">${calNote}</div>` + items.map(it => {
+      const execs = it.executions || [], cors = it.corrections || [];
+      const money = (v) => v == null ? "—" : wan(v);
+      const planName = String(it.plan_label || "—");
+      const hit = (PLANS || []).find(p => p.label === planName);
+      const planShort = hit ? String(hit.title).split("（")[0] : "";
+      // 点路径是人看的表格里最别扭的东西：positions.0.level 说成「第 1 个岗位的职级」
+      const fieldCn = (f) => {
+        const s = String(f || "");
+        const m = s.match(/positions\.(\d+)\.(level|headcount|job_family)/);
+        if (m) {
+          const k = { level: "职级", headcount: "人数", job_family: "岗位方向" }[m[2]] || m[2];
+          return `第 ${Number(m[1]) + 1} 个岗位的${k}`;
+        }
+        return ({ city: "城市", budget: "预算", headcount_by_family: "在岗人数",
+                 turnover_rate: "离职率", salary_band: "薪资带宽" })[s] || s;
+      };
+      return `<div class="logitem">
+        <div class="logrow"><b>${(it.ts || "").slice(0, 10)}</b> <span class="lg">·</span> ${it.company || it.city || "—"}
+          <span class="lg">·</span> 方案 ${planName}${planShort ? "（" + planShort + "）" : ""}</div>
+        <div class="lognote">花 ${money(it.total_cost)} <span class="lg">·</span> 预计走 ${it.expected_leavers == null ? "—" : it.expected_leavers + " 人"}
+          <span class="lg">·</span> 留人覆盖 ${it.roster_covered == null ? "—" : it.roster_covered + " 人"}</div>
+        ${it.advice_text ? `<div class="lognote">当时建议：${it.advice_text}</div>` : ""}
+        ${execs.length ? `<div class="lognote">${execs.map(e => `对过 ${e.horizon_days} 天账：${e.days_to_hire ?? "—"} 天到岗 · 走了 ${e.attrition ?? "—"} 人 · 实花 ${e.spend == null ? "—" : money(e.spend)}`).join("；")}</div>` : ""}
+        ${cors.length ? `<div class="lognote">改过 ${cors.length} 项：${cors.map(c => `${fieldCn(c.field)} ${c.old_value ?? "—"}→${c.new_value ?? "—"}${c.reason ? "（" + c.reason + "）" : ""}`).join("；")}</div>` : ""}
+        <div class="logacts">
+          <button class="btn ghost sm" data-fill="${it.id}">填实际结果</button>
+          <button class="btn ghost sm" data-corr="${it.id}">记一笔改字段</button>
+          <button class="btn ghost sm" data-del="${it.id}">删除</button>
+        </div>
+        <div class="logform" id="lf_${it.id}" hidden></div>
+      </div>`;
+    }).join("") + calDet;
+    box.querySelectorAll("[data-fill]").forEach(b => b.onclick = () => openFill(b.dataset.fill));
+    box.querySelectorAll("[data-corr]").forEach(b => b.onclick = () => openCorr(b.dataset.corr));
+    box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => delDecision(b.dataset.del));
+  } catch (e) { box.innerHTML = `<div class="empty">${errText(e)}</div>`; }
+}
+
+/** 删一条记录：连带回填与纠错一起删，删前必须确认——记录是演示前唯一攒下来的东西 */
+async function delDecision(id) {
+  if (!confirm("删除这条决策记录？它的回填与纠错会一起删掉，删了不能恢复。")) return;
+  try {
+    const r = await api(`/api/decision_log?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    EL("#saveTip").textContent = `已删除 1 条 · 还剩 ${(r.stats || {}).decisions || 0} 条`;
+    await loadLog();
+  } catch (e) { EL("#saveTip").textContent = errText(e); }
+}
+
+/** 清空全部：演示前重来一遍用，二次确认 */
+async function clearLog() {
+  if (!confirm("清空全部决策记录？回填与纠错也会一起删掉，删了不能恢复。")) return;
+  try {
+    const r = await api("/api/decision_log?all=1", { method: "DELETE" });
+    EL("#saveTip").textContent = `已清空 ${r.deleted || 0} 条`;
+    await loadLog();
+  } catch (e) { EL("#saveTip").textContent = errText(e); }
+}
+
+function openFill(id) {
+  const f = EL("#lf_" + id);
+  if (!f.hidden) { f.hidden = true; return; }
+  f.hidden = false;
+  f.innerHTML = `<div class="fgrid">
+    <label>看多久以后<select id="f_h${id}"><option value="30">30 天</option><option value="90" selected>90 天</option></select></label>
+    <label>人到岗用了几天<input id="f_d${id}" type="number" placeholder="如 47"></label>
+    <label>这段时间走了几人<input id="f_a${id}" type="number" placeholder="如 9"></label>
+    <label>实际花了多少钱（元）<input id="f_s${id}" type="number" placeholder="如 162000"></label>
+    <label>新人实际年薪（元）<input id="f_o${id}" type="number" placeholder="如 162000"></label>
+    <button class="btn sm" id="f_go${id}">提交</button>
+  </div>
+  <details class="det"><summary>填写说明</summary><div class="db">
+    <p>填「走了几人」后，系统对比预计与实际，修正下次流失估算。</p>
+    <p>填「实际年薪」后，修正同城同岗报价基准。</p>
+    <p>两项均按一半权重并入基准。</p>
+  </div></details>`;
+  EL("#f_go" + id).onclick = async () => {
+    const num = (k) => { const v = EL("#" + k + id).value; return v === "" ? null : Number(v); };
+    try {
+      const r = await api("/api/execution_fill", { method: "POST", body: {
+        decision_id: id, horizon_days: Number(EL("#f_h" + id).value),
+        days_to_hire: num("f_d"), attrition: num("f_a"), spend: num("f_s"),
+        actual_offer_year: num("f_o"),
+      } });
+      const ev = r.calibration_events || [];
+      EL("#saveTip").textContent = ev.length
+        ? "已按实际结果修正：" + ev.map(e => e.type === "risk_k"
+            ? `流失估算改为按 ${Number(e.k).toFixed(2)} 折算（预计 ${e.pred} 人 / 实际 ${e.actual} 人）`
+            : `同城同岗报价乘以 ${Number(e.ratio).toFixed(2)}（${String(e.key || "").split("|")[1] || e.key}）`).join("；")
+        : "已记下（没填人数或年薪，所以没有触发修正）";
+      await loadLog();
+    } catch (e) { EL("#saveTip").textContent = errText(e); }
+  };
+}
+
+function openCorr(id) {
+  const f = EL("#lf_" + id);
+  if (!f.hidden) { f.hidden = true; return; }
+  f.hidden = false;
+  f.innerHTML = `<div class="fgrid">
+    <label>改的是哪一项<input id="c_f${id}" placeholder="如 职位级别"></label>
+    <label>原来是什么<input id="c_o${id}" placeholder="如 L2"></label>
+    <label>改成<input id="c_n${id}" placeholder="如 L1"></label>
+    <label>为什么改<input id="c_r${id}" placeholder="如 实际按初级招"></label>
+    <button class="btn sm" id="c_go${id}">记下来</button>
+  </div>
+  <details class="det"><summary>纠错记录用途</summary><div class="db">
+    <p>不改当期结论，仅留痕。</p>
+    <p>积累后可看出哪类字段最常读错，用于改进抽取规则。</p>
+  </div></details>`;
+  EL("#c_go" + id).onclick = async () => {
+    const g = (k) => EL("#c_" + k + id).value.trim();
+    try {
+      await api("/api/correction", { method: "POST", body: {
+        decision_id: id, field: g("f"), old_value: g("o") || null,
+        new_value: g("n") || null, reason: g("r") || null,
+      } });
+      EL("#saveTip").textContent = "纠错已记录";
+      await loadLog();
+    } catch (e) { EL("#saveTip").textContent = errText(e); }
+  };
+}
+
+function renderCmp(a, alts, n, note, ctx) {
+  const A = a.blocks.budget || {}, ea = a.blocks.execution || {};
+  const ctx0 = ctx || LAST_CTX || {};
+  const fam0 = ((a.blocks.salary_advice || [])[0] || {}).job_family || "后端";
+  const weeks = (ex, fam) => {
+    const t = (ex.time_to_hire || {})[fam];
+    return Array.isArray(t) ? `${t[0]}~${t[1]} 周` : (t || "—");
+  };
+  const pct = (B) => (B.budget ? Math.round(B.total / B.budget * 100) : null);
+  const money = (v) => (v == null ? "—" : wan(v));
+  const row = (label, val, cls) => `<div class="r ${cls || ""}"><span>${label}</span><b>${val}</b></div>`;
+
+  // 「详情」不再是卡内小字块：点开在下方展开一条全宽说明，读得开、也不撑乱三列
+  const detailBody = (B, ex, fam, key) => {
+    const parts = [["新招", B.recruit], ["在岗调薪", B.adjust], ["留人", B.retain]]
+      .filter(([, v]) => Number(v) > 0)
+      .map(([k, v]) => `<li>${k} <b>${money(v)}</b>，占 ${Math.round(Number(v) / (B.total || 1) * 100)}%</li>`)
+      .join("");
+    return `<div class="cmpdetail" id="cd_${key}" hidden>
+      <div class="dh">成本构成</div>
+      <div class="db">
+        <p><b>一年要花＝新招＋在岗调薪＋留人</b></p>
+        ${parts ? `<ul>${parts}</ul>` : ""}
+        <p><b>用掉预算</b>＝总成本÷可用预算 ${money(B.budget)}；超过 100% 为超支，本卡标红。</p>
+        <p><b>多久到岗</b>：按 ${fam} 常规招聘流程估算，约 ${weeks(ex, fam)}；降档招的周期会更短，别把两件事混着看。</p>
+        <p><b>预算还剩</b>＝预算−总成本，仅表示本季未用完。</p>
+      </div>
+    </div>`;
+  };
+
+  const one = (opt) => {
+    const p = pct(opt.B);
+    return `
+    <div class="cmpc" data-label="${opt.key}">
+      <div class="cmph"><span class="t">${opt.title}</span><span class="pill blue recb" hidden>推荐</span></div>
+      <div class="plan">${opt.planNote}</div>
+      <div class="sb">${opt.why}</div>
+      <div class="rows">
+        ${row("招几个人", opt.head, "dim")}
+        ${row("用人要求", opt.req, "dim")}
+        ${row("一年要花", money(opt.B.total))}
+        ${row("比 A 省", opt.saveText, opt.saveCls)}
+        ${row("编制达成", opt.cover, opt.coverCls)}
+        ${row("用掉预算", p == null ? "—" : `${p}%${opt.B.compliant === false ? "（超了）" : "（没超）"}`,
+            opt.B.compliant === false ? "bad" : "dim")}
+        ${row("多久到岗", weeks(opt.ex, opt.fam), "dim")}
+      </div>
+      <p class="cmptrade">${opt.cost}</p>
+      <div class="cmpfoot">
+        <button class="detbtn" data-det="cd_${opt.key}">这笔钱怎么算</button>
+      </div>
+    </div>`;
+  };
+
+  const base = {
+    key: "A",
+    title: "A · 按原计划招",
+    planNote: `招 ${n} 人 · 按标准要求`,
+    why: "编制与要求都不动，报价取市场中位。人到手就能按标准岗用，代价是这一版最贵。",
+    B: A, ex: ea, fam: fam0,
+    head: `${n} 人`, req: "标准职级",
+    saveText: "基准", saveCls: "dim",
+    cover: `${n}/${n} 人`, coverCls: "good",
+    cost: "代价：预算占用最多。预算够就走这条，别为了省钱降要求。",
+  };
+  const others = alts.map(v => {
+    const B = (v.plan.blocks || {}).budget || {}, ex = (v.plan.blocks || {}).execution || {};
+    const diff = (A.total || 0) - (B.total || 0);
+    const isLower = v.key === "lower";
+    // 1 元以上才算"省"：同额时（该城没分职级报价）说成"少花 0.0 万"就是误导
+    const cheaper = diff > 1;
+    const hbf = ctx0.headcount_by_family || {};
+    const fam = v.fam || fam0;
+    const onJob = Number(hbf[v.cancelFam] || hbf[fam] || 0);
+    const gapPct = onJob ? Math.round(1 / onJob * 1000) / 10 : null;
+    if (isLower) {
+      // 产出能不能顶住，用职级系数说话（与 profiles.json 同源：L1/L2 0.75、L3 1.0、L4 1.75）
+      const LVCOEF = { L1: 0.75, L2: 0.75, L3: 1.0, L4: 1.75 };
+      const lvOld = ((ctx0.positions || [{}])[0] || {}).level || "L2";
+      const lvNew = (DOWN_LV[lvOld] || "L2");
+      const cOld = LVCOEF[lvOld] || 1, cNew = LVCOEF[lvNew] || cOld;
+      const sameCoef = Math.abs(cOld - cNew) < 0.01;
+      const equiv = (n * cNew / cOld).toFixed(1);
+      return {
+        key: "B", title: "B · 降一档招",
+        planNote: v.planNote || `还是 ${n} 人 · 要求降一级`,
+        why: cheaper
+          ? "人还是招满，把岗位要求降一级，报价随职级下调。省钱只省在单价上。"
+          : "人还是招满，要求降一级。但该城只发布了族级价、没分职级，降档后报价不变——这条省不到钱。",
+        B, ex, fam,
+        head: `${n} 人`, req: cheaper ? "降一级" : "降一级（本地同价）",
+        saveText: cheaper ? `省 ${money(diff)}` : "与 A 同额",
+        saveCls: cheaper ? "good" : "bad",
+        cover: `${n}/${n} 人`, coverCls: cheaper ? "good" : "dim",
+        cost: (cheaper
+          ? `代价：要求降一级（${lvOld}→${lvNew}），上手慢 1~2 个月，需要 1 名资深带教；省的是薪酬，活还是要人干，交付质量靠自己带。`
+          : `这条省不到钱：该城未按职级切分，L1 与 L2 是同一个价。要省钱只能走 C（少招），或换有职级数据的城市复核。`)
+          + (sameCoef
+            ? `另外 L1 与 L2 在职级系数上是同一档（都按 ${cOld.toFixed(2)}），写成降级产出并不会真的变低，报价也没降——这一步只是换了称呼。`
+            : `按职级系数算产出：原要求 ${cOld.toFixed(2)}、降档后 ${cNew.toFixed(2)}，${n} 人合计约 ${equiv} 人当量（比原计划少 ${(n - Number(equiv)).toFixed(1)} 人当量）；能不能完成本季目标，看任务能否拆小、有没有人带，不能只看报价低。`),
+      };
+    }
+    const freed = Number(A.recruit || 0) - Number(B.recruit || 0);
+    const absorb = freed > 10000 && freed - diff > 10000 ? freed - diff : 0;
+    return {
+      key: "C", title: "C · 少招 1 人",
+      planNote: v.planNote || `只招 ${n - 1} 人 · 少 1 个名额`,
+      why: v.why,
+      B, ex, fam,
+      head: `${n - 1} 人`, req: "标准职级",
+      saveText: diff > 1 ? `省 ${money(diff)}` : "与 A 同额",
+      saveCls: diff > 1 ? "good" : "dim",
+      cover: `${n - 1}/${n} 人`, coverCls: n > 1 ? "bad" : "dim",
+      cost: `代价：本季少 1 个名额，编制缺口 1 人${onJob ? `（该族在岗 ${onJob} 人，缺 ${gapPct}%）` : ""}，`
+        + `缺口工作量要么由在岗分摊，要么留到下季度再招。`
+        + (absorb ? `注意：少招腾出的 ${money(freed)} 招聘预算没有全变成结余，其中 ${money(absorb)} 按分配规则转去做留人（覆盖更多在岗），所以净省只有 ${money(diff)}。` : ""),
+    };
+  });
+
+  const cards = [base, ...others];
+  const intro = EL("#cmpIntro");
+  if (intro) {
+    intro.innerHTML = `三张卡是<b>同一批编制</b>的三种做法：<b>A</b> 人不变、要求不变；`
+      + `<b>B</b> 人不变、要求降一级；<b>C</b> 少招 1 人。`
+      + `省钱的来源不一样——B 省单价，C 省人数；要求降级不等于活能少干。`
+      + `下方「方案建议」会从这三张卡里挑一张，推荐理由以建议卡为准。`;
+  }
+  EL("#cmpBox").className = cards.length >= 3 ? "cmp three" : "cmp two";
+  EL("#cmpBox").innerHTML = cards.map(one).join("")
+    + cards.map(o => detailBody(o.B, o.ex, o.fam, o.key)).join("")
+    + `<div class="fnline" style="grid-column:1/-1;margin-top:6px;font-size:12px">金额为一年总成本，含招聘管理费。${note ? " " + note : ""}</div>`;
+  markRec(null);
+
+  EL("#cmpBox").querySelectorAll("[data-det]").forEach(b => {
+    b.onclick = () => {
+      const box = EL("#" + b.dataset.det);
+      const openNow = !box.hidden;
+      EL("#cmpBox").querySelectorAll(".cmpdetail").forEach(x => { x.hidden = true; });
+      box.hidden = openNow;
+      b.classList.toggle("on", !openNow);
+    };
+  });
+  EL("#cmpWrap").hidden = false;
+}
+
+/** 推荐徽章只跟建议卡走。原来把"推荐"写死在 A 卡上，
+    建议卡推荐 B 时两处自相矛盾——用户自然不知道该信哪张。 */
+function markRec(label) {
+  const cards = ELS("#cmpBox .cmpc");
+  cards.forEach(c => {
+    const on = !!label && c.dataset.label === label;
+    c.classList.toggle("rec", on);
+    const b = c.querySelector(".recb");
+    if (b) b.hidden = !on;
+  });
+}
+
+/** 决策备忘录：把八块结论写成一段能直接发给老板的文字。
+    数字全部来自后端 memo 块，前端只排版不重算；没有 memo 就整卡隐藏，不留空壳。 */
+function renderMemo(m) {
+  const card = EL("#cardMemo"), box = EL("#memo");
+  if (!card || !box) return;
+  if (!m || !(m.sections || []).length) { card.hidden = true; return; }
+  card.hidden = false;
+  EL("#memoMeta").textContent = `${m.word_count || 0} 字 · 可直接发管理层`;
+  const body = m.sections.map(s => `<div class="ms"><h5>${s.h}</h5><p>${s.p}</p></div>`).join("");
+  const idx = (m.evidence_index || []);
+  box.innerHTML = `
+    <div class="memo-head">
+      <div class="memo-tag">决策备忘录 · 内部使用</div>
+      <h3>${m.title || "决策备忘录"}</h3>
+      <div class="memo-sub">${m.audience || ""}</div>
+      <div class="memo-act"><button class="btn ghost small" onclick="copyMemo()">复制全文</button></div>
+    </div>
+    <div class="memo-body">${body}</div>
+    <div class="memo-foot">
+      <div class="memo-note">${m.note || ""}</div>
+      ${idx.length ? `<details><summary>附：依据索引 ${idx.length} 条</summary><ol>${idx.map(e => `<li>${e.claim}<i>${e.loc || ""}</i></li>`).join("")}</ol></details>` : ""}
+    </div>`;
+}
+
+function memoText() {
+  const m = ((lastPlan || {}).blocks || {}).memo;
+  if (!m) return "";
+  const lines = [m.title || "", m.audience || ""];
+  (m.sections || []).forEach(s => { lines.push("", s.h, s.p); });
+  if (m.note) lines.push("", m.note);
+  return lines.join("\n");
+}
+
+async function copyMemo() {
+  const txt = memoText();
+  if (!txt) return;
+  try {
+    await navigator.clipboard.writeText(txt);
+    EL("#status").textContent = "备忘录已复制，可直接粘进邮件或 IM";
+  } catch (e) {
+    EL("#status").textContent = "浏览器不允许写剪贴板，请手动选中正文复制";
+  }
+}
+
+/** 留人预算怎么分的：每族每档的成本与期望挽回，答辩要能看到"为什么选它、为什么没选"。 */
+/** 合规清单：只回答"哪几条要法务、哪几条 HR 照做"，每条挂法规原文 */
+function renderCompliance(c) {
+  const card = EL("#cardCompliance"), box = EL("#compliance");
+  if (!card || !box) return;
+  const items = (c && c.items) || [];
+  if (!items.length) { card.hidden = true; return; }
+  card.hidden = false;
+  const cnt = (c && c.counts) || {};
+  EL("#complianceMeta").textContent =
+    `共 ${items.length} 项 · 需法务 ${cnt.legal || 0} · HR 执行 ${cnt.todo || 0}`;
+  const col = { ok:"#237a4b", todo:"#1f4e79", legal:"#b03a2e", na:"#8a97a3" };
+  const th = "padding:8px 10px;border-bottom:1px solid #e6edf2;color:#6b7b89;font-weight:600";
+  const tbl = `<div class="tblwrap" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:700px">
+    <thead><tr>
+      <th style="text-align:left;${th}">事项</th>
+      <th style="text-align:left;${th}">判定</th>
+      <th style="text-align:left;${th}">要做什么</th>
+      <th style="text-align:left;${th}">依据</th>
+    </tr></thead><tbody>
+    ${items.map(it => {
+      const law = it.law || {};
+      return `<tr>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7"><b>${it.name}</b><div style="color:#8a97a3;font-size:11.5px">${it.detail || ""}</div></td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;color:${col[it.status] || "#4a5b69"};font-weight:600;white-space:nowrap">${it.status_label || it.status}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7">${it.action || "—"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;color:#4a5b69">${it.has_source ? `${law.section || ""}（${law.kb_id || ""}）` : "未收录"}</td>
+    </tr>`; }).join("")}
+    </tbody></table></div>`;
+  const page = (c.page || []).length ? `<details style="margin-top:10px">
+    <summary style="cursor:pointer;font-size:13px;color:#1f4e79;font-weight:600">打印用要点</summary>
+    <div style="margin-top:8px">${(c.page || []).map(l => `<div class="fnline" style="margin-top:4px">${l}</div>`).join("")}</div>
+  </details>` : "";
+  box.innerHTML = `${tbl}${page}
+    <div class="fnline" style="margin-top:10px">${c.notice || ""}</div>`;
+}
+
+/** 同行对标：同城上市公司年报口径，写明"不是同规模、也不同口径" */
+function renderCompetitor(k) {
+  const card = EL("#cardCompetitor"), box = EL("#competitor");
+  if (!card || !box) return;
+  if (!k || !k.available) { card.hidden = true; return; }
+  card.hidden = false;
+  const comps = k.companies || [];
+  EL("#competitorMeta").textContent =
+    `同城 ${comps.length} 家 · 我方 ${k.ours_avg_pay_wan ?? "—"} 万 / 对标均值 ${k.peer_mean_avg_pay_wan ?? "—"} 万`;
+  const th = "padding:8px 10px;border-bottom:1px solid #e6edf2;color:#6b7b89;font-weight:600";
+  const tbl = comps.length ? `<div class="tblwrap" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+    <thead><tr>
+      <th style="text-align:left;${th}">企业</th>
+      <th style="text-align:left;${th}">代码</th>
+      <th style="text-align:right;${th}">在岗</th>
+      <th style="text-align:right;${th}">规模比</th>
+      <th style="text-align:right;${th}">人均年薪</th>
+      <th style="text-align:right;${th}">与我方差</th>
+      <th style="text-align:right;${th}">年报</th>
+    </tr></thead><tbody>
+    ${comps.map(c => `<tr>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7"><b>${c.name}</b></td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;color:#4a5b69">${c.stock_code || "—"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${c.employees ?? "—"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${c.scale_ratio ? c.scale_ratio + "×" : "—"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${c.avg_pay_wan ? c.avg_pay_wan + " 万" : "—"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${c.gap_wan === null || c.gap_wan === undefined ? "—" : c.gap_wan + " 万"}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f4f7;text-align:right;color:#4a5b69">${c.year || "—"}</td>
+    </tr>`).join("")}</tbody></table></div>` : "";
+  box.innerHTML = `${(k.lines || []).map(l => `<div class="fnline" style="margin-top:4px">${l}</div>`).join("")}
+    ${tbl}
+    <div class="fnline" style="margin-top:10px">来源：${k.source || "上市公司年报"}。${k.note || ""}</div>`;
+}
+
+/** 离职归因问卷：已填就展示回填结果，未填就给 8 题（填完自动重跑，风险改按企业实测） */
+function renderSurvey(s) {
+  const card = EL("#cardSurvey"), box = EL("#survey");
+  if (!card || !box) return;
+  if (!s || (!s.filled && !(s.questions || []).length)) { card.hidden = true; return; }
+  card.hidden = false;
+  if (s.filled) {
+    EL("#surveyMeta").textContent = `已回填 · 企业实测年流失率 ${(s.r_real * 100).toFixed(1)}% · 置信度 ${s.confidence || "中"}`;
+    const dims = s.dimensions || {};
+    const names = { pay:"薪酬", growth:"成长", manager:"管理", intensity:"强度", market:"外部机会" };
+    const bars = Object.keys(dims).map(k => {
+      const v = dims[k] || 0;
+      return `<div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+        <span style="width:64px;color:#4a5b69;font-size:12.5px">${names[k] || k}</span>
+        <span style="flex:1;height:8px;background:#eef3f7;border-radius:4px;overflow:hidden">
+          <span style="display:block;width:${Math.round(v * 100)}%;height:100%;background:#1f4e79"></span></span>
+        <span style="width:44px;text-align:right;font-size:12px;color:#4a5b69">${Math.round(v * 100)}%</span>
+      </div>`;
+    }).join("");
+    box.innerHTML = `${bars}
+      ${(s.advice || []).map(a => `<div class="fnline" style="margin-top:4px">· ${a}</div>`).join("")}
+      <div class="fnline" style="margin-top:10px">风险已改为企业实测口径</div>
+      <button class="btn" id="btnSurveyAgain" type="button" style="margin-top:8px">重填问卷</button>`;
+    const again = EL("#btnSurveyAgain");
+    if (again) again.onclick = () => renderSurvey({ filled:false, questions: SURVEY_Q });
+  } else {
+    EL("#surveyMeta").textContent = "3 项硬数据 + 5 项归因";
+    const qs = s.questions || [];
+    SURVEY_Q = qs;
+    const fs = qs.map(q => {
+      const label = `<div style="color:#33475b;font-size:12.5px;margin-bottom:4px">${q.label}${q.hint ? `<span style="color:#8a97a3;margin-left:6px">${q.hint}</span>` : ""}</div>`;
+      const ctrl = q.type === "number"
+        ? `<input data-q="${q.id}" type="number" min="0" step="1" placeholder="填数字" style="width:100%;padding:7px 9px;border:1px solid #d7e0e8;border-radius:8px">`
+        : `<select data-q="${q.id}" style="width:100%;padding:7px 9px;border:1px solid #d7e0e8;border-radius:8px">${(q.options || []).map(o => `<option value="${o.value}">${o.label}</option>`).join("")}</select>`;
+      return `<div style="padding:8px 0">${label}${ctrl}</div>`;
+    }).join("");
+    box.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px">${fs}</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+        <button class="btn" id="btnSurvey" type="button">算一算</button>
+        <span class="hint">只算主动离职；分母取期初期末均值</span>
+      </div>`;
+    const btn = EL("#btnSurvey");
+    if (btn) btn.onclick = submitSurvey;
+  }
+}
+
+let SURVEY_Q = [];
+async function submitSurvey() {
+  const ans = {};
+  document.querySelectorAll("#survey [data-q]").forEach(el => { ans[el.dataset.q] = el.value; });
+  try {
+    const r = await api("/api/survey", { method:"POST", body: { answers: ans } });
+    const res = r.result || {};
+    const ctx = LAST_CTX || JSON.parse(sessionStorage.getItem("zz_context") || "{}");
+    Object.assign(ctx, r.patch || {});
+    sessionStorage.setItem("zz_context", JSON.stringify(ctx));
+    if (LAST_CTX) Object.assign(LAST_CTX, r.patch || {});
+    renderSurvey({ filled:true, r_real:res.r_real, dimensions:res.dimensions,
+                   top:res.top, confidence:res.confidence, advice:res.advice });
+    if (LAST_CTX) run(LAST_CTX);
+  } catch (e) {
+    alert(errText(e));
+  }
+}
+
+function renderStrategy(s) {
+  const card = EL("#cardStrategy"), box = EL("#strategy");
+  if (!card || !box) return;
+  const rows = (s && s.rows) || [];
+  if (!rows.length) { card.hidden = true; return; }
+  card.hidden = false;
+  const pct = v => (v ? Math.round(v * 100) + "%" : "—");
+  EL("#strategyMeta").textContent =
+    `覆盖 ${s.covered || 0} 人 · 花 ${wan(s.total_cost)} · 总 ROI ${(s.roi_total === null || s.roi_total === undefined ? "—" : s.roi_total)}`;
+  const th = "padding:8px 10px;border-bottom:1px solid #e6edf2;color:#6b7b89;font-weight:600";
+  const tbl = `<div class="tblwrap" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:680px">
+    <thead><tr>
+      <th style="text-align:left;${th}">岗位族</th>
+      <th style="text-align:left;${th}">风险</th>
+      <th style="text-align:right;${th}">覆盖 / 在岗</th>
+      <th style="text-align:right;${th}">调薪</th>
+      <th style="text-align:right;${th}">ROI</th>
+      <th style="text-align:right;${th}">花费</th>
+    </tr></thead><tbody>
+    ${rows.map(r => `<tr>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7"><b>${r.job_family}</b></td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7">${r.risk_level || "—"}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${r.cover || 0} / ${r.headcount || "—"}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${!r.p50 ? "只给动作" : ((r.raise_ratio || 0) > 0 ? pct(r.raise_ratio) : (r.train ? "只培训" : "不动作"))}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${r.roi === null || r.roi === undefined ? "—" : r.roi}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${r.p50 ? wan(r.cost) : "无基准价"}</td>
+    </tr>`).join("")}
+    </tbody></table></div>`;
+  const why = `<div style="margin-top:8px">${rows.filter(r => r.mode && r.p50).map(r =>
+    `<div class="fnline" style="margin-top:4px"><b>${r.job_family}</b>：${r.mode} —— ${r.reason || ""}${r.dont ? "（不做：" + r.dont + "）" : ""}</div>`).join("")}
+    ${rows.filter(r => !r.p50).length ? `<div class="fnline" style="margin-top:4px"><b>${rows.filter(r => !r.p50).map(r => r.job_family).join("、")}</b>：缺该族市场 P50，算不出金额，按 policy 只给动作（不虚构金额）</div>` : ""}</div>`;
+  const order = (s.order_trace || []).length ? `<details style="margin-top:10px">
+    <summary style="cursor:pointer;font-size:13px;color:#1f4e79;font-weight:600">排序规则逐条判定</summary>
+    <ul style="margin:8px 0 0 18px;font-size:12.5px;color:#4a5b69">
+      ${s.order_trace.map((t, i) => `<li>${i + 1}. ${t.name}（${t.type === "veto" ? "否决项" : "同分排序"}）——
+        <b style="color:${t.pass ? "#237a4b" : "#b03a2e"}">${t.pass ? "通过" : "未通过"}</b>：${t.note || ""}</li>`).join("")}
+    </ul></details>` : "";
+  const sens = (s.sensitivity || []).length ? `<details style="margin-top:8px">
+    <summary style="cursor:pointer;font-size:13px;color:#1f4e79;font-weight:600">敏感性分析（统一调薪档）</summary>
+    <div class="tblwrap" style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px">
+      <thead><tr>
+        <th style="text-align:left;${th}">统一档</th>
+        <th style="text-align:right;${th}">花费</th>
+        <th style="text-align:right;${th}">期望挽回</th>
+        <th style="text-align:right;${th}">ROI</th>
+        <th style="text-align:left;${th}">预算</th>
+      </tr></thead><tbody>${s.sensitivity.map(x => `<tr>
+        <td style="padding:7px 10px;border-bottom:1px solid #f0f4f7">${pct(x.raise_ratio)}</td>
+        <td style="padding:7px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${wan(x.cost)}</td>
+        <td style="padding:7px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${wan(x.benefit)}</td>
+        <td style="padding:7px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${x.roi === null || x.roi === undefined ? "—" : x.roi}</td>
+        <td style="padding:7px 10px;border-bottom:1px solid #f0f4f7">${x.over_cap ? "会超" : "不超"}</td>
+      </tr>`).join("")}</tbody></table></div></details>` : "";
+  box.innerHTML = `${tbl}${why}${order}${sens}
+    <div class="fnline" style="margin-top:10px">${s.reading || ""}</div>
+    <div class="fnline" style="margin-top:6px">参数位于 config.yaml 的 policy 段；弹性、ROI 门槛与覆盖比例为经验假设，修改后需重跑校验。</div>`;
+}
+
+/** 留人名单：HR 第一个追问是"覆盖 12 人，哪 12 个"。没有花名册就不点名，只给名额。 */
+function renderRoster(r) {
+  const card = EL("#cardRoster"), box = EL("#roster");
+  if (!card || !box) return;
+  if (!r || !(r.rows || []).length && !(r.uncovered || []).length) { card.hidden = true; return; }
+  card.hidden = false;
+  const rows = r.rows || [];
+  const un = r.uncovered || [];
+  const groups = r.groups || [];
+  EL("#rosterMeta").textContent = `覆盖 ${r.total_covered || 0} 人 · ${un.length ? "另有 " + un.length + " 个族未覆盖" : "全部风险族都已覆盖"}`;
+  const th = "padding:8px 10px;border-bottom:1px solid #e6edf2;color:#6b7b89;font-weight:600";
+  // 族级汇总做主线：同一族 13 行除了序号完全一样，逐行铺开读不出"13 人"这个结论
+  const tbl = groups.length ? `
+    <div class="tblwrap" style="overflow:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+        <thead><tr>
+          <th style="text-align:left;${th}">岗位族</th>
+          <th style="text-align:left;${th}">名额编号</th>
+          <th style="text-align:right;${th}">覆盖 / 在岗</th>
+          <th style="text-align:left;${th}">风险档</th>
+          <th style="text-align:left;${th}">建议动作</th>
+          <th style="text-align:right;${th}">人均 调薪/培训</th>
+          <th style="text-align:right;${th}">合计（调薪+培训）</th>
+        </tr></thead>
+        <tbody>${groups.map(g => `<tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7"><b>${g.job_family}</b></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;font-family:ui-monospace,monospace;color:#4a5b69">${g.idx_from} … ${g.idx_to}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${g.covered} / ${g.headcount || "—"}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7">${g.risk_level || "—"}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;color:#33475b">${g.action || "—"}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right">${wan(g.per_capita_raise)} / ${wan(g.per_capita_train)}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #f0f4f7;text-align:right;font-weight:600">${wan(g.subtotal)}</td>
+        </tr>`).join("")}</tbody>
+      </table>
+    </div>
+    <div class="fnline" style="margin-top:8px">在职区间：${groups[0].tenure_hint || "—"}（族级推断，非个人事实）</div>` : `<div class="empty">没有可覆盖的名额：预算或分位不足</div>`;
+  // 明细折叠：不重复动作与金额（主表已有），留成可直接填的花名册列
+  const blank = `<span style="color:#b9c6d1">——</span>`;
+  const detail = rows.length ? `<details style="margin-top:10px">
+      <summary style="cursor:pointer;font-size:13px;color:#1f4e79;font-weight:600">展开 ${rows.length} 个名额编号（填工号/姓名用）</summary>
+      <div class="tblwrap" style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px">
+        <thead><tr>
+          <th style="text-align:left;${th}">编号</th>
+          <th style="text-align:left;${th}">岗位族</th>
+          <th style="text-align:left;${th}">工号（HR 填）</th>
+          <th style="text-align:left;${th}">姓名（HR 填）</th>
+          <th style="text-align:left;${th}">绩效/不可替代性（HR 填）</th>
+        </tr></thead>
+        <tbody>${rows.map(x => `<tr>
+          <td style="padding:5px 10px;border-bottom:1px solid #f0f4f7;font-family:ui-monospace,monospace">${x.idx}</td>
+          <td style="padding:5px 10px;border-bottom:1px solid #f0f4f7;color:#4a5b69">${x.job_family}</td>
+          <td style="padding:5px 10px;border-bottom:1px solid #f0f4f7">${blank}</td>
+          <td style="padding:5px 10px;border-bottom:1px solid #f0f4f7">${blank}</td>
+          <td style="padding:5px 10px;border-bottom:1px solid #f0f4f7">${blank}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+    </details>` : "";
+  const unBlock = un.length ? `<div class="conflict" style="border-color:#e8d9a8;background:#fffaf0;margin-top:12px">
+      <div class="hd"><svg class="ic" style="stroke:#b8862a"><use href="#i-warn"/></svg>
+      ${un.length} 个岗位族未纳入，原因如下</div>
+      <ul>${un.map(u => `<li><b>${u.job_family}</b> ${u.headcount} 人 · ${u.reason}</li>`).join("")}</ul>
+    </div>` : "";
+  box.innerHTML = `${tbl}${detail}${unBlock}
+    <div class="fnline" style="margin-top:12px">${r.basis || ""}</div>
+    <div class="fnline" style="margin-top:6px">${r.how_to_use || ""}</div>
+    <div class="fnline" style="margin-top:6px;color:#8a6d3b">${r.limits || ""}</div>`;
+}
+
+/** JD 与谈薪话术：金额全部来自本次分位，不写"薪资面议"这种把成本转回 HR 的话。 */
+function renderScript(s) {
+  const card = EL("#cardScript"), box = EL("#script");
+  if (!card || !box) return;
+  if (!s || (!(s.jd || []).length && !(s.talk || []).length)) { card.hidden = true; return; }
+  card.hidden = false;
+  EL("#scriptMeta").textContent = `${(s.jd || []).length} 份 JD · ${(s.talk || []).length} 个谈薪场景`;
+  const jd = (s.jd || []).map(j => `
+    <div style="border:1px solid #e6edf2;border-radius:10px;padding:14px 16px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+        <b style="font-size:15px">${j.title}</b>
+        <span style="color:#4a5b69;font-size:13px">市场分位 ${j.band}${j.p50 ? ` · P50 ${j.p50}` : ""}${j.samples ? ` · n=${j.samples}` : ""}</span>
+      </div>
+      <div style="margin-top:10px;font-size:13.5px;line-height:1.9">
+        <div><b style="color:#0F4C75">必须</b>：${(j.must || []).join("；")}</div>
+        <div><b style="color:#0F4C75">加分</b>：${(j.nice || []).join("；")}</div>
+        <div><b style="color:#0F4C75">卖点</b>：${(j.selling || []).join("；")}</div>
+        <div style="color:#8a6d3b"><b>不要写</b>：${j.avoid || "—"}</div>
+      </div>
+    </div>`).join("");
+  const talk = (s.talk || []).map((t, i) => `
+    <div style="border-left:2px solid #cfe1ee;padding:4px 0 4px 12px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+        <b style="font-size:13.5px;color:#0F4C75">${t.scene}</b>
+        <button class="btn ghost small" onclick="copyTalk(${i})">复制这段</button>
+      </div>
+      <div style="font-size:13.5px;line-height:1.95;color:#33414d;margin-top:4px">
+        ${(t.lines || []).map(l => "· " + l).join("<br>")}
+      </div>
+    </div>`).join("");
+  box.innerHTML = `${jd}
+    <div class="sec" style="margin:18px 0 10px"><span class="bar"></span><b style="font-size:14px">谈薪话术</b>
+      <span class="tail">句子可直接使用</span></div>
+    ${talk}
+    <div class="fnline" style="margin-top:8px">${s.note || ""}</div>
+    <div class="fnline" style="margin-top:6px;color:#8a6d3b">${s.review || ""}</div>`;
+}
+
+async function copyTalk(i) {
+  const s = ((lastPlan || {}).blocks || {}).script || {};
+  const t = (s.talk || [])[i];
+  if (!t) return;
+  const txt = [t.scene, ...(t.lines || []).map(l => "- " + l)].join("\n");
+  try {
+    await navigator.clipboard.writeText(txt);
+    EL("#status").textContent = "话术已复制";
+  } catch (e) {
+    EL("#status").textContent = "浏览器不允许写剪贴板，请手动选中复制";
+  }
+}
+
+/** offer 校验：报价一旦落地，当场判档 + 给审批路径（Pave 的 offer 环节闭环） */
+function renderOffer(b, plan) {
+  const card = EL("#cardOffer");
+  if (!card) return;
+  card.hidden = false;
+  const fams = (b.salary_advice || []).map(x => x.job_family).filter(Boolean);
+  const sel = EL("#ofFam");
+  sel.innerHTML = fams.map(f => `<option>${f}</option>`).join("") || `<option>后端开发</option>`;
+  const ctx0 = ctx() || {};
+  const first = (b.salary_advice || [])[0] || {};
+  if (first.level) EL("#ofLv").value = first.level;
+  EL("#ofTip").textContent = `按 ${ctx0.city || "当前城市"} 的实测分位判档`;
+  EL("#btnOffer").onclick = async () => {
+    const year = parseFloat(EL("#ofYear").value);
+    if (isNaN(year) || year <= 0) { EL("#ofTip").textContent = "先填一个年薪（万元）"; return; }
+    EL("#btnOffer").disabled = true;
+    try {
+      const r = await api("/api/offer_check", { method: "POST", body: {
+        job_family: EL("#ofFam").value, city: ctx0.city, level: EL("#ofLv").value,
+        offer_year: year * 10000,
+        band: ctx0.salary_band || null,
+      }});
+      const color = { green: "#1E6D9E", amber: "#b8862a", red: "#b4453a", gray: "#6b7b89" }[r.grade] || "#6b7b89";
+      const bg = { green: "#f2f8fc", amber: "#fffaf0", red: "#fdf3f2", gray: "#f6f8fa" }[r.grade] || "#f6f8fa";
+      EL("#offerOut").innerHTML = `
+        <div class="conflict" style="border-color:${color};background:${bg}">
+          <div class="hd" style="color:${color}"><b>${r.verdict}</b>
+            <span style="margin-left:10px;font-size:13px;color:#4a5b69">${r.job_family} ${r.level} · ${r.city} · 报价 ${r.offer_wan} 万</span></div>
+          <div style="padding:0 4px 10px;font-size:13.5px;line-height:1.9;color:#33414d">
+            分位：P25 ${r.p25 ?? "—"} / P50 ${r.p50 ?? "—"} / P75 ${r.p75 ?? "—"} 万 ·
+            距 P50 ${r.gap_to_p50 > 0 ? "+" : ""}${r.gap_to_p50 ?? "—"} 万<br>
+            ${r.band_note ? r.band_note + "<br>" : ""}
+            <b>建议</b>：${r.advice}<br>
+            <b>审批</b>：${r.approval}
+          </div>
+          <div style="padding:0 4px 10px;font-size:12.5px;color:#6b7b89">
+            依据：${(r.basis || {}).method || ""}${String((r.basis || {}).method || "").includes("n=") ? "" : `（样本 ${(r.basis || {}).sample_size ?? "—"} 条）`}
+            ${(r.basis || {}).note ? "· " + (r.basis || {}).note : ""}
+          </div>
+        </div>`;
+      EL("#ofTip").textContent = "已判定，审批路径见下";
+    } catch (e) {
+      EL("#ofTip").textContent = errText(e);
+    } finally {
+      EL("#btnOffer").disabled = false;
+    }
+  };
+}
+
+function renderPlan(plan) {
+  const b = plan.blocks || {}, q = plan.quality || {};
+  const bd = b.budget || {};
+  const sa = (b.salary_advice || [])[0] || {};
+
+  // ---- 决策卡：先给结论 ----
+  EL("#hero").hidden = false;
+  ["cardBlocks", "cardTrace", "cardEv"].forEach(id => { const e = EL("#" + id); if (e) e.hidden = false; });
+  renderMemo(b.memo);
+  renderStrategy(b.strategy);
+  renderCompliance(b.compliance);
+  renderCompetitor(b.competitor);
+  renderSurvey(b.survey);
+  renderRoster(b.roster);
+  renderScript(b.script);
+  renderOffer(b, plan);
+  const ratio = bd.budget ? bd.margin / bd.budget : 0;
+  let verdict, sub;
+  if (bd.compliant === false) {
+    verdict = '预算不足，<em>无法执行。</em>';
+    sub = `预算 ${wan(bd.budget)}，跑完取舍顺序仍超 ${wan(Math.abs(bd.margin))}。要么加钱，要么把目标降成「先补 1 人顶上」。`;
+    EL("#verTag").textContent = "提案 · 超支";
+  } else if (ratio < 0.1) {
+    verdict = '可执行，<em>但结余偏薄。</em>';
+    sub = `按福州实测分位报价，钱花掉 ${Math.round((1 - ratio) * 100)}%，只剩 ${wan(bd.margin)}。这季度只要走一个人，结余就没了。`;
+    EL("#verTag").textContent = "提案 v1";
+  } else {
+    verdict = '可执行，<em>预算有余量。</em>';
+    sub = `总成本 ${wan(bd.total)}，占预算 ${Math.round(bd.total / (bd.budget || 1) * 100)}%，还剩 ${wan(bd.margin)} 可以应对突发。`;
+    EL("#verTag").textContent = "提案 v1";
+  }
+  EL("#verdict").innerHTML = verdict;
+  EL("#verdictSub").textContent = (b.summary && b.summary.lines || []).slice(0, 2).join(" ") || sub;
+  EL("#dVer").textContent = "v1";
+  EL("#compliantPill").textContent = bd.compliant === false ? "预算超支" : (bd.compliant === true ? "预算合规" : "预算未判定");
+
+  // ---- 决策卡评级：四条判据，全部引用上面已算好的结论 ----
+  const d = plan.decision;
+  if (d) {
+    EL("#dGradeBox").hidden = false;
+    EL("#dGrade").textContent = d.grade;
+    EL("#dGrade").className = `g g${d.grade}`;
+    EL("#dGradeLabel").textContent = d.label;
+    EL("#dGradePass").textContent = `${d.pass_count}/${d.total} 判据通过`;
+    EL("#dCrit").innerHTML = d.items.map(i =>
+      `<li class="${i.pass ? "on" : "off"}" title="${i.detail}"><i>${i.pass ? "✓" : "✕"}</i>${i.name}</li>`).join("");
+  }
+
+  // 指标滚动：推演出结果时数字从 0 涨到准确值，涨完停在准确值
+  const tickNum = (sel, yuan, unit) => {
+    const v = Number(yuan) / 10000;
+    EL(sel).innerHTML = `<span data-count-to="${v}" data-count-dec="1">${v.toFixed(1)}</span><small>${unit}</small>`;
+  };
+  tickNum("#mOffer", sa.recommend, "万/年");
+  // 指标卡注释只放口径标签，完整口径在下方薪资块与依据索引里
+  const mpShort = (s) => {
+    const t = String(s || "");
+    if (!t) return "无分位";
+    if (t.indexOf("封顶折算") >= 0) return "封顶折算价";
+    if (t.indexOf("折算") >= 0) return "折算价";
+    if (t.indexOf("样本不足") >= 0 || t.indexOf("仅参考") >= 0) return "样本不足 · 参考";
+    if (t.indexOf("实测") >= 0) return "实测分位";
+    return t;
+  };
+  EL("#mOfferNote").textContent = mpShort(sa.market_percentile);
+  tickNum("#mTotal", bd.total, "万");
+  tickNum("#mMargin", bd.margin, "万");
+  EL("#mMargin").style.color = ratio > 0.1 ? "#2E7D63" : (ratio > 0 ? "#A9803A" : "#A34A46");
+  EL("#mMarginNote").textContent = bd.budget ? `占预算 ${Math.round((bd.margin / bd.budget) * 100)}%` : "—";
+  if (window.boostMotion) window.boostMotion();
+
+  // ---- 堆叠条 ----
+  const bg = bd.budget || (bd.total || 1);
+  EL("#budgetName").textContent = (bg / 10000).toFixed(0);
+  const seg = (id, v, color, label, minPct) => {
+    const el = EL("#" + id), p = Math.max(0, v / bg * 100);
+    el.style.width = p + "%";
+    el.style.background = color;
+    el.textContent = (p >= minPct && label) ? `${label} ${(v / 10000).toFixed(1)}` : "";
+  };
+  seg("stRecruit", bd.recruit || 0, "#C3D8E6", "新招", 14);
+  seg("stAdjust", bd.adjust || 0, "#E8D5BA", "调薪", 10);
+  seg("stRetain", bd.retain || 0, "#CBE0D6", "留人", 10);
+  const left = Math.max(0, (bd.budget || 0) - (bd.total || 0));
+  const sl = EL("#stLeft");
+  sl.style.width = (left / bg * 100) + "%";
+  sl.style.background = "#EDF0F3";
+  sl.textContent = left / bg > 0.1 ? `余 ${(left / 10000).toFixed(1)}` : "";
+
+  // ---- 任务条与质量 ----
+  const pos = (ctx() || {}).positions || [];
+  EL("#taskTitle").textContent = `${(ctx() || {}).city || ""} · 下季度招 ${pos.map(p => p.job_family + " " + p.headcount + " 人").join("、") || "—"}`;
+  EL("#stepMeta").textContent = `${plan.steps_used || 0} 步 · ${(plan.trace || []).length} 次调用`;
+  EL("#evMeta").textContent = `${(b.evidence || []).length} 条依据`;
+  const ms = Number(q.elapsed_ms || (plan.trace || []).reduce((s, t) => s + (t.elapsed_ms || 0), 0));
+  EL("#msMeta").textContent = "端到端 " + ms.toFixed(0) + " ms";
+  const deg = plan.degraded || [];
+  EL("#degMeta").textContent = deg.length ? `${deg.length} 项降级` : "";
+
+  EL("#quality").hidden = false;
+  EL("#quality").innerHTML = `
+    <div class="box"><div class="n">${plan.steps_used || 0}/${q.max_steps || 6}</div><div class="l">工具步数</div></div>
+    <div class="box"><div class="n">${q.evidence_count || 0}</div><div class="l">依据条数</div></div>
+    <div class="box"><div class="n">${q.degraded_count || 0}</div><div class="l">降级项</div></div>
+    <div class="box"><div class="n">${bd.compliant === false ? "超支" : (bd.compliant === true ? "合规" : "未判定")}</div><div class="l">预算</div></div>`;
+
+  EL("#degradeBar").innerHTML = deg.length
+    ? `<div class="bar"><strong>数据缺口（结论需谨慎引用）：</strong><ul>${deg.map(d => `<li>${d}</li>`).join("")}</ul></div>`
+    : "";
+
+  // ---- 八块 ----
+  const sum = (b.summary || {}).lines || [];
+  let html = `<div class="blk"><h4><span class="num">1</span>结论摘要</h4>
+    <div class="quote">${sum.map(s => `<div>${s}</div>`).join("") || "—"}</div></div>`;
+
+  html += `<div class="blk"><h4><span class="num">2</span>招聘组合</h4>`
+    + ptable(b.hiring_plan, ["job_family","headcount","level","priority","reason"])
+    + `</div>`;
+
+  html += `<div class="blk"><h4><span class="num">3</span>薪资建议
+      <button class="btn ghost small" style="margin-left:auto" onclick="askBand()">补薪酬带宽</button></h4>`;
+  (b.salary_advice || []).forEach(s => {
+    const lo = s.offer_range && s.offer_range[0], hi = s.offer_range && s.offer_range[1];
+    const mid = s.recommend;
+    const pct = (lo && hi) ? Math.min(100, Math.round((mid - lo) / (hi - lo) * 100)) : 50;
+    const mp = String(s.market_percentile || "");
+    const lvM = mp.match(/口径\s*L(\d)/);
+    const flv = lvM ? Number(lvM[1]) : null;
+    const isRef = mp.indexOf("不作定价依据") >= 0 || mp.indexOf("无该族实测") >= 0;
+    const isThin = mp.indexOf("仅参考") >= 0 || mp.indexOf("样本不足") >= 0 || mp.indexOf("折算") >= 0;
+    const tone = isRef ? "danger" : ((isThin || (flv && flv >= 3)) ? "warn" : "ok");
+    const flag = s.warning
+      ? `<div class="gap-warn">${s.warning}</div>`
+      : (tone === "danger"
+        ? `<div class="gap-warn">该城无该族实测分位，报价为企业带宽兜底假设值，签字前请补样本。</div>` : "");
+    html += `<div style="margin-bottom:14px" data-claim="${s.job_family}">
+      <div style="margin-bottom:7px"><strong>${s.job_family}</strong> ${tag(mp || "无分位", tone)}
+      ${s.band_check ? tag(s.band_check, s.band_check.indexOf("高") >= 0 || s.band_check.indexOf("低于带宽下限") >= 0 ? "warn" : (s.band_check.indexOf("无法") >= 0 ? "warn" : "ok")) : ""}</div>
+      <div class="pct"><span class="val">${wan(lo)} ~ ${wan(hi)}</span>
+        <div class="track"><div class="fill" style="left:0;width:${pct}%"></div>
+        <div class="mk" style="left:${pct}%"></div></div>
+        <span class="val">建议 ${wan(mid)}</span></div>${flag}</div>`;
+  });
+  if (!(b.salary_advice || []).length) html += `<div class="empty">无薪资建议</div>`;
+  html += `</div>`;
+
+  const retGap = (b.retention || []).some(r =>
+    String(r.note || "").indexOf("缺") >= 0 || String(r.risk_level || "").indexOf("无法") >= 0);
+  html += `<div class="blk${retGap ? " gap" : ""}" data-claim="留人"><h4><span class="num">4</span>留人安排
+      <button class="btn ghost small" style="margin-left:auto" onclick="askHead()">补在岗人数</button></h4>`
+    + ptable(b.retention, ["job_family","risk_level","headcount","action","cost"]) + `</div>`;
+
+  html += `<div class="blk" data-claim="总成本"><h4><span class="num">5</span>预算分配</h4>
+    <div class="kv">
+      <div class="k">招人成本</div><div>${wan(bd.recruit)}</div>
+      <div class="k">留人·调薪</div><div>${wan(bd.adjust)}</div>
+      <div class="k">留人·培训</div><div>${wan(bd.retain)}</div>
+      <div class="k">合计</div><div><strong>${wan(bd.total)}</strong></div>
+      <div class="k">预算 / 结余</div><div>${wan(bd.budget)} / <span style="color:${bd.margin < 0 ? 'var(--danger)' : 'var(--ok)'}">${wan(bd.margin)}</span></div>
+      <div class="k">是否合规</div><div>${bd.compliant === null ? tag("不可判定","warn") : (bd.compliant ? tag("合规","ok") : tag("超支","danger"))}</div>
+      <div class="k">替换成本（估算）</div><div>${wan(bd.replace_proxy)} <span class="hint">（按总成本×25%，非净收益）</span></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">${bd.note || ""}</p></div>`;
+
+  const ex = b.execution || {};
+  html += `<div class="blk"><h4><span class="num">6</span>执行路径</h4>
+    <div class="kv">
+      <div class="k">渠道优先级</div><div>${(ex.channel_priority || []).join(" → ") || "—"}</div>
+      <div class="k">到岗周期</div><div>${Object.entries(ex.time_to_hire || {}).map(([f, w]) => `${f} ${w[0]}~${w[1]} 周`).join("；") || "—"}</div>
+      <div class="k">里程碑</div><div>${(ex.milestones || []).join("；") || "—"}</div>
+    </div>
+    ${(ex.tradeoff_order || []).length ? `<h3 style="margin:14px 0 8px">预算不足时的取舍顺序</h3>
+      <div class="nodeps">${(ex.tradeoff_order || []).map((t, i) =>
+        `${i ? '<span class="arw">→</span>' : ''}<span class="nodep"><b>${t.action}</b>${t.effect}</span>`).join("")}</div>` : ""}</div>`;
+
+  html += `<div class="blk"><h4><span class="num">7</span>依据链</h4>
+    <ul class="ev-list">${(b.evidence || []).map(e => `<li><span class="claim">${e.claim}</span>
+      <span class="loc"><span class="src">${e.source_type}</span> · ${e.loc}${e.url ? ` · <a href="${e.url}" target="_blank" rel="noopener" style="color:#0a58ca">原文</a>` : ""}</span></li>`).join("") || "<li class='empty'>无</li>"}</ul></div>`;
+
+  const rk = b.risks || {};
+  const exp = rk.exposure;
+  // 企业没填离职人数时只给分档：不给人数、不给比例（计划书红线）
+  const expRow = exp ? (exp.percent_display === false
+    ? `<div class="k">风险分档</div><div>${(exp.by_family || []).map(x =>
+        `${x.job_family} <b>${x.risk_level}</b>（在岗 ${x.headcount} 人）`).join(" · ")}
+      <div class="hint" style="margin:6px 0 0">${exp.notice || "未获企业实际离职数据，只给分档，不给比例"}</div></div>`
+    : `<div class="k">风险敞口</div><div>预计年流失 <b>${exp.expected_leavers_total}</b> 人
+      （企业口径 ${(exp.annual_rate * 100).toFixed(1)}%，IBM 基准 ${((exp.ibm_base_rate || 0) * 100).toFixed(2)}%，b=${exp.b}）
+      ${(exp.by_family || []).filter(x => x.expected_leavers).slice(0, 3).map(x => `${x.job_family} ${x.expected_leavers} 人`).join(" · ")}</div>`) : "";
+  html += `<div class="blk" data-claim="风险"><h4><span class="num">8</span>风险与假设</h4>
+    <div class="kv">
+      ${expRow}
+      <div class="k">替代值清单</div><div><ul style="margin:0;padding-left:16px">${(rk.assumptions || []).map(x => `<li>${x}</li>`).join("") || "<li>—</li>"}</ul></div>
+      <div class="k">数据缺口</div><div>${(rk.gaps || []).join("；") || "无"}</div>
+      <div class="k">不适用情形</div><div><ul style="margin:0;padding-left:16px">${(rk.not_applicable || []).map(x => `<li>${x}</li>`).join("") || "<li>—</li>"}</ul></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">${rk.disclaimer || ""}${exp ? " " + (exp.note || "") : ""}</p></div>`;
+
+  EL("#blocks").innerHTML = html;
+
+  // ---- 推理轨迹（时间轴）----
+  const argText = (a) => {
+    const parts = Object.entries(a || {}).map(([k, v]) =>
+      `${k}=${v === "…" ? "{…}" : JSON.stringify(v)}`);
+    return parts.length ? parts.join(", ") : "无入参";
+  };
+  const tr = plan.trace || [];
+  const fms = (v, acc) => (Number(v || 0) >= 1 ? `${Number(v).toFixed(1)} ms` : "<1 ms");
+  let acc = 0;
+  EL("#trace").innerHTML = tr.length ? tr.map((t, i) => {
+    acc += Number(t.elapsed_ms || 0);
+    const parts = Object.entries(t.args || {}).map(([k, v]) => `${k}=${v === "…" ? "…" : JSON.stringify(v)}`);
+    const call = `${t.tool}(${parts.join(", ")})`;
+    return `<div class="tr-item${t.ok === false ? " fail" : ""}" style="animation-delay:${i * 70}ms">
+      <span class="dot">${t.step || i + 1}</span>
+      <div class="row">
+        <span class="tool">${t.tool}</span>
+        ${t.ok === false ? tag("降级", "warn") : ""}
+        <span class="ms">${fms(t.elapsed_ms)} · 累计 ${acc >= 1 ? acc.toFixed(0) + " ms" : "<1 ms"}</span>
+      </div>
+      <div class="call">${call.replace(/</g, "&lt;")}</div>
+      <div class="sum">↳ ${t.summary || "—"}</div>
+    </div>`;
+  }).join("") + `<div class="tr-tail">共 ${tr.length} 步 · 工具耗时合计 ${acc >= 1 ? acc.toFixed(1) + " ms" : "<1 ms"}（本地调用，不含网络）</div>`
+    : `<div class="empty">本次未调用工具</div>`;
+
+  // ---- 依据抽屉 ----
+  const ev = b.evidence || [];
+  EL("#evTail").textContent = `${ev.length} 条 · 每条带定位`;
+  EL("#evidence").innerHTML = ev.length ? ev.map((e, i) => `
+    <li data-ev="${i}" onclick="this.classList.toggle('on')">
+      <span class="claim">${e.claim}</span>
+      <span class="loc"><span class="src">${e.source_type || "来源"}</span> · ${e.loc || "未给定位"}${e.url ? ` · <a href="${e.url}" target="_blank" rel="noopener" style="color:#0a58ca">原文</a>` : ""}</span></li>`).join("")
+    : `<li class="empty">本次没有可引用的依据，结论应视为占位</li>`;
+
+  ELS("#blocks [data-claim]").forEach(el => {
+    el.style.cursor = "pointer";
+    el.title = "点此在高亮依据抽屉中的相关出处";
+    el.onclick = (ev) => {
+      if (ev.target.closest("button")) return;   // 别把"补带宽/补人数"的点击当成定位
+      jumpEv(el.dataset.claim);
+    };
+  });
+}
+
+function jumpEv(fam) {
+  const items = ELS("#evidence li[data-ev]");
+  let hit = 0;
+  items.forEach(li => {
+    const on = fam && li.textContent.includes(fam);
+    li.classList.toggle("on", !!on);
+    if (on && !hit) { li.scrollIntoView({ block: "center", behavior: "smooth" }); hit++; }
+  });
+  if (!hit) EL("#status").textContent = `依据索引中没有「${fam}」的出处`;
+}
+
+function askBand() {
+  const v = prompt("请输入现有薪酬带宽（万元/年，格式：15~22）");
+  if (!v) return;
+  const m = v.match(/(\d+(?:\.\d+)?)\s*[~-]\s*(\d+(?:\.\d+)?)/);
+  if (!m) { EL("#status").textContent = "格式不对，应写成 15~22"; return; }
+  const c = ctx() || S1;
+  c.salary_band = { min: parseFloat(m[1]) * 10000, max: parseFloat(m[2]) * 10000 };
+  sessionStorage.setItem("zz_context", JSON.stringify(c));
+  run(c);
+}
+
+/** 表格单元格格式化：金额一律万元、人数加千分位，避免页面上出现 209520 这种裸数字 */
+const MONEY_COLS = ["cost","total","budget","margin","recruit","retain","adjust","replace_proxy","recommend","cost_est"];
+function cellText(col, v) {
+  if (v === null || v === undefined || v === "") return "—";
+  if (Array.isArray(v)) return v.map(x => (typeof x === "number" ? wan(x) : x)).join(" – ");
+  if (typeof v === "object") return Object.entries(v).map(([k, x]) => `${k} ${x}`).join("、");
+  if (MONEY_COLS.indexOf(col) >= 0 && !isNaN(Number(v))) return wan(v);
+  if ((col === "headcount" || col === "covered" || col === "employees") && !isNaN(Number(v))) return num(v);
+  return v;
+}
+
+function ptable(rows, cols) {
+  if (!rows || !rows.length) return `<div class="empty">无</div>`;
+  return `<table><thead><tr>${cols.map(c => `<th>${L[c] || c}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td>${cellText(c, r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+function askHead() {
+  const n = prompt("请输入各岗位族在岗人数，格式：后端开发=30,前端开发=12\n（留人金额需要它才能算，缺了只给动作不给钱）");
+  if (!n) return;
+  const c = ctx() || S1;
+  const hbf = {};
+  n.split(/[,，]/).forEach(p => { const [k, v] = p.split("="); if (k && v) hbf[k.trim()] = parseInt(v); });
+  c.headcount_by_family = hbf;
+  sessionStorage.setItem("zz_context", JSON.stringify(c));
+  run(c);
+}
+
+EL("#run").onclick = () => {
+  const c = ctx();
+  if (!c) { EL("#status").textContent = "尚无上下文：请回首页上传文档，或载入示例"; return; }
+  run(c);
+};
+EL("#sample").onclick = async () => {
+  let demo = { id: "S1", context: S1 };
+  try {
+    const f = await fetch("/static/demo_context.json");
+    if (f.ok) demo = await f.json();
+  } catch (e) { /* 静态文件缺失时用内置示例，保证演示不中断 */ }
+  sessionStorage.setItem("zz_context", JSON.stringify(demo.context));
+  run(demo.context, { demo: true });
+};
+EL("#export").onclick = async () => {
+  if (!lastPlan) { EL("#status").textContent = "先推演再导出"; return; }
+  try {
+    EL("#status").textContent = "正在生成建议书（首次约 25 秒）…";
+    const r = await api("/api/export", { method:"POST", body: { blocks: lastPlan.blocks, render: true }});
+    EL("#status").textContent = `建议书已生成：${r.filename}（目录页码可在 Word 中按 F9 刷新）`;
+    window.open(r.download_url, "_blank");
+  } catch (e) { EL("#status").textContent = errText(e); }
+};
+
+/** 首屏：只跑你自己的文档。没有文档就停在空状态，两种做法摆在按钮上，
+ *  不自动跑示例——否则一进页面就看到一堆数，看着像系统自己编的。 */
+async function boot() {
+  const c0 = ctx();
+  if (c0) { run(c0); return; }
+  markSource(null);
+  ["cardBlocks", "cardTrace", "cardEv", "cardMemo", "cardStrategy", "cardCompliance",
+   "cardCompetitor", "cardSurvey", "cardRoster", "cardScript", "cardOffer"]
+    .forEach(id => { const e = EL("#" + id); if (e) e.hidden = true; });
+  EL("#taskTitle").textContent = "还没有你的文档上下文";
+  EL("#status").textContent = "两种做法：回首页上传 Word，或点「载入示例 S1」先看流程";
+  EL("#blocks").innerHTML = `<div class="empty">尚未推演。任选上面一种：上传你的文档，或载入示例 S1。</div>`;
+  EL("#trace").innerHTML = `<div class="empty">暂无轨迹</div>`;
+}
+boot();
+</script>
+{% endblock %}

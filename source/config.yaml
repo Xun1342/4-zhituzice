@@ -1,0 +1,117 @@
+# 职途智策 全项目唯一配置源
+# 规则：代码里禁止出现魔法数字，所有参数只从这里读。
+# 改本文件必须单独提交一次，说明写清改了什么、为什么、影响哪些结论。评测前禁止改。
+
+# ---- 计划书 5.9.3 列出的九项，键名与计划书逐字一致，不得改名 ----
+replace_cost_ratio: 0.25          # 替换成本占人均年工资比例（代理值，非净收益）
+raise_bands: [0.05, 0.10, 0.15]   # 留人调薪三档
+time_to_hire_weeks:               # 到岗周期经验区间
+  junior: [3, 5]
+  mid: [6, 9]
+  senior: [9, 14]
+budget_split:                     # 预算默认分配
+  recruit: 0.6
+  retain: 0.3
+  adjust: 0.1
+max_steps: 6                      # 推演最大步数
+tool_timeout_sec: 40              # 单次推演全局超时
+percentile_min_sample: 30         # 分位最小样本，低于即降级
+llm_temperature: 0                # 固定温度，保证可复现
+
+# ---- 大模型接入（默认关）。key 只从环境变量读，不许写进本文件 ----
+# 课程评分表"大模型"一分要求使用五次以上并留痕，调用记录落在 data/processed/llm_calls.jsonl。
+# enabled: false 时抽取、推演、评测的行为与纯规则版完全一致，回归数字不受影响。
+llm:
+  enabled: false
+  provider: deepseek              # deepseek | ark（两家都是 OpenAI 兼容协议）
+  base_url: https://api.deepseek.com
+  model: deepseek-chat            # ark 时填推理接入点 ID
+  api_key_env: DEEPSEEK_API_KEY   # ark 时改成 ARK_API_KEY
+  temperature: 0
+  timeout_sec: 30
+  max_tokens: 800
+  retries: 2                      # 计划书 R4-2：JSON 解析失败重试两次，仍失败降级
+  budget:                         # R13-2：token 预算闸门（超了降级到规则，不让账单失控）
+    per_call_tokens: 1400         # 单次输入+输出上限；输入按"1 汉字≈1 token"保守估，超了截段落
+    per_session_calls: 20         # 同一浏览器 60 分钟内最多几次模型调用（一次完整流程约 3–5 次）
+    cache_ttl_days: 30            # 语义缓存有效期，超期重新抽取
+    memo_polish_tokens: 2400      # 备忘录润色的单次上限（正文约 900 字，进出一并算）
+  memo_polish: false              # R13-4：备忘录润色，默认关闭（数字回归比对通过才采用）
+
+# ---- 以下为 V7 未列、实现必需的追加项（只许追加，不许改上面九项的键名）----
+recruit_overhead_ratio: 0.25      # 招聘管理系数，与替换成本同源
+retain_training_per_capita: [3000, 8000]   # 非货币干预：培训人均区间（元）
+transfer_adaptation_months: 1     # 内部转岗适应期（按月薪计）
+
+default_salary_months: 12         # 文档未写发薪月数时的默认值
+upload_max_mb: 20                 # 上传文件大小上限
+upload_allowed_ext: [".docx", ".pdf", ".xlsx"]   # docx / PDF（扫描页走 OCR）/ Excel 台账
+file_retention_days: 7            # 上传件与导出件保留天数，到期由服务启动时清理
+max_questions_per_turn: 3         # 单轮追问上限
+max_question_rounds: 2            # 追问总轮次上限
+
+eval_switches:                    # 评测三个对照开关，eval.py 只读这里
+  market: true
+  risk: true
+  toolcall: true
+
+fallback_levels:                  # 分位四级降级，1 为标准口径
+  1: 同城同族
+  2: 同城全族
+  3: 同区域
+  4: 全国（仅参考，不得标为标准口径）
+
+# ---- 以下为审计补漏：原本写死在代码里的业务阈值，挪进配置 ----
+band_fallback_ratio: 0.95         # 无市场分位时，报价取企业带宽上限的九五折（标注为假设值）
+dept_sum_tolerance: 0.05         # 分部门人数合计与总数的相对容差，超出即判冲突
+
+retain_coverage_ratio: 0.4        # 已废弃（R11）：覆盖比例改由 policy.high_cover_ratio / mid_cover_ratio 决定，保留键名仅为兼容旧快照
+percentile_min_sample_level: 10   # 职级格（L1–L4）的最小样本：职级格天然样本小，用族级 30 条门槛会让职级查询永远退回 ALL
+percentile_level_cap_ratio: 0.9    # 职级单调性护栏：折算价不得超过"更高职级实测 P50 × 此比值"。
+                                  # 系数折算用的是族 P50（各级混合）× 职级系数，族里高职级占比高时
+                                  # 会算出 L1 比 L2 实测还贵（厦门后端 L1 15.6 > L2 12.3），降一档反而更花钱。
+level_coef_l1_discount: 0.82      # L1 与 L2 共用 0.75 系数时，L1 折算价再乘这个比例。
+                                  # 不乘的话同城同族查 L1 与查 L2 是同一个价，"降一档招"一分钱不省。
+                                  # 只作用于"两条系数格算出同价"的情况，实测格与独立系数格不碰。
+
+decision:                         # 决策卡评级口径（只归拢已有结论，不重算）
+  min_evidence: 3                 # A 级要求的依据链条数
+
+# ---- R8：多模态置信度与执行结果回流校准 ----
+ocr_min_confidence: 0.6           # OCR 值低于此置信度只进"待确认"，不进字段（此分数是代理指标，非模型概率）
+calibration:                      # 由 30/90 天回填写入，见 src/common/calibration.py
+  weight: 0.5                     # 单次实测与既有值的权重：一次回填不足以推翻基线
+  risk_k_bounds: [0.7, 1.4]       # 风险总量校准系数 k 的上下限，防跑飞
+  offer_ratio_bounds: [0.85, 1.25]  # 报价上浮/下修比值的上下限
+
+# ---- R10：预算比例的条件改写（计划书 2.5：默认 6:3:1，遇到明确约束再改写）----
+budget_split_rules:
+  retain_boost: 0.4               # 核心岗有流失风险 → 留人提到四成
+  recruit_boost: 0.7              # 文档写明扩编 → 招聘提到七成
+  core_headcount_share: 0.3       # 高风险族在岗占比达到此值即视为核心岗
+  expansion_headcount: 3          # 一次补 3 人及以上视为扩编（半个小团队）
+
+# ---- R10：风险口径降级（计划书 2.4 红线）----
+risk:
+  industry_baseline: 0.1612       # 未获企业离职数据时的同城同规模行业估算（IBM 样本基准，标注为非企业实际）
+  percent_display_when_baseline: false   # 行业基线时对外不显示比例与人数承诺，只给高/中/低
+
+# ---- R11：留人策略参数。经验假设，不是本地实测；三档敏感性见 docs/policy.md ----
+# 依据：调薪 10% 使离职概率相对下降约 30%–45%（Griffeth 2000 元分析的保守取中），
+# 本系统取偏保守值；改这些数字会改变留人金额，改完必须重跑 scripts/policy_check.py。
+policy:
+  elasticity:                     # 调薪档 → 一年内挽回比例（相对离职人数）
+    0.05: 0.30
+    0.10: 0.45
+    0.15: 0.55
+  train_effectiveness: 0.15       # 培训对离职的边际挽回（低于调薪，故只做补位）
+  roi_floor: 1.0                  # 升档门槛：挽回/成本 ≥ 此值；保底档不受此限
+  high_cover_ratio: 0.30          # 高风险族保底覆盖比例（保关键人，不做全员普调）
+  mid_cover_ratio: 0.15           # 中风险族基础覆盖比例
+  max_cover_ratio: 0.60           # 单族覆盖上限，防"全员普调"
+  core_family_share: 0.25         # 族在岗占总人数达此值视为不可替代
+  raise_by_risk:                  # 风险档 → 保底调薪档
+    高: 0.10
+    中: 0.05
+
+

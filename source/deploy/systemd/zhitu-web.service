@@ -1,0 +1,39 @@
+[Unit]
+Description=zhitu-zhice web (gunicorn + flask)
+Documentation=file:///opt/zhitu/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zhitu
+Group=zhitu
+WorkingDirectory=/opt/zhitu
+
+# 数据模式：real 用 R1–R3 实采 + 官方基准；mock 是可复现演示基线
+Environment="ZHITU_DATASET=real"
+Environment="ZHITU_BIND=127.0.0.1:8001"
+Environment="ZHITU_WORKERS=3"
+Environment="ZHITU_THREADS=4"
+Environment="PYTHONUNBUFFERED=1"
+# 大模型 key 只放这里（chmod 600），不进代码库、不进打包：
+#   echo 'DEEPSEEK_API_KEY=sk-xxxx' > /etc/zhitu/env
+# 文件不存在也不影响启动（开头的 - 就是"可选"），此时大模型层自动视为未启用
+EnvironmentFile=-/etc/zhitu/env
+
+ExecStart=/opt/zhitu/.venv/bin/gunicorn --config /opt/zhitu/deploy/gunicorn.conf.py src.web.app:app
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=35
+Restart=on-failure
+RestartSec=5
+
+# 只允许写自己的目录：上传附件落 data/raw/uploads，导出落 data/processed/exports，
+# 大模型调用日志落 data/processed/llm_calls.jsonl
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/zhitu/data/raw/uploads /opt/zhitu/data/processed
+
+[Install]
+WantedBy=multi-user.target

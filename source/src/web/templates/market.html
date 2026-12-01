@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% set active = 'market' %}
+{% block title %}薪资分位 · 职途智策{% endblock %}
+
+{% block content %}
+<style>
+  /* g2 默认拉伸等高，导致左列分位卡被撑到与右侧样本表同高、留一大片空白 */
+  .grid.g2 { align-items: start; }
+  .grid.g2 > .card { margin-bottom: 0; }
+  /* 24 格矩阵：单元格内容高度不同（有无降级徽标），默认垂直居中会让 p50 上下错位 */
+  #cellsBox table td, #cellsBox table th { vertical-align: top; }
+</style>
+<div class="banner" data-reveal>
+  <img src="{{ url_for('static', filename='img/city_skyline.webp') }}"
+       srcset="{{ url_for('static', filename='img/city_skyline@900.webp') }} 900w,
+               {{ url_for('static', filename='img/city_skyline.webp') }} 1600w"
+       sizes="100vw"
+       alt="傍晚的城市天际线，玻璃幕墙的高层一层层排向远处" loading="lazy" decoding="async">
+  <div class="ov"></div>
+  <div class="tx">
+    <b>3,167 条岗位薪资样本 · 86 个城市</b>
+    <span>每条含城市、岗位族、级别与样本量；分位由样本直接计算。</span>
+    <em>Photo · Unsplash License</em>
+  </div>
+</div>
+
+<h1>薪资分位查询</h1>
+<p class="lead">口径逐项标注：同城同族为标准口径，合并到全市、区域或全国均单独标出；港股与 A 股会计口径不同，分表呈现。</p>
+
+<div class="card tight">
+  <div class="ask" style="grid-template-columns:200px 200px 150px 120px; align-items:end">
+    <div><label class="hint">岗位族</label>
+      <select id="fam">{% for f in ["后端","前端","算法","数据","测试运维","产品运营","设计"] %}<option>{{ f }}</option>{% endfor %}</select></div>
+    <div><label class="hint">城市</label>
+      <select id="city">{% for c in ["福州","厦门","杭州","上海","深圳","北京","广州","成都"] %}<option>{{ c }}</option>{% endfor %}</select></div>
+    <div><label class="hint">级别（可选）</label>
+      <select id="level"><option value="">不限</option><option>L1</option><option>L2</option><option>L3</option><option>L4</option></select></div>
+    <div><button class="btn" id="go">查询</button></div>
+  </div>
+</div>
+
+<div class="grid g2">
+  <div class="card tight" style="align-self:start; margin-bottom:0">
+    <h2>分位结果</h2>
+    <div id="pctBox"><div class="empty">选择岗位族与城市后查询</div></div>
+    <div class="bar" style="margin-top:14px;line-height:1.95">
+      <strong>读表口径</strong><br>
+      ① 同城同族实测为标准口径；样本不足按 L1→L2→L3→L4 降级并标出路径，降级格不直接报价。<br>
+      ② 降级池含<strong>全部七个岗位族</strong>（后端／前端／算法／数据／测试运维／产品运营／设计）；若只算四族，低薪族被剔除会抬高同城中位。<br>
+      ③ n_eff 为 Kish 时间加权后的等效样本量，低于 30 条仅标注；港股为 IFRS 雇员福利，与 A 股现金口径不可比，人均薪酬留空。</div>
+  </div>
+  <div class="card tight">
+    <h2>市场样本</h2>
+    <div id="sampleBox"><div class="empty">暂无</div></div>
+  </div>
+</div>
+
+<div class="card tight">
+  <h2>24 格分位矩阵 <span class="hint">六城 × 四主族，格内为 P50（万元）；角标为该格走过的降级路径</span></h2>
+  <div id="cellsBox"><div class="empty">加载中…</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card tight">
+    <h2>同城企业对比</h2>
+    <div class="ask" style="grid-template-columns:1fr 90px; align-items:end; margin-bottom:10px">
+      <div><label class="hint">本企业在职员工数（人）</label>
+        <input id="emp" type="number" value="120" min="5" step="1" style="width:100%"></div>
+      <div><button class="btn ghost" id="benchGo">对比</button></div>
+    </div>
+    <div id="benchBox"><div class="empty">填员工数后点「对比」</div></div>
+  </div>
+
+  <div class="card tight">
+    <h2>行业工资趋势 <span class="hint">福建省 · 信息传输、软件和信息技术服务业</span></h2>
+    <div id="wageBox"><div class="empty">加载中…</div></div>
+  </div>
+</div>
+
+<!-- 自我校准：/api/calibration 一直有数据（回填与纠错都写库），但页面此前没有入口。
+     放在市场数据之后收口：看完别人的价，再看"我们自己被实测修正了多少"。 -->
+<div class="card tight" id="calCard" hidden>
+  <h2>校准记录 <span class="hint">90 天回填与人工纠错只作用于下一次计算</span></h2>
+  <div class="calgrid">
+    <div class="calcell hl">
+      <div class="k">流失风险系数 k</div>
+      <div class="v" id="calK">—</div>
+      <div class="x" id="calKX">—</div>
+    </div>
+    <div class="calcell">
+      <div class="k">报价比值</div>
+      <div class="v" id="calRatio">—</div>
+      <div class="x" id="calRatioX">—</div>
+    </div>
+    <div class="calcell">
+      <div class="k">决策存档</div>
+      <div class="v" id="calDec">—</div>
+      <div class="x">每次出方案整份留痕</div>
+    </div>
+    <div class="calcell">
+      <div class="k">执行回填</div>
+      <div class="v" id="calExe">—</div>
+      <div class="x" id="calCorX">—</div>
+    </div>
+  </div>
+  <div class="calnote" id="calNote"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const PATH_CLS = (p) => p === "L1" ? "ok" : (p.indexOf("→L4") >= 0 ? "danger" : "warn");
+
+/** 分位刻度尺：把 P25–P75 画成一段区间，中位用竖针标出，两侧留 30% 余量做上下文 */
+function ruler(lo, mid, hi) {
+  const span = (hi - lo) || 1;
+  const vmin = lo - span * 0.3, vmax = hi + span * 0.3;
+  const at = v => Math.max(0, Math.min(100, (v - vmin) / (vmax - vmin) * 100));
+  return `<div class="ruler"><div class="scale">
+      <div class="base"></div>
+      <div class="band" style="left:${at(lo)}%;width:${at(hi) - at(lo)}%"></div>
+      <div class="tick" style="left:${at(lo)}%"><em>P25 ${lo.toFixed(2)}</em></div>
+      <div class="tick" style="left:${at(hi)}%"><em>P75 ${hi.toFixed(2)}</em></div>
+      <div class="pin" style="left:${at(mid)}%"><i>中位 ${mid.toFixed(2)}</i></div>
+    </div>
+    <div class="axis"><span>${vmin.toFixed(1)} 万</span><span>P25–P75 区间</span><span>${vmax.toFixed(1)} 万</span></div>
+  </div>`;
+}
+
+/** 断网/后端不可达时的兜底：读同目录静态快照 demo_market.json（内容取自真实运行结果），
+    并在页面顶部明确挂"演示模式"条——宁可不显示，也不许拿快照冒充实时查询。 */
+let DEMO = null, DEMO_MODE = false;
+/** quiet=true 用于下方的格子表、对标、行业工资这类次要区块：
+    它们自己缺数据，只该让那一块报错，不能把整页判成"接口不可达"——
+    之前 24 格 CSV 没同步时，页面顶部就挂了"接口不可达"，其实分位接口好好的。 */
+async function tryApi(path, key, { quiet = false } = {}) {
+  try { return await api(path); }
+  catch (e) {
+    if (quiet) throw e;
+    if (!DEMO) {
+      try { DEMO = await (await fetch("/static/demo_market.json")).json(); } catch (x) { DEMO = null; }
+    }
+    if (!DEMO || !DEMO[key]) throw e;
+    if (!DEMO_MODE) { DEMO_MODE = true; markDemo(); }
+    return DEMO[key];
+  }
+}
+function markDemo() {
+  const host = document.querySelector("main") || document.body;
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  bar.style.cssText = "margin:0 0 14px;border-color:#ecd9a8;background:#fff8e6;color:#7a5510";
+  bar.innerHTML = `<b>演示模式</b>：接口不可达，以下为内置快照（福州 · 后端 · 120 人），仅用于断网展示。`;
+  host.insertBefore(bar, host.firstChild);
+}
+
+async function query() {
+  const fam = EL("#fam").value, city = EL("#city").value, level = EL("#level").value;
+  EL("#pctBox").innerHTML = `<div class="empty">查询中…</div>`;
+  try {
+    const q = `/api/percentile?job_family=${encodeURIComponent(fam)}&city=${encodeURIComponent(city)}`
+      + (level ? `&level=${level}` : "");
+    const p = await tryApi(q, "percentile");
+    const lab = FALLBACK_LABEL[p.fallback_level] || { text: "口径未知", cls: "warn" };
+    const lo = Number(p.p25), mid = Number(p.p50), hi = Number(p.p75);
+    const basisText = p.basis === "coefficient" ? "职级系数折算（非实测）"
+      : (p.basis === "measured" ? "当期实测" : (p.basis || "未标注"));
+    const basisCls = p.basis === "coefficient" ? "warn" : "ok";
+    const lvLine = p.requested_level
+      ? `<div class="k">职级口径</div><div>请求 ${p.requested_level} → 实际 ${p.matched_level} ${p.requested_level !== p.matched_level ? tag("已退回", "warn") : tag("命中", "ok")}</div>`
+      : "";
+    EL("#pctBox").innerHTML = `
+      <div><strong style="font-size:16px">${city} · ${fam}</strong> ${tag(lab.text, lab.cls)}</div>
+      ${ruler(lo, mid, hi)}
+      <div class="kv" style="margin-top:12px">
+        <div class="k">中位数 P50</div><div><strong>${wan(mid * 10000)}/年</strong></div>
+        <div class="k">样本量</div><div>${num(p.sample_size)} 条</div>
+        <div class="k">有效样本</div><div>${p.n_eff != null ? p.n_eff : "—"} 条 ${tag("时间加权后", "warn")}</div>
+        <div class="k">口径层级</div><div>L${p.fallback_level}</div>
+        <div class="k">数字来源</div><div>${tag(basisText, basisCls)}</div>
+        ${lvLine}
+        <div class="k">数据时段</div><div>${p.mixed_era ? tag("当期 + 2017–2019 历史批（混合，仅参考）", "danger") : tag("当期实测", "ok")}</div>
+        <div class="k">更新时间</div><div>${p.updated_at || "—"}</div>
+      </div>
+      ${p.method ? `<div class="bar" style="margin-top:12px">算法：${p.method}</div>` : ""}
+      ${p.note ? `<div class="bar" style="margin-top:12px">${p.note}</div>` : ""}
+      ${p.mixed_era ? `<div class="bar danger" style="margin-top:12px">本格当期样本不足 30 条，已并入 2017–2019 历史批；历史批只作时代对照，不作为当年市场价。</div>` : ""}
+      ${p.fallback_level > 1 ? `<div class="bar danger" style="margin-top:12px">该格已降级，报价前建议补样本或改用企业带宽定价。</div>` : ""}`;
+  } catch (e) {
+    EL("#pctBox").innerHTML = `<div class="bar danger">${errText(e)}</div>`;
+  }
+
+  EL("#sampleBox").innerHTML = `<div class="empty">查询中…</div>`;
+  try {
+    const s = await api(`/api/market?job_family=${encodeURIComponent(fam)}&city=${encodeURIComponent(city)}`
+      + (level ? `&level=${level}` : ""));
+    EL("#sampleBox").innerHTML = `
+      <p class="hint">命中 ${num(s.total)} 条，展示前 ${Math.min(s.samples.length, 8)} 条</p>
+      <table><thead><tr><th>公司</th><th>岗位</th><th>年包（万元）</th><th>工作年限</th></tr></thead><tbody>
+      ${s.samples.slice(0, 8).map(r => `<tr><td>${r.company}</td><td>${r.job_title}</td>
+        <td>${Number(r.salary_year).toFixed(1)}</td><td>${r.work_year}</td></tr>`).join("")}
+      </tbody></table>
+      ${s.skill_tags ? `<div class="bar" style="margin-top:10px">技能聚类（${(s.skill_tags.clusters || []).map(c => "#" + c).join(" ")}）：${(s.skill_tags.keywords || []).join("、")}
+        ${s.skill_tags.skills && s.skill_tags.skills.length ? `　高频技能：${s.skill_tags.skills.join("、")}` : ""}</div>` : ""}`;
+  } catch (e) {
+    EL("#sampleBox").innerHTML = `<div class="bar">${errText(e)}，该格样本可能为空，需补采。</div>`;
+  }
+}
+
+async function loadCells() {
+  try {
+    const c = await tryApi("/api/cells", "cells", { quiet: true });
+    const fams = ["后端", "前端", "算法", "测试运维"].filter(f => c.families.indexOf(f) >= 0);
+    const cellOf = (city, fam) => c.rows.find(r => r.city === city && r.job_family === fam);
+    const p50s = c.rows.map(r => Number(r.p50)).filter(v => Number.isFinite(v) && v > 0);
+    const vlo = Math.min(...p50s), vhi = Math.max(...p50s);
+    // 颜色只表达"这一格在同批格子里偏贵还是偏便宜"，不代替读数
+    const lvl = v => {
+      if (!Number.isFinite(v) || vhi === vlo) return 3;
+      const t = (Number(v) - vlo) / (vhi - vlo);
+      return t < 0.2 ? 1 : t < 0.4 ? 2 : t < 0.6 ? 3 : t < 0.8 ? 4 : 5;
+    };
+    const degraded = p => !/^\s*L1\s*$/.test(p || "");
+    EL("#cellsBox").innerHTML = `
+      <div class="heat" style="grid-template-columns:88px repeat(${fams.length},minmax(0,1fr))">
+        <div class="hh">城市 / 岗位族</div>${fams.map(f => `<div class="hh">${f}</div>`).join("")}
+        ${c.cities.map(city => `<div class="hc">${city}</div>` + fams.map(f => {
+          const r = cellOf(city, f);
+          if (!r) return `<div class="cell na"><div class="m">未收录</div></div>`;
+          const deg = (r.fallback_path || "").split("→").pop().trim();
+          return `<div class="cell lv${lvl(r.p50)}" onclick="pick('${city}','${f}')" title="${r.fallback_path}">
+            ${degraded(r.fallback_path) ? `<span class="lvtag">${deg}</span>` : ""}
+            <div class="v">${Number(r.p50).toFixed(1)}<span class="u">万</span></div>
+            <div class="m">${Number(r.p25).toFixed(0)}–${Number(r.p75).toFixed(0)} · n${r.n_eff ?? "—"}</div>
+          </div>`;
+        }).join("")).join("")}
+      </div>
+      <div class="bar" style="margin-top:12px">读法：L1 为该格同城同族实测；L1→L2 表示同城同族样本不足，已用全市口径补齐。
+      底色仅表示同批格子的相对高低；右上角角标为该格降级层级。点单元格回填上方查询。</div>`;
+  } catch (e) {
+    EL("#cellsBox").innerHTML = `<div class="bar danger">${errText(e)}</div>`;
+  }
+}
+
+function pick(city, fam) {
+  EL("#fam").value = fam;
+  if (Array.from(EL("#city").options).some(o => o.value === city)) EL("#city").value = city;
+  query();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function bench() {
+  const city = EL("#city").value;
+  const emp = Number(EL("#emp").value);
+  EL("#benchBox").innerHTML = `<div class="empty">对标中…</div>`;
+  try {
+    const b = await tryApi(`/api/benchmark?city=${encodeURIComponent(city)}&employees=${emp}`, "benchmark", { quiet: true });
+    const years = [...new Set(b.companies.map(c => c.year).filter(Boolean))];
+    EL("#benchBox").innerHTML = `
+      <p class="hint">目标规模带 ${num(Math.round(b.band[0]))}–${num(Math.round(b.band[1]))} 人（本企业 × 0.5–2.0）
+        ${b.relaxed ? tag("同城无同规模企业，已放宽至全部上市公司", "danger") : tag("同规模可比", "ok")}</p>
+      ${b.relaxed ? `<div class="bar" style="margin-bottom:8px">下表规模比为公司与本企业的倍数（${b.companies.map(c => c.scale_ratio + "×").join(" / ")}），
+        已超出目标规模带，仅可参考人均创收与薪酬量级。</div>` : ""}
+      <table><thead><tr><th>公司</th><th>员工</th><th>规模比</th><th>人均薪酬</th><th>人均创收</th><th>年度</th></tr></thead><tbody>
+      ${b.companies.map(c => `<tr>
+        <td>${c.name}<div class="hint">${c.stock_code}</div></td>
+        <td>${num(c.employees)}</td><td>${c.scale_ratio}×</td>
+        <td>${c.avg_pay_wan != null ? Number(c.avg_pay_wan).toFixed(2) + " 万" : tag("IFRS 不可比", "warn")}</td>
+        <td>${c.rev_per_head_wan != null ? Number(c.rev_per_head_wan).toFixed(2) + " 万" : "—"}</td>
+        <td>${c.year || "—"}</td></tr>`).join("")}
+      </tbody></table>
+      ${b.relaxed ? `<div class="bar danger" style="margin-top:10px">${b.note}</div>` : ""}
+      ${years.length > 1 ? `<div class="bar" style="margin-top:8px">对标公司年报年度不一致（${years.join(" / ")}），跨年不宜直接横向比较。</div>` : ""}
+      <div class="bar" style="margin-top:10px">A 股人均薪酬＝支付给职工以及为职工支付的现金 ÷ 期末员工数（收付实现制）；港股为 IFRS 雇员福利开支（权责发生制），故薪酬列对港股留空，只有人均创收可比。</div>`;
+  } catch (e) {
+    EL("#benchBox").innerHTML = `<div class="bar danger">${errText(e)}</div>`;
+  }
+}
+
+async function loadWage() {
+  try {
+    const w = await tryApi("/api/industry-wage", "industry", { quiet: true });
+    const blocks = Object.keys(w.series).map(unit => {
+      const cats = Object.keys(w.series[unit]);
+      return cats.map(cat => {
+        const pts = w.series[unit][cat];
+        const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+        return `<tr><td>${unit}${cat !== "全部" ? `<div class="hint">${cat}</div>` : ""}</td>
+          <td>${prev ? wan(prev.avg_wage) : "—"}</td>
+          <td><strong>${wan(last.avg_wage)}</strong></td>
+          <td>${last.growth_rate_pub != null ? last.growth_rate_pub + "%" : "—"}</td>
+          <td>${last.growth_rate_calc != null ? last.growth_rate_calc + "%" : "—"}
+            ${last.gap_to_calc != null ? tag((Math.abs(last.gap_to_calc) <= 0.1 ? "与公布值一致" : "与公布值差 " + last.gap_to_calc + "pp"), Math.abs(last.gap_to_calc) <= 0.1 ? "ok" : "warn") : ""}</td></tr>`;
+      }).join("");
+    }).join("");
+    EL("#wageBox").innerHTML = `
+      <table><thead><tr><th>单位类型 / 岗位类别</th><th>上年</th><th>本年</th><th>公布增长</th><th>复算增长</th></tr></thead><tbody>${blocks}</tbody></table>
+      <div class="bar" style="margin-top:10px">口径：${w.caliber}；单位元/年，仅作基准，不作报价主数据。复算增长＝本年÷上年，用于校验公布值。</div>`;
+  } catch (e) {
+    EL("#wageBox").innerHTML = `<div class="bar danger">${errText(e)}</div>`;
+  }
+}
+
+/** 自我校准：把 /api/calibration 的两个系数与三条留痕计数摊开。
+    没有回填样本时明确写"先用默认 1.00"，不把默认值说成实测得出。 */
+async function loadCal() {
+  try {
+    const r = await api("/api/calibration");
+    const cal = r.calibration || {}, st = r.stats || {}, risk = cal.risk || {};
+    const k = Number(risk.k);
+    const b = risk.bounds || [];
+    EL("#calK").innerHTML = `${Number.isFinite(k) ? k.toFixed(2) : "1.00"}<small>×</small>`;
+    EL("#calKX").textContent = risk.n
+      ? `${risk.n} 次实测回填得出 · 允许区间 ${b[0]}–${b[1]}`
+      : `还没有回填样本，先用默认 1.00 · 允许区间 ${b[0] || "—"}–${b[1] || "—"}`;
+    const offers = Object.entries(cal.offer || {});
+    if (offers.length) {
+      const [key, v] = offers.sort((a, c) => (c[1].n || 0) - (a[1].n || 0))[0];
+      EL("#calRatio").innerHTML = `${Number(v.ratio).toFixed(2)}<small>×</small>`;
+      EL("#calRatioX").textContent =
+        `${key.replace(/\|/g, " · ").replace(" · ALL", " · 全级别")}：预测 ${v.pred_wan} 万 → 实发 ${v.actual_wan} 万，n=${v.n}`;
+    } else {
+      EL("#calRatio").innerHTML = `1.00<small>×</small>`;
+      EL("#calRatioX").textContent = "同城同族暂无实发对照，报价不调整";
+    }
+    EL("#calDec").innerHTML = `${num(st.decisions || 0)}<small>条</small>`;
+    EL("#calExe").innerHTML = `${num(st.executions || 0)}<small>次</small>`;
+    EL("#calCorX").textContent = `另有 ${num(st.corrections || 0)} 条纠错留痕；均只作用于下一次计算`;
+    EL("#calNote").textContent = cal.note || "";
+    EL("#calCard").hidden = false;
+  } catch (e) { /* 接口不可达时整卡不显示，不占位 */ }
+}
+
+EL("#go").onclick = query;
+EL("#benchGo").onclick = bench;
+EL("#city").addEventListener("change", () => { query(); bench(); });
+query(); loadCells(); bench(); loadWage(); loadCal();
+</script>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{
+ "id": "S1",
+ "name": "预算与编制同时约束",
+ "context": {
+  "employees": 118,
+  "city": "福州",
+  "budget": 900000,
+  "positions": [
+   {
+    "job_family": "后端开发",
+    "headcount": 3,
+    "level": "L2"
+   }
+  ],
+  "headcount_by_family": {
+   "后端开发": 34,
+   "前端开发": 18,
+   "测试运维": 12,
+   "数据开发": 8,
+   "算法工程师": 4
+  },
+  "turnover_by_family": [
+   "后端开发",
+   "测试运维",
+   "数据开发"
+  ]
+ }
+}

@@ -1,0 +1,1046 @@
+base.html	职途智策
+base.html	用人决策 Agent · 会追问 会算账 说清依据
+base.html	拿文档开始
+base.html	推演现场
+base.html	市场与分位
+base.html	求职者视角
+base.html	接口检测中
+base.html	金额统一按万元
+base.html	依据无定位即标红
+base.html	替换成本为代理值，非净收益
+index.html	拿文档开始 · 职途智策
+index.html	先说清楚它值多少钱
+index.html	给一份 Word，它把用人方案算清楚
+index.html	一家百人软件公司，一个季度要不要招 3 个后端、开 16 万还是 22 万，过去靠 HR 的记忆和同行一句
+index.html	大概二十万吧
+index.html	把文档丢进来，它会先报
+index.html	能算什么、缺什么
+index.html	再给出每条都能回溯的季度方案。
+index.html	丢一份 docx 进来：先抽字段，每个值都标出原文第几段
+index.html	缺什么当场报，你点头才补 —— 它不替你猜数
+index.html	再出方案：报价、预算、留人、风险，逐条能回溯
+index.html	一间现代办公楼的长走廊，玻璃隔断里是还没坐满的工位
+index.html	走廊尽头那排空位，就是这次要算清楚的事：补几个人、给多少、留不留得住。
+index.html	入库的市场样本
+index.html	家企业 · 86 个城市 · 当期采集批次
+index.html	能算出分位的格子
+index.html	格过 n
+index.html	门槛，其余逐级降级并标注
+index.html	从文档到方案
+index.html	全局硬超时 · 最多 6 步 · 每次调用都留轨迹
+index.html	图像通道：扫描件/截图这条通路一直是跑着的（30 条合成样例 + 真实截图），
+index.html	但页面上只剩上传框一句
+index.html	没有入口。这里给一行能力条，点开看样例。 --
+index.html	图像通道
+index.html	离线 OCR · 字准
+index.html	张 · 真实
+index.html	字段命中 岗位
+index.html	先给我一家公司的 Word
+index.html	组织、人、预算、离职，写多少算多少。读完先报
+index.html	不会直接给一个拍脑袋的数。
+index.html	把文档拖到这里，或点击选择（最多 5 份）
+index.html	都能读；扫描件和截图里的字也能认
+index.html	用示例文档试试
+index.html	上传并解析
+index.html	先核对读到的信息，再出方案。
+index.html	上传后，它会在这里报
+index.html	读到什么、缺什么、哪里对不上
+index.html	没有文档？一句话说清也够
+index.html	不用上传文件
+index.html	例：我们在福州，118 人，想招 3 个后端，预算 90 万
+index.html	解析成上下文
+index.html	读出来的数都能改
+index.html	我读到的
+index.html	字段与依据位置
+index.html	每个数都能点回原文
+index.html	依据位置
+index.html	原文片段
+index.html	需要你点头
+index.html	提交确认
+index.html	进入推演
+index.html	同一份文档，三种做法差在哪
+index.html	比如：下季度招 3 个后端
+index.html	现在的做法
+index.html	规则脚本
+index.html	职途智策 Agent
+index.html	拿到方案要多久
+index.html	翻文档、问同行、Excel 试算）
+index.html	阈值写死，改一次重来一次）
+index.html	推演 0
+index.html	秒，全程 40 秒内硬超时
+index.html	报价拿什么撑
+index.html	的记忆与同行口头价
+index.html	写死的区间，说不出样本量
+index.html	万，口径 L1，n
+index.html	福州后端实测）
+index.html	结论能不能回溯
+index.html	不能 —— 实测依据完整度 0
+index.html	每条带文档段落或数据字段，实测 0
+index.html	预算从 90 万砍到 70 万
+index.html	整件事重做一遍
+index.html	手工改公式，容易漏项
+index.html	一句话，三次让步自动演练
+index.html	员工总数
+index.html	所在城市
+index.html	招聘岗位与人数
+index.html	本季度可用预算
+index.html	现有岗位薪酬带宽
+index.html	近 12 个月离职人数
+index.html	平均在职时长
+index.html	社保福利占比
+index.html	平均招聘周期
+index.html	业务方向
+index.html	主要痛点
+index.html	各岗位族在岗人数
+index.html	离职集中的岗位族
+index.html	上传上限与后缀以 /api/health 的 limits 为准（后端从 config
+index.html	这里只保留一份兜底值，接口拿不到时也不会把页面卡死。
+index.html	单个不超过
+index.html	最多 5 份一起读
+index.html	三张统计卡同理：规模随数据目录变（mock 与 real 差两个数量级），不能写死在模板里
+index.html	当期采集批次
+index.html	可复现演示基线
+index.html	家企业 ·
+index.html	个城市 ·
+index.html	全局硬超时 · 最多
+index.html	步 · 每次调用都留轨迹
+index.html	接口不可达时沿用兜底值
+index.html	图像通道能力条：/api/image-channel 只回统计与样例前 100 字，不回整份 OCR 原文
+index.html	原文里有识别错的人名，不该外露）。接口没跑过时整条不显示，不占位。
+index.html	真实截图
+index.html	合成样例
+index.html	可直接用
+index.html	前 60 字
+index.html	暂无样例
+index.html	合成样例是渲染出的招聘截图，用来量字准与字段命中；真实截图取自统计局页面表格区域。
+index.html	识别结果一律带
+index.html	标记，误识只标注、不自动改数。
+index.html	类型不支持
+index.html	扫描件 · OCR
+index.html	个文本块
+index.html	关键信息
+index.html	影响结论的
+index.html	补充背景的
+index.html	可回溯段落
+index.html	缺失字段：先说清
+index.html	没读到什么
+index.html	不让用户以为方案是全的
+index.html	多文档：逐份报覆盖率，别让人以为
+index.html	每份都读全了
+index.html	决定性 /
+index.html	含 OCR）
+index.html	份文档分别读到什么
+index.html	来源必须显式降权：扫描件数字会误识（2
+index.html	年被读成 23 年），不能当成已核实
+index.html	这份是扫描件，文字由 OCR 识别，数字可能有误（小数位、连接符最容易错）
+index.html	已按可复原的规则做过归一（中文空格、被拆开的数字、区间连接符），但识别本身不可逆 —— 进推演前请核对字段表里的数字。
+index.html	没有它出不了方案
+index.html	没有它结论会打折
+index.html	缺的部分怎么处理
+index.html	不会替你补一个数。缺的项在方案里会标
+index.html	并在追问里问你要。
+index.html	决定性的项（比如城市、岗位）缺了就不出方案，因为猜错了整份结论都是错的。
+index.html	岗位级别没读到时必须说清：报价会改用族默认口径，这是口径差异，不是小瑕疵
+index.html	岗位没写职级
+index.html	报价会按这个岗位的平均档给，可能和你要招的人对不上。
+index.html	会差在哪
+index.html	同一个岗位，初级和高级的工资能差一倍。没写职级，就只能按全岗位的平均分位报价，偏差方向不确定。
+index.html	最省事；不补的话，方案里会标这一项待确认。
+index.html	冲突：必须让用户确认，系统不替人做决定
+index.html	处对不上，需要你定一个
+index.html	为什么它不自己选
+index.html	同一件事在两份文件里写了不同的值，选哪个都可能错。系统只把冲突摆出来，由你确认后重跑。
+index.html	通路：字段表里带小标记，点开看原图裁片；低置信的只进
+index.html	不进口径
+index.html	正文文字
+index.html	扫描页上的字
+index.html	文档里的图
+index.html	对话里说的
+index.html	从哪读到的，各读了多少
+index.html	段文字 ·
+index.html	个影响结论
+index.html	为什么图里的会少一些
+index.html	同一份文件里，写在正文的数字机器能直接读；印在截图里的，得先认字再判断，认不准的会丢。
+index.html	上面两行差多少，就是这个文件里
+index.html	少了多少信息 —— 这是实测，不是估的。
+index.html	个数是从图片里认出来的，认得不够准，先不采用
+index.html	认出来是
+index.html	认得不够准”是怎么判的
+index.html	图上每个数都会打个分（门槛
+index.html	分低的原因通常是字形被拆开、字符乱码、或者这一行没有熟悉的字段词。
+index.html	这个分是按字形和版面算的规则分，
+index.html	不是模型给出的概率
+index.html	低于门槛的一律不写进结论，只在这里等你核对。
+index.html	图里读到
+index.html	个数，都用上了
+index.html	怎么看是不是从图里读的
+index.html	标记的就是从图片里认出来的，点标记能看那一行的原图。分数低于
+index.html	的不会进来，会先落进
+index.html	后端 JSON 默认按键名排序，直接展示会变成
+index.html	前端 18、后端 34、数据 8
+index.html	这种读不懂的顺序；
+index.html	在岗人数按多少倒序排，谁是人头大头一眼看得出来
+index.html	同一份文档重跑，命中本地缓存，未重复调用模型
+index.html	没读到任何字段，请检查文档内容
+index.html	大模型补了
+index.html	个词义字段
+index.html	纯规则读取
+index.html	追问：只问缺失与冲突的决定性字段
+index.html	下限（万元/年）
+index.html	上限（万元/年）
+index.html	万 / 年
+index.html	产品运营
+index.html	测试运维
+index.html	如 90
+index.html	留人金额要靠这两个字段才算得出来，文档里抽到就一路带进推演，抽不到就留空（后端会标降级）
+index.html	缺城市或招聘岗位，无法出方案。这两项必须有，其余缺失只降级。
+index.html	先说一句：城市、在岗人数、要招几个什么岗，有预算更好
+index.html	我理解成了这样（
+index.html	类信息）
+index.html	在岗人数：
+index.html	招聘岗位：
+index.html	薪酬带宽：
+index.html	没识别到：
+index.html	进推演后按降级口径处理，不会替你编
+index.html	用这份上下文去推演
+index.html	口述需求（对话式录入）
+index.html	类信息，
+index.html	浏览器不允许程序化把文件塞进 input，只能给一份真 docx，让评审拖回来——比提示仓库路径实用
+index.html	示例文档已下载（118 人 / 福州 / 招 3 个后端 / 预算 90 万），把它拖回上面的框即可
+index.html	字段表里的 OCR 小标记：点开看这一行的原图裁片，另给整图入口。
+index.html	不给裁片就等于让人
+index.html	相信 OCR
+index.html	给了才能自己核对——这是复核成本最低的做法。
+index.html	原图裁片
+index.html	看整页/整图
+market.html	市场与分位 · 职途智策
+market.html	默认拉伸等高，导致左列分位卡被撑到与右侧样本表同高、留一大片空白
+market.html	格矩阵：单元格内容高度不同（有无降级徽标），默认垂直居中会让 p50 上下错位
+market.html	傍晚的城市天际线，玻璃幕墙的高层一层层排向远处
+market.html	条岗位卡片，落在 86 座城市
+market.html	每一条都带城市、岗位族、级别与样本量 —— 分位是从这些卡片里数出来的，不是估的。
+market.html	市场薪资与分位查询
+market.html	分位口径会如实标注：同城同族才是标准口径，合并到全市、区域、全国都标出来，不伪装。港股与 A 股不同会计口径，也不混在一张表里比。
+market.html	级别（可选）
+market.html	分位结果
+market.html	选择岗位族与城市后查询
+market.html	读表口径
+market.html	同城同族当期实测
+market.html	标准口径；样本不足按 L1
+market.html	逐级降级并写出路径，降级格不得直接报价。
+market.html	降级池是
+market.html	全部七个岗位族
+market.html	设计），不是 24 格展示的四族——只留四族会把低薪族剔出去，同城中位被抬高。
+market.html	有效样本 n
+market.html	是 Kish 时间加权后的等效样本量，低于 30 条只标注、不静默当标准口径；港股为 IFRS 雇员福利口径，与 A 股现金口径不可比，人均薪酬一律留空。
+market.html	市场样本
+market.html	格定档矩阵
+market.html	四主族，格内为中位年包（万元）；角标是这一格为凑够样本走过的降级路径
+market.html	同城同规模企业可比
+market.html	本企业在职员工数（人）
+market.html	填员工数后点
+market.html	行业工资趋势
+market.html	福建省 · 信息传输、软件和信息技术服务业
+market.html	自我校准：/api/calibration 一直有数据（回填与纠错都写库），但页面此前没有入口。
+market.html	放在市场数据之后收口：看完别人的价，再看
+market.html	我们自己被实测修正了多少
+market.html	自我校准
+market.html	天回填与人工纠错会改下一次的系数 —— 这条链路在本页有据可查
+market.html	流失风险系数 k
+market.html	报价比值
+market.html	决策存档
+market.html	每次出方案都整份留痕，可回溯到依据
+market.html	执行回填
+market.html	分位刻度尺：把 P25
+market.html	画成一段区间，中位用竖针标出，两侧留 30% 余量做上下文
+market.html	断网/后端不可达时的兜底：读同目录静态快照 demo
+market.html	内容取自真实运行结果），
+market.html	并在页面顶部明确挂
+market.html	演示模式
+market.html	条——宁可不显示，也不许拿快照冒充实时查询。
+market.html	后端接口不可达，以下为内置快照（福州 · 后端 · 120 人），取自 2026-11-26 真实运行结果；换成别的城市/岗位族不会变，仅用于断网演示。
+market.html	口径未知
+market.html	职级系数折算（非实测）
+market.html	当期实测
+market.html	职级口径
+market.html	中位数 P50
+market.html	有效样本
+market.html	时间加权后
+market.html	口径层级
+market.html	数字来源
+market.html	数据时段
+market.html	当期 + 2017
+market.html	历史批（混合，仅参考）
+market.html	更新时间
+market.html	本格当期样本不足 30 条，已并入 2017
+market.html	智联历史批。历史批只作时代对照，不得当 2025 年市场价直接报价。
+market.html	本结果已降级，报价前请补充该城同族样本或改用带宽定价。
+market.html	条，展示前
+market.html	年包（万元）
+market.html	工作年限
+market.html	技能簇（句向量聚类，
+market.html	高频技能：
+market.html	该格可能样本为空，需补采。
+market.html	颜色只表达
+market.html	这一格在同批格子里偏贵还是偏便宜
+market.html	不代替读数
+market.html	城市 / 岗位族
+market.html	降级路径读法：L1 直出表示该格同城同族实测够数；L1
+market.html	表示同城同族不足，已用全市口径补齐（岗位族差异被忽略）。
+market.html	颜色深浅只表示同批格子里的相对高低，不代替读数；右上角圆点
+market.html	这一格走过降级路径，悬停可看。点单元格回填上方查询。
+market.html	目标规模带
+market.html	人（本企业
+market.html	同城无同规模对象，已放宽到全市全部
+market.html	同规模可比
+market.html	是公司与本企业的倍数（
+market.html	已经不在目标规模带内——只能看人均创收与薪酬量级，不能当同规模对标结论。
+market.html	人均薪酬
+market.html	人均创收
+market.html	对标公司年度不一致（
+market.html	跨年比较需注意业务结构与物价变化，不要直接当同一年度横向比。
+market.html	股人均薪酬
+market.html	支付给职工以及为职工支付的现金
+market.html	期末员工数（收付实现制）；港股为 IFRS 雇员福利开支（权责发生制），故薪酬列对港股留空，只有人均创收可比。
+market.html	与公布值一致
+market.html	与公布值差
+market.html	单位类型 / 岗位类别
+market.html	公布增长
+market.html	复算增长
+market.html	单位为元/年，只作基准尺子，不作报价主数据。
+market.html	上年得出，用来校验公布值是否抄错。
+market.html	自我校准：把 /api/calibration 的两个系数与三条留痕计数摊开。
+market.html	没有回填样本时明确写
+market.html	先用默认 1
+market.html	不把默认值说成实测得出。
+market.html	次实测回填得出 · 允许区间
+market.html	还没有回填样本，先用默认 1
+market.html	允许区间
+market.html	同城同族还没有实发对照，报价既不上浮也不下修
+market.html	条人工纠错留痕；两者都只改下一次，不改当期结论
+market.html	接口不可达时整卡不显示，不占位
+workbench.html	推演现场 · 职途智策
+workbench.html	它先给结论，再把账摊开
+workbench.html	同一份文档，它算出一条方案、一次让步演练、两个备选的代价。下面每一块都能点回它的出处 —— 没有定位的结论，前端标红。
+workbench.html	等待推演
+workbench.html	提案 —
+workbench.html	开始推演
+workbench.html	载入示例 S1（非你的文档）
+workbench.html	导出建议书
+workbench.html	决策提案
+workbench.html	建议报价
+workbench.html	含招聘开销系数
+workbench.html	预算去向 ·
+workbench.html	万怎么分
+workbench.html	常规调薪
+workbench.html	下面是它
+workbench.html	没敢替你拍板
+workbench.html	的：三种做法各自的代价、模型的判断、每一条结论的出处。
+workbench.html	三种做法，钱和人各不一样
+workbench.html	同一个招聘需求，只改人数或要求
+workbench.html	让模型看看这三套
+workbench.html	它只能引用上面给过的数字
+workbench.html	推演完成后自动判断
+workbench.html	存下来，三个月后再对一次账
+workbench.html	存过的决定，等实际结果回来就能自己纠偏
+workbench.html	决策备忘录
+workbench.html	给管理层的一页纸
+workbench.html	推演后生成
+workbench.html	留人预算怎么分的
+workbench.html	每族每档：成本、挽回、为什么
+workbench.html	留人名单（脱敏名额）
+workbench.html	覆盖谁、花多少、谁没覆盖
+workbench.html	与谈薪话术
+workbench.html	报价定了，下一步是怎么写、怎么谈
+workbench.html	合规检查清单
+workbench.html	按本次方案判定：谁去办、谁要法务
+workbench.html	同行怎么做
+workbench.html	同城上市公司年报口径
+workbench.html	离职归因问卷
+workbench.html	题硬数据 + 5 题归因，填完风险改按企业实测
+workbench.html	带宽校验
+workbench.html	报价填进来，当场判档并给审批路径
+workbench.html	年薪（万元）
+workbench.html	按当前推演城市的实测分位判档
+workbench.html	方案八块
+workbench.html	每块都能点回出处
+workbench.html	尚未推演。点上方
+workbench.html	或用示例场景快速演示。
+workbench.html	推理轨迹
+workbench.html	每一步的工具、入参、返回，按调用顺序排开
+workbench.html	暂无轨迹
+workbench.html	依据抽屉
+workbench.html	暂无依据
+workbench.html	点一条结论，这里会高亮它的出处；找不到定位的结论，会在上面标红，不会悄悄混过去。
+workbench.html	本次计划招 3 人（后端开发 3 人），城市 福州。
+workbench.html	按市场 P50 报价，总成本约 74
+workbench.html	万，预算 90
+workbench.html	万 内可执行，结余 15
+workbench.html	主要风险：后端开发 样本 21
+workbench.html	条低于 30 门槛（measured），报价仅参考；后端开发 L2 报价按本地实发校准
+workbench.html	后端开发
+workbench.html	市场样本 23 条，P50 14
+workbench.html	样本不足（实测），P50 仅参考
+workbench.html	企业未提供带宽，无法判断倒挂
+workbench.html	样本低于 30 条门槛，报价为参考值，不宜对外承诺
+workbench.html	留谈 + 覆盖 10 人调薪 10% + 培训
+workbench.html	保关键人
+workbench.html	不全员普调
+workbench.html	调薪后薪资不越带宽上限
+workbench.html	企业未提供带宽，跳过此项校验
+workbench.html	覆盖人数不超过在岗人数
+workbench.html	覆盖 10
+workbench.html	在岗 34
+workbench.html	低风险族不投留人预算
+workbench.html	该族为高风险
+workbench.html	只给族与名额
+workbench.html	高风险：覆盖 10/34 人，调薪 10%、培训含，ROI 0
+workbench.html	算法工程师
+workbench.html	先补该族市场分位，再定调薪幅度
+workbench.html	待补基准价
+workbench.html	不虚构内部转岗节省成本
+workbench.html	缺该族市场 P50，算不出金额；按 policy 只给动作
+workbench.html	数据开发
+workbench.html	前端开发
+workbench.html	算法工程师 缺市场 P50，未给留人金额
+workbench.html	数据开发 缺市场 P50，未给留人金额
+workbench.html	测试运维 缺市场 P50，未给留人金额
+workbench.html	前端开发 缺市场 P50，未给留人金额
+workbench.html	财务口径总 ROI 0
+workbench.html	低于升档门槛 1
+workbench.html	高风险族按 policy 仍保底（留人是业务连续性的保险，不是投资），但不再扩面、不加档；结余留作缓冲，不为花完而花。
+workbench.html	是否违反预算与编制硬约束
+workbench.html	五条硬约束全部通过
+workbench.html	是否覆盖高风险族
+workbench.html	有基准的高风险族均覆盖至少 1 个名额（1/2 族）；缺市场分位、只给动作：算法工程师
+workbench.html	是否保住不可替代岗位
+workbench.html	核心族（在岗占比
+workbench.html	均给了调薪
+workbench.html	成本是否在留人上限内
+workbench.html	留人成本 17
+workbench.html	上限 32
+workbench.html	是否可逆（培训可逆优先于调薪）
+workbench.html	含培训的投入占 100%（培训可逆，优先于普调）
+workbench.html	对到岗周期的影响（不延误招聘优先）
+workbench.html	留人动作不改变招聘人数与报价，到岗周期不受影响
+workbench.html	长期成本（替换成本按 replace
+workbench.html	期望挽回 16
+workbench.html	万，投入 17
+workbench.html	万，总 ROI 0
+workbench.html	核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成
+workbench.html	招聘平台（BOSS/拉勾）
+workbench.html	公司官网校招
+workbench.html	内部推荐
+workbench.html	第 1 周发布并筛简历
+workbench.html	第 2-3 周面试与报价
+workbench.html	第 4 周起发 offer 并入职
+workbench.html	后端开发 P50 报价 14
+workbench.html	万（样本不足，参考）
+workbench.html	市场数据（样本不足）
+workbench.html	市场数据 福州后端开发 样本 23 条，低于 30 条门槛，口径 L1
+workbench.html	总成本 74
+workbench.html	预算测算
+workbench.html	成本四项：新招含 25% 招聘管理系数，替换成本为代理值
+workbench.html	初中级岗位试用期三个月，高级岗位六个月，试用期薪资不低于转正的八成。
+workbench.html	法规原文
+workbench.html	内部人事规范示例 试用期
+workbench.html	试用期薪资不低于转正薪资的 80%，且不低于当地最低工资标准；高级岗位试用期不超过六个月，初中级不超过三个月，同一用人单
+workbench.html	内部人事规范示例 试用期薪资
+workbench.html	从业人员含在岗职工、劳务派遣人员及其他从业人员；在岗职工仅指本单位签订劳动合同并由本单位发放工资的人员。人均薪酬分母用哪
+workbench.html	统计局口径说明 从业人员与在岗职工
+workbench.html	后端开发 风险分档 高
+workbench.html	风险模型
+workbench.html	行业基线分档（同城同规模估算），只给高/中/低排序，不给比例
+workbench.html	风险只给分档：后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中
+workbench.html	风险模型（行业基线）
+workbench.html	未获企业实际离职数据，按同城同规模行业基线 13
+workbench.html	排序；预计 10
+workbench.html	人仅用于预算测算，不作承诺，置信度低
+workbench.html	后端开发 留人覆盖 10 人，17
+workbench.html	留人上限取预算 40%（核心岗有流失风险且一次补 3 人：保人优先，招聘 5 成、留人 4 成）；后端开发 覆盖 10 人、调薪 10%、ROI 0
+workbench.html	风险分档 高（先验 34 人在岗）
+workbench.html	报价以市场 P50 为基准，实际发出前需按候选人情况微调
+workbench.html	在岗年薪缺失时以市场 P50 代替，会低估或高估留人成本
+workbench.html	替换成本按总成本
+workbench.html	折算，是人为代理值，不是净收益
+workbench.html	后端开发 样本 21
+workbench.html	条低于 30 门槛（measured），报价仅参考
+workbench.html	后端开发 L2 报价按本地实发校准
+workbench.html	本方案不适用于 50 人以下、无独立薪酬体系的小团队
+workbench.html	港股与 A 股人均薪酬口径不同，跨市场比较不成立
+workbench.html	风险分档只用于排干预优先级，不代表具体离职概率
+workbench.html	未获企业实际离职数据，风险判断仅基于同城同规模行业基线，置信度低；预计流失人数仅用于预算测算，不作承诺
+workbench.html	未获企业实际离职数据：风险只给分档与排序，预计流失人数仅用于预算测算，不作承诺
+workbench.html	福州 · 3 人招聘与留存决策备忘录
+workbench.html	面向：HR 负责人 / 用人部门负责人 / 财务 BP
+workbench.html	一、结论先行
+workbench.html	结论：这 3 个人可以招，总成本 74
+workbench.html	万内可执行，留 15
+workbench.html	万 作缓冲。岗位组合是后端开发 3 人，城市福州。
+workbench.html	二、现状与数据口径
+workbench.html	公司约 118 人，本季度可用预算 90
+workbench.html	万；在岗分布以后端开发 34 人、前端开发 18 人、测试运维 12 人为主。报价口径：1 个族样本不足或按职级系数折算（只作参考）。
+workbench.html	三、逐族报价
+workbench.html	逐族报价：后端开发 L2 15
+workbench.html	万（样本不足，参考价 23 条）。
+workbench.html	四、可选打法与取舍
+workbench.html	优先顺延，其次降级，最后减人——这个顺序的理由是：顺延只影响时间，降级影响能力，减人直接影响目标。 降级：把部分岗位从中级降到初级、按 P25 报价，全组约省 11
+workbench.html	万，但产出能力与上手速度同步下降，需要有人带。 减人：少招 1 个报价最高的岗位，约省 19
+workbench.html	万，编制目标达不成，属最后手段。
+workbench.html	五、钱花在哪
+workbench.html	新招 57
+workbench.html	万（含 25% 招聘管理系数，覆盖发布、面试、背调与入职管理）；留人 3
+workbench.html	万（调薪 + 培训，覆盖高风险族关键人）；常规调薪 14
+workbench.html	万；结余 15
+workbench.html	万。另需说明：招错一个人的替换成本按 25% 折算，约 18
+workbench.html	万，这是代理值，不进预算表。
+workbench.html	六、风险与兜底
+workbench.html	条低于 30 门槛（measured），报价仅参考；2
+workbench.html	算法工程师 缺市场 P50，未给留人金额；4
+workbench.html	未获企业实际离职数据，风险只按行业基线分档排序（后端开发高、算法工程师高、数据开发中、测试运维中、前端开发中），不给比例，置信度低；5
+workbench.html	预计流失人数只用于预算测算，不作承诺；补填近 12 个月离职人数后自动改口径。
+workbench.html	七、30 / 60 / 90 天
+workbench.html	天：确认预算额度与职级口径，发布职位；同步启动高风险族留谈，名单由部门负责人给，HR 只做记录不做承诺；15
+workbench.html	天：面试与报价，报价不得越过带宽上限；超出上限的候选人走特批，不在现场加价；63
+workbench.html	天：发 offer 并跟进入职，第 30 天复盘一次到岗率与预算执行率，偏差超过 10% 就回到这份方案重算。
+workbench.html	八、需要拍板的事
+workbench.html	样本不足的族，是否接受按参考价先招，还是等样本补齐再定价；（2）留人预算优先保哪几个族，名单需业务负责人确认。
+workbench.html	九、适用范围
+workbench.html	本备忘录只覆盖本次编制、本季度预算内的报价与留人安排；不含长期薪酬结构调整、股权激励与组织架构重设。涉及裁员、跨城搬迁等动作，须另做合规评估，不在本方案结论内。
+workbench.html	后端开发L2
+workbench.html	本文由方案测算结果按固定模板装配，数字与依据链一一对应；调整任一输入后需重跑，不手工改数。
+workbench.html	名额清单（脱敏）
+workbench.html	留谈 + 调薪 10% + 培训
+workbench.html	后端开发-01
+workbench.html	后端开发-10
+workbench.html	文档未给平均在职，需从花名册补
+workbench.html	后端开发-02
+workbench.html	后端开发-03
+workbench.html	后端开发-04
+workbench.html	后端开发-05
+workbench.html	后端开发-06
+workbench.html	后端开发-07
+workbench.html	后端开发-08
+workbench.html	后端开发-09
+workbench.html	按各族覆盖人数与风险档位生成名额；编号是
+workbench.html	岗位族+序号
+workbench.html	不是姓名或工号
+workbench.html	把编号替换成花名册里的实际工号；具体选谁由 HR 按绩效与不可替代性排序，系统只给名额与人均预算，不指定个人
+workbench.html	无真实花名册，本清单不是员工名单；在职区间为族级推断，非个人事实（平均在职缺失，未做推断）；人均
+workbench.html	调薪+培训：调薪计入预算
+workbench.html	培训计入
+workbench.html	与预算块里的留人金额不是同一口径，不要相加
+workbench.html	福州 · 后端开发（L2）
+workbench.html	万（P25
+workbench.html	熟悉至少一门后端语言（Java/Go/Python）
+workbench.html	能独立设计接口与数据表
+workbench.html	有线上问题排查经验
+workbench.html	相关经验
+workbench.html	薪资按福州实测 P50 14
+workbench.html	万 定档（样本 23 条，低于 30 条会注明）
+workbench.html	编制已批，L2 级 3 人，走完流程即可发 offer
+workbench.html	薪资面议
+workbench.html	能力强者可放宽
+workbench.html	这两句会把筛简历成本转回 HR
+workbench.html	初筛电话（30 秒说清）
+workbench.html	这个岗位在福州，后端开发 L2，招 3 个，编制已批。
+workbench.html	预算区间 12
+workbench.html	万，落到你身上主要看经验和当前包。
+workbench.html	流程是两轮技术加一轮 HR，最快 3 周出结果。
+workbench.html	发 offer（先给区间再给数）
+workbench.html	我们的定位是福州市场 P50（14
+workbench.html	万），你这个级别给到 P50 偏上。
+workbench.html	企业没有给出现有同岗带宽，这个 offer 只能按市场分位判断，不能说
+workbench.html	在带宽内
+workbench.html	一次性说清：base、年终月数、社保公积金基数、试用期比例，不留模糊项。
+workbench.html	候选人要价高出上限（P75 或企业自报带宽）
+workbench.html	先确认差距：是 base 差，还是总包差（年终/补贴）。
+workbench.html	若超上限 10% 以内：走带宽外审批，附一句
+workbench.html	稀缺性理由 + 6 个月内不再调薪
+workbench.html	若超 20%：改谈职级或改谈入职时间，不硬顶 —— 硬顶会带来同岗内部不公平。
+workbench.html	候选人说别家给得更高
+workbench.html	先问清楚对方口径：是否含年终、是否含股票、是否 13/14 薪。
+workbench.html	用我们的 P75（27
+workbench.html	万）作为比较锚点，说明我们的数是不含浮动的高确定性部分。
+workbench.html	给不了更多钱时给确定性：编制、汇报线、试用期比例、调薪窗口。
+workbench.html	按岗位族通用能力写，具体项目要求需业务负责人补一句；话术里的金额全部来自本次推演的分位与带宽，不是市场部的宣传口径
+workbench.html	对外发布前，JD 需删去内部预算与分位表述，只保留带宽与要求
+workbench.html	招聘告知义务
+workbench.html	方案已列明岗位、城市、报价区间；面谈时还须书面告知工作条件与职业危害
+workbench.html	中华人民共和国劳动合同法
+workbench.html	年6月29日通过，2012年12月28日修订，主席令第73号）
+workbench.html	用人单位招用劳动者时，应当如实告知劳动者工作内容、工作条件、工作地点、职业危害、安全生产状况、劳动报酬，以及劳动者要求了解的其他情况；用人单位有权了解劳动者与劳动合同直接相关的基本情况，劳动者
+workbench.html	禁止收费、押金、扣证件
+workbench.html	系统不涉及向候选人收费、押金或扣证件；发给候选人的材料里也不要出现此类条款
+workbench.html	用人单位招用劳动者，不得扣押劳动者的居民身份证和其他证件，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。
+workbench.html	日内订立书面合同
+workbench.html	按规办理
+workbench.html	新员工到岗之日起 30 日内须订立书面劳动合同（先签后上岗更稳）
+workbench.html	把合同模板与签约日期写进入职清单
+workbench.html	建立劳动关系，应当订立书面劳动合同。已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。用人单位与劳动者在用工前订立劳动合同的，劳动关系自用工之日起建立。
+workbench.html	试用期上限
+workbench.html	需法务确认
+workbench.html	合同期限未在文档中给出，无法自动判定试用期是否超上限；按法条：合同 3 个月
+workbench.html	个月，1
+workbench.html	个月，3 年以上
+workbench.html	个月上限；同一人只能约定一次试用期
+workbench.html	签约前核对合同期与试用期天数
+workbench.html	第十九条
+workbench.html	劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。同一用人单位与同一劳
+workbench.html	试用期工资下限
+workbench.html	文档未给带宽，无法算 80% 下限；试用期工资按约定工资的 80% 且不低于当地最低工资执行
+workbench.html	补带宽或当地最低工资标准
+workbench.html	第二十条
+workbench.html	劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。
+workbench.html	日内社保登记
+workbench.html	用工之日起 30 日内办理社保登记（五险同办，不得以试用期为由拖延）
+workbench.html	入职清单加一条社保登记
+workbench.html	第五十八条
+workbench.html	中华人民共和国社会保险法
+workbench.html	年通过，2018年12月29日修正）
+workbench.html	用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。未办理社会保险登记的，由社会保险经办机构核定其应当缴纳的社会保险费。
+workbench.html	社保缴费基数
+workbench.html	缴费基数按当地社保经办机构口径核定（通常按上年月平均工资，设上下限）；系统不掌握当地基数，不做金额判定
+workbench.html	由 HR 按参保地基数核定，不按报价倒推
+workbench.html	第六十条
+workbench.html	用人单位应当自行申报、按时足额缴纳社会保险费，非因不可抗力等法定事由不得缓缴、减免。职工应当缴纳的社会保险费由用人单位代扣代缴，用人单位应当按月将缴纳社会保险费的明细情况告知本人。
+workbench.html	加班工资 150/200/300
+workbench.html	方案没有把工作量分摊给在职员工，加班工资条款不触发
+workbench.html	第十三条
+workbench.html	工资支付暂行规定
+workbench.html	号，1995年1月1日施行）
+workbench.html	用人单位在劳动者完成劳动定额或规定的工作任务后，根据实际需要安排劳动者在法定标准工作时间以外工作的，应按以下标准支付工资：（一）用人单位依法安排劳动者在日法定标准工作时间以外延长工作时间的，按
+workbench.html	每月加班工时上限
+workbench.html	方案没有把工作量分摊给在职员工，工时上限不触发
+workbench.html	调薪须书面变更
+workbench.html	调薪属劳动合同约定内容变更，须协商一致并采用书面形式（补充协议或调薪单）
+workbench.html	调薪名单与书面确认一起归档
+workbench.html	第三十五条
+workbench.html	用人单位与劳动者协商一致，可以变更劳动合同约定的内容。变更劳动合同，应当采用书面形式。变更后的劳动合同文本由用人单位和劳动者各执一份。
+workbench.html	竞业限制
+workbench.html	本方案岗位不涉及高级/核心岗位，竞业限制不触发
+workbench.html	离职一次付清
+workbench.html	解除或终止劳动合同时一次付清工资，离职结算单与最后一个月工资同日完成
+workbench.html	离职清单加“一次付清”勾选项
+workbench.html	劳动关系双方依法解除或终止劳动合同时，用人单位应在解除或终止劳动合同时一次付清劳动者工资。
+workbench.html	个人信息告知与同意
+workbench.html	本次未走简历/证件截图 OCR，个人信息处理条款不触发
+workbench.html	第十七条
+workbench.html	中华人民共和国个人信息保护法
+workbench.html	年8月20日通过，2021年11月1日施行）
+workbench.html	个人信息处理者在处理个人信息前，应当以显著方式、清晰易懂的语言真实、准确、完整地向个人告知下列事项：（一）个人信息处理者的名称或者姓名和联系方式；（二）个人信息的处理目的、处理方式，处理的个人
+workbench.html	三期女职工保护
+workbench.html	清单只到岗位与名额，不涉及具体人员；如涉及孕期/产期/哺乳期员工，单独走法务
+workbench.html	女职工劳动保护特别规定
+workbench.html	国务院令第619号，2012年4月28日公布施行）
+workbench.html	用人单位不得因女职工怀孕、生育、哺乳降低其工资、予以辞退、与其解除劳动或者聘用合同。
+workbench.html	共 14 项：已满足 2、按规办理 4、需法务确认 3、不适用 5
+workbench.html	交法务：试用期上限、试用期工资下限、社保缴费基数
+workbench.html	交 HR 执行：30 日内订立书面合同、30 日内社保登记、调薪须书面变更、离职一次付清
+workbench.html	依据：知识库 36 条法规原文（人社部/中国政府网/全国人大网）；未收录条文的事项只标“需法务确认”，不做自动判定
+workbench.html	本清单只做提示，不构成法律意见；最终以法务与参保地口径为准
+workbench.html	顶点软件
+workbench.html	星网锐捷
+workbench.html	同城可比 4 家（年报口径）：顶点软件 1672 人、网龙 3994 人、新大陆 6703 人、星网锐捷 10304 人
+workbench.html	我方平均年薪 15
+workbench.html	万，对标均值 27
+workbench.html	万，差 -12
+workbench.html	口径：对标为上市公司全员人均薪酬（含销售、职能等全部岗位），我方为本次招聘岗位平均，两者不同口径，只看量级不看胜负
+workbench.html	同城没有同规模可比对象，已放宽到全部上市公司，规模差见 scale
+workbench.html	不能当同规模结论用
+workbench.html	上市公司年报（companies
+workbench.html	带 source
+workbench.html	同城无同规模可比对象，已放宽到同城全部上市公司，规模差异见 scale
+workbench.html	不可直接当同规模结论使用
+workbench.html	近 12 个月主动离职人数
+workbench.html	只算员工主动提出离职；裁员、合同到期不续不算
+workbench.html	期初在岗人数
+workbench.html	期末在岗人数
+workbench.html	因薪酬低于同城同岗而离职的约占几成
+workbench.html	几乎没有
+workbench.html	三到五成
+workbench.html	六成以上
+workbench.html	因晋升/成长受限而离职的约占几成
+workbench.html	因直接主管的管理方式而离职的约占几成
+workbench.html	因加班/强度而离职的约占几成
+workbench.html	被同城同行挖走的约占几成
+workbench.html	只算主动离职；分母取期初期末均值；有花名册时以花名册为准
+workbench.html	填 q1
+workbench.html	即可把风险从行业基线换成企业实测；q4
+workbench.html	决定钱往哪投
+workbench.html	万，样本 23，口径 L1
+workbench.html	个岗位族分档（行业基线，未获企业离职数据，只给分档）
+workbench.html	万，结余 15
+workbench.html	万，合规 True
+workbench.html	试用期 劳动合同 工资支付 社保
+workbench.html	命中 4 条依据
+workbench.html	同城对标 4 家
+workbench.html	行业基线 16
+workbench.html	同城同规模估算，非企业实际）
+workbench.html	与 tests/scenarios/S1
+workbench.html	模拟企业文档
+workbench.html	完全同源：五族在岗合计 76 人，
+workbench.html	文档本身缺薪酬带宽与离职率，示例也不再补值——示例和上传跑出同一套数
+workbench.html	报价区间
+workbench.html	市场分位
+workbench.html	倒挂检查
+workbench.html	干预动作
+workbench.html	新招成本
+workbench.html	留人成本
+workbench.html	调薪成本
+workbench.html	渠道优先级
+workbench.html	到岗周期
+workbench.html	取舍顺序
+workbench.html	数据缺口
+workbench.html	这次跑的是谁的文档
+workbench.html	摆在任务条上：文档来源 / 示例来源，别让人误以为是系统自己编的数
+workbench.html	来源：上传文档
+workbench.html	来源：首页填写的字段
+workbench.html	来源：内置示例 S1（不是你的文档）
+workbench.html	示例 S1
+workbench.html	尚无文档
+workbench.html	完成 ·
+workbench.html	次工具调用
+workbench.html	断网兜底：优先用模板内联的示例结果（Flask 挂了、连静态文件都拿不到时也能演示）
+workbench.html	接口不可用，已加载内置示例结果（演示模式，数字取自 2026-11-26 真实推演）
+workbench.html	接口不可用，示例结果也读不到
+workbench.html	备选方案：一个是降一级招，一个是少招 1 人。两个都真跑一遍推演，不靠估算差额。
+workbench.html	三套方案的摘要，交给模型与决策日志共用，避免两处各拼一次
+workbench.html	减 1 人不能只盯
+workbench.html	最后一个岗位
+workbench.html	它若只有 1 人，max
+workbench.html	等于没减，
+workbench.html	少招 1 人
+workbench.html	就会和原计划同额（厦门 2+1 场景出来是 0
+workbench.html	万差额）。
+workbench.html	优先减人数最多的岗位；全是 1 人时去掉最后一个族（0 人不合法）。
+workbench.html	降一档招
+workbench.html	同样招满，把要求降一档：能投的人变多、工资便宜，但上手更慢，试用期更容易不合适。
+workbench.html	少招 1 个，省一笔钱；剩下的活由现有同事分担，缺口留到下季度。
+workbench.html	三方案摘要只拼这一次：模型判断与决策日志用的是同一份数，不各算各的
+workbench.html	按原计划招（招
+workbench.html	人 · 标准要求）
+workbench.html	降一档招（招
+workbench.html	人 · 要求降一级）
+workbench.html	少招 1 人（招
+workbench.html	模型建议卡：把三套方案交出去，只收它的判断与理由；数字回来要过一遍核对
+workbench.html	模型正在看这三套方案
+workbench.html	模型判断暂时取不到：
+workbench.html	下面的规则结论仍然有效
+workbench.html	接口异常，未取到模型判断
+workbench.html	给的判断 · 回查了
+workbench.html	模型没连上，已退回规则版
+workbench.html	未启用模型，这是规则版建议
+workbench.html	默认只亮结论与理由；顾虑、缺口、下一步、剔除记录都收进折叠，需要时再展开
+workbench.html	还差什么信息
+workbench.html	条说法，已剔除
+workbench.html	不存在的数：
+workbench.html	剔除，而不是替它改：模型编出来的数改不对，只能不信。
+workbench.html	顾虑、缺口与下一步
+workbench.html	推荐只是判断，签不签在你。
+workbench.html	决策日志：存一条、看历史、回填实际、记录纠错。三条回流都落在这张卡上
+workbench.html	把这次决定存下来
+workbench.html	存过之后，3 个月填一次实际结果就行
+workbench.html	先跑完推演再存档
+workbench.html	模拟企业（福州 / 118 人 / 招 3 后端 / 90 万预算）
+workbench.html	已存下（
+workbench.html	上次对账
+workbench.html	当时预计走
+workbench.html	人，实际走了
+workbench.html	人 —— 以后同类估算按
+workbench.html	个同城同岗的报价，已按实发修正。
+workbench.html	还没对过账
+workbench.html	流失和报价先按行业基准算。
+workbench.html	这几个数是干什么的
+workbench.html	折算系数
+workbench.html	预计走的人数
+workbench.html	实际走的人数。小于 1 说明以前估多了，以后打折报。
+workbench.html	为什么不是一次就改到底
+workbench.html	一次回填只算一半权重，避免一次异常把所有后续报价带偏；页面上看到的 n 就是
+workbench.html	这个系数由几次实际结果撑起来
+workbench.html	同城同岗校准
+workbench.html	只有同一座城市、同一个岗位的实发工资才会互相校准，不跨城套用。
+workbench.html	还没存过。存一条之后，这里会出现决定、对账和改字段的记录。
+workbench.html	点路径是人看的表格里最别扭的东西：positions
+workbench.html	第 1 个岗位的职级
+workbench.html	岗位方向
+workbench.html	个岗位的
+workbench.html	在岗人数
+workbench.html	薪资带宽
+workbench.html	留人覆盖
+workbench.html	当时建议：
+workbench.html	天到岗 · 走了
+workbench.html	人 · 实花
+workbench.html	填实际结果
+workbench.html	记一笔改字段
+workbench.html	看多久以后
+workbench.html	人到岗用了几天
+workbench.html	如 47
+workbench.html	这段时间走了几人
+workbench.html	实际花了多少钱（元）
+workbench.html	如 162000
+workbench.html	新人实际年薪（元）
+workbench.html	为什么要填这两格
+workbench.html	走了几人
+workbench.html	系统才会拿当时的预计和实际比，改下次的流失估算。
+workbench.html	实际年薪
+workbench.html	才会改同城同岗的报价 —— 报低了下次会往上抬。
+workbench.html	两种都只按一半权重混进基准，一次不会改到底。
+workbench.html	已按实际结果修正：
+workbench.html	流失估算改为按
+workbench.html	折算（预计
+workbench.html	人 / 实际
+workbench.html	同城同岗报价乘以
+workbench.html	已记下（没填人数或年薪，所以没有触发修正）
+workbench.html	改的是哪一项
+workbench.html	如 职位级别
+workbench.html	原来是什么
+workbench.html	如 L2
+workbench.html	如 L1
+workbench.html	为什么改
+workbench.html	如 实际按初级招
+workbench.html	记这个有什么用
+workbench.html	不改已经算出来的结论，只留痕。
+workbench.html	攒多了能看出
+workbench.html	哪一类字段最容易被读错
+workbench.html	比如从图片里认职级，错得最多，那就该改认法，而不是每次人工改。
+workbench.html	纠错已记录
+workbench.html	不再是卡内小字块：点开在下方展开一条全宽说明，读得开、也不撑乱三列
+workbench.html	在岗调薪
+workbench.html	这一版的钱怎么算
+workbench.html	一年要花
+workbench.html	新招 + 在岗调薪 + 留人
+workbench.html	用掉预算
+workbench.html	一年要花的钱
+workbench.html	可用预算
+workbench.html	超过 100% 就是超支，这张卡会被标红。
+workbench.html	多久到岗
+workbench.html	这类岗位的常规招聘流程估算，约
+workbench.html	三张卡都按同一个岗位族的口径给，所以看起来一样；真正拉开差距的是钱和用几个人。
+workbench.html	预算还剩
+workbench.html	预算减去花掉的钱。它只是这一季没用完，不等于
+workbench.html	省下来了
+workbench.html	这笔钱怎么算
+workbench.html	按原计划招
+workbench.html	人 · 按标准要求
+workbench.html	人数按原定编制招，工资按市场中间价给；钱和时间都留了余量。
+workbench.html	人 · 要求降到 L1
+workbench.html	人 · 少 1 个名额
+workbench.html	比原计划少花
+workbench.html	比原计划多花
+workbench.html	三张卡是同一个招聘需求，只改了人数或要求，所以能直接比。
+workbench.html	决策备忘录：把八块结论写成一段能直接发给老板的文字。
+workbench.html	数字全部来自后端 memo 块，前端只排版不重算；没有 memo 就整卡隐藏，不留空壳。
+workbench.html	字 · 给管理层的一页纸
+workbench.html	决策备忘录 · 内部使用
+workbench.html	复制全文
+workbench.html	附：依据索引
+workbench.html	备忘录已复制，可直接粘进邮件或 IM
+workbench.html	浏览器不允许写剪贴板，请手动选中正文复制
+workbench.html	留人预算怎么分的：每族每档的成本与期望挽回，答辩要能看到
+workbench.html	为什么选它、为什么没选
+workbench.html	合规清单：只回答
+workbench.html	哪几条要法务、哪几条 HR 照做
+workbench.html	每条挂法规原文
+workbench.html	项 · 需法务
+workbench.html	要做什么
+workbench.html	打印用的一页结论
+workbench.html	同行对标：同城上市公司年报口径，写明
+workbench.html	不是同规模、也不同口径
+workbench.html	家 · 我方
+workbench.html	万 / 对标均值
+workbench.html	人均年薪
+workbench.html	与我方差
+workbench.html	上市公司年报
+workbench.html	离职归因问卷：已填就展示回填结果，未填就给 8 题（填完自动重跑，风险改按企业实测）
+workbench.html	已回填 · 企业实测年流失率
+workbench.html	外部机会
+workbench.html	风险块已从行业基线切到企业实测（basis
+workbench.html	重填问卷
+workbench.html	只算主动离职；分母取期初期末均值
+workbench.html	人 · 花
+workbench.html	总 ROI
+workbench.html	覆盖 / 在岗
+workbench.html	只给动作
+workbench.html	无基准价
+workbench.html	缺该族市场 P50，算不出金额，按 policy 只给动作（不虚构金额）
+workbench.html	七条排序：逐条判定
+workbench.html	同分排序
+workbench.html	敏感性：统一调薪档会怎样
+workbench.html	期望挽回
+workbench.html	参数在 config
+workbench.html	的 policy 段：弹性、ROI 门槛、覆盖比例都是经验假设，改完需重跑校验。
+workbench.html	留人名单：HR 第一个追问是
+workbench.html	覆盖 12 人，哪 12 个
+workbench.html	没有花名册就不点名，只给名额。
+workbench.html	个族未覆盖
+workbench.html	全部风险族都已覆盖
+workbench.html	族级汇总做主线：同一族 13 行除了序号完全一样，逐行铺开读不出
+workbench.html	这个结论
+workbench.html	名额编号
+workbench.html	建议动作
+workbench.html	人均 调薪/培训
+workbench.html	合计（调薪+培训）
+workbench.html	在职区间：
+workbench.html	族级推断，非个人事实）
+workbench.html	没有可覆盖的名额：预算或分位不足
+workbench.html	明细折叠：不重复动作与金额（主表已有），留成可直接填的花名册列
+workbench.html	个名额编号（填工号/姓名用）
+workbench.html	工号（HR 填）
+workbench.html	姓名（HR 填）
+workbench.html	绩效/不可替代性（HR 填）
+workbench.html	个族没进名单，原因写在下面 —— 不是
+workbench.html	是钱或数据不够
+workbench.html	与谈薪话术：金额全部来自本次分位，不写
+workbench.html	这种把成本转回 HR 的话。
+workbench.html	份 JD ·
+workbench.html	个谈薪场景
+workbench.html	复制这段
+workbench.html	谈薪话术
+workbench.html	按场景给，句子可直接照着说
+workbench.html	话术已复制
+workbench.html	浏览器不允许写剪贴板，请手动选中复制
+workbench.html	校验：报价一旦落地，当场判档 + 给审批路径（Pave 的 offer 环节闭环）
+workbench.html	当前城市
+workbench.html	的实测分位判档
+workbench.html	先填一个年薪（万元）
+workbench.html	分位：P25
+workbench.html	距 P50
+workbench.html	已判档，审批路径见下
+workbench.html	决策卡：先给结论 ----
+workbench.html	这个预算
+workbench.html	我做不到。
+workbench.html	跑完取舍顺序仍超
+workbench.html	要么加钱，要么把目标降成
+workbench.html	先补 1 人顶上
+workbench.html	提案 · 超支
+workbench.html	但缓冲太薄。
+workbench.html	按福州实测分位报价，钱花掉
+workbench.html	这季度只要走一个人，结余就没了。
+workbench.html	提案 v1
+workbench.html	预算还留余地。
+workbench.html	可以应对突发。
+workbench.html	预算超支
+workbench.html	预算合规
+workbench.html	预算未判定
+workbench.html	决策卡评级：四条判据，全部引用上面已算好的结论 ----
+workbench.html	判据通过
+workbench.html	指标滚动：推演出结果时数字从 0 涨到准确值，涨完停在准确值
+workbench.html	堆叠条 ----
+workbench.html	任务条与质量 ----
+workbench.html	下季度招
+workbench.html	工具步数
+workbench.html	依据条数
+workbench.html	以下事项因数据缺失已降级，结论需谨慎引用：
+workbench.html	八块 ----
+workbench.html	结论摘要
+workbench.html	招聘组合
+workbench.html	薪资建议
+workbench.html	补薪酬带宽
+workbench.html	不作定价依据
+workbench.html	无该族实测
+workbench.html	样本不足
+workbench.html	该城无该族实测分位，报价为企业带宽兜底假设值，签字前请补样本。
+workbench.html	低于带宽下限
+workbench.html	无薪资建议
+workbench.html	留人安排
+workbench.html	补在岗人数
+workbench.html	预算分配
+workbench.html	招人成本
+workbench.html	留人·调薪
+workbench.html	留人·培训
+workbench.html	预算 / 结余
+workbench.html	是否合规
+workbench.html	不可判定
+workbench.html	替换成本代理
+workbench.html	按总成本
+workbench.html	非净收益）
+workbench.html	执行路径
+workbench.html	预算不足时的取舍顺序
+workbench.html	企业没填离职人数时只给分档：不给人数、不给比例（计划书红线）
+workbench.html	风险分档
+workbench.html	未获企业实际离职数据，只给分档，不给比例
+workbench.html	风险敞口
+workbench.html	预计年流失
+workbench.html	企业口径
+workbench.html	风险与假设
+workbench.html	替代值清单
+workbench.html	不适用情形
+workbench.html	推理轨迹（时间轴）----
+workbench.html	步 · 工具耗时合计
+workbench.html	均为本地调用，不含网络）
+workbench.html	本次未调用工具
+workbench.html	依据抽屉 ----
+workbench.html	条 · 每条带定位
+workbench.html	未给定位
+workbench.html	本次没有可引用的依据，结论应视为占位
+workbench.html	点此在高亮依据抽屉中的相关出处
+workbench.html	补带宽/补人数
+workbench.html	的点击当成定位
+workbench.html	依据抽屉里没有
+workbench.html	请输入现有薪酬带宽（万元/年，格式：15
+workbench.html	格式不对，应写成 15
+workbench.html	表格单元格格式化：金额一律万元、人数加千分位，避免页面上出现 209520 这种裸数字
+workbench.html	请输入各岗位族在岗人数，格式：后端开发
+workbench.html	留人金额需要它才能算，缺了只给动作不给钱）
+workbench.html	没有你的文档上下文：先回首页上传 Word，或点
+workbench.html	载入示例 S1
+workbench.html	先看流程
+workbench.html	静态文件缺失时用内置示例，保证演示不中断
+workbench.html	先推演再导出
+workbench.html	正在渲染建议书（首次约 25 秒，Word 在算目录页码）
+workbench.html	建议书已生成：
+workbench.html	已打开；目录页码如需刷新，Ctrl+A 后按 F9）
+workbench.html	首屏：只跑你自己的文档。没有文档就停在空状态，两种做法摆在按钮上，
+workbench.html	不自动跑示例——否则一进页面就看到一堆数，看着像系统自己编的。
+workbench.html	还没有你的文档上下文
+workbench.html	两种做法：回首页上传 Word，或点
+workbench.html	尚未推演。任选上面一种：上传你的文档，或载入示例 S1。
+mirror.html	求职者视角 · 职途智策
+mirror.html	同一份市场数据，换一个问法：这个岗位在这个城市值多少钱，你该往哪个价位谈。这是非主线加分项，只复用薪资分位接口，不另做推理。
+mirror.html	你的工作年限
+mirror.html	选择后查看
+mirror.html	一张长桌上几个人各自对着笔记本，屏幕上开着代码与文档
+mirror.html	谈之前先看清一件事：进去以后和谁一起干活。分工写在需求里，比
+mirror.html	更实在。
+mirror.html	职级只是
+mirror.html	选查询口径
+mirror.html	价位本身全部由后端按
+mirror.html	实测返回，
+mirror.html	前端不再自己乘折价系数——这是本轮把
+mirror.html	分开的关键。
+mirror.html	分位刻度尺：与
+mirror.html	页同一个组件，单位万元。
+mirror.html	中位钉在真实比例位置上，P25
+mirror.html	画成区间带——不做
+mirror.html	填充 50%
+mirror.html	的假进度条。
+mirror.html	这个级别同城实测只有
+mirror.html	是按族中位折算的参考值，不是实测中位——谈的时候以岗位实际要求为准，别拿它当标准价。
+mirror.html	这一级别只有
+mirror.html	条样本，
+mirror.html	只能当量级参考——谈的时候别低于
+mirror.html	当成标准价。
+mirror.html	这个级别，谈在
+mirror.html	上下是市场常规价；低于
+mirror.html	就该换一家看。
+mirror.html	这个级别，
+mirror.html	是中位，往
+mirror.html	谈要有能落地的东西撑——把项目产出写成可比较的数字。
+mirror.html	按职级系数折算，非该级实测
+mirror.html	同城同族实测 · 样本
+mirror.html	标准口径
+mirror.html	条低于 30 条门槛，价位仅参考
+mirror.html	该城样本不足，已降级
+mirror.html	市场中位（
+mirror.html	参考区间 P25
+mirror.html	按级别系数折算，非该级实测
+mirror.html	样本偏薄，仅参考
+mirror.html	同城该级别实测
+mirror.html	条本格实测 · 按族口径折算（族级等效
+mirror.html	条 · 等效
+mirror.html	条 · 更新
+mirror.html	口径说明：
+mirror.html	价位来自招聘平台公开岗位卡片，年包口径（中位月薪
+mirror.html	发薪月数）。不构成薪酬承诺。
+mirror.html	换岗位族 / 城市 / 年限都该立刻重算，不该让用户再点一次
