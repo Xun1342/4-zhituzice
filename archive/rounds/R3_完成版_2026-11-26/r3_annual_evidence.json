@@ -1,0 +1,191 @@
+{
+ "600588": {
+  "name": "用友网络",
+  "title": "用友网络：用友网络2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-18/1225120765.PDF",
+  "evidence": {
+   "employees": {
+    "value": 19055,
+    "locator": "p56"
+   },
+   "cash_to_employees": {
+    "value": 5761174649,
+    "locator": "p97（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 9181696358,
+    "locator": "p93（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "600718": {
+  "name": "东软集团",
+  "title": "东软集团：东软集团2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-23/1225153302.PDF",
+  "evidence": {
+   "employees": {
+    "value": 23737,
+    "locator": "p51"
+   },
+   "cash_to_employees": {
+    "value": 4675559318,
+    "locator": "p82（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 12037690710,
+    "locator": "p79（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "603927": {
+  "name": "中科软",
+  "title": "中科软：中科软2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-30/1225262795.PDF",
+  "evidence": {
+   "employees": {
+    "value": 18006,
+    "locator": "p56"
+   },
+   "cash_to_employees": {
+    "value": 3561329286,
+    "locator": "p96（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 6502633214,
+    "locator": "p71（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "603039": {
+  "name": "泛微网络",
+  "title": "泛微网络：泛微网络2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-03-31/1225058585.PDF",
+  "evidence": {
+   "employees": {
+    "value": 1095,
+    "locator": "p55"
+   },
+   "cash_to_employees": {
+    "value": 513094260,
+    "locator": "p124（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 2286847588,
+    "locator": "p120（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "002230": {
+  "name": "科大讯飞",
+  "title": "科大讯飞：2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+  "evidence": {
+   "employees": {
+    "value": 16818,
+    "locator": "p72"
+   },
+   "cash_to_employees": {
+    "value": 4518615786,
+    "locator": "p119（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 27105390547,
+    "locator": "p115（营业总收入，合并口径）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "301236": {
+  "name": "软通动力",
+  "title": "软通动力：2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-25/1225192662.PDF",
+  "evidence": {
+   "employees": {
+    "value": 91849,
+    "locator": "p79"
+   },
+   "cash_to_employees": {
+    "value": 17572780341,
+    "locator": "p136（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 35089898380,
+    "locator": "p132（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "000997": {
+  "name": "新大陆",
+  "title": "新 大 陆：2024年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2025-04-23/1223219416.PDF",
+  "evidence": {
+   "employees": {
+    "value": 6703,
+    "locator": "p48"
+   },
+   "cash_to_employees": {
+    "value": 1574217585,
+    "locator": "p79（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 7745283484,
+    "locator": "p78（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "002396": {
+  "name": "星网锐捷",
+  "title": "星网锐捷：2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-03-28/1225044636.PDF",
+  "evidence": {
+   "employees": {
+    "value": 10304,
+    "locator": "p49"
+   },
+   "cash_to_employees": {
+    "value": 4123702154,
+    "locator": "p88（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 19156872095,
+    "locator": "p84（合并利润表）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ },
+ "603383": {
+  "name": "顶点软件",
+  "title": "顶点软件：顶点软件2025年年度报告",
+  "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-16/1225107714.PDF",
+  "evidence": {
+   "employees": {
+    "value": 1672,
+    "locator": "p35"
+   },
+   "cash_to_employees": {
+    "value": 335070355,
+    "locator": "p75（全表最大值=合并口径）"
+   },
+   "revenue": {
+    "value": 581538830,
+    "locator": "p71（营业总收入，合并口径）"
+   }
+  },
+  "parsing": "pdfplumber 文本层 + 合并报表区间限定",
+  "collected_at": "2026-11-26"
+ }
+}

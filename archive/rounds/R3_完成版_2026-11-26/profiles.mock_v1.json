@@ -1,0 +1,222 @@
+﻿[
+ {
+  "job_family": "后端",
+  "city": "福州",
+  "level": "L1",
+  "p25": 8.4,
+  "p50": 11.0,
+  "p75": 14.5,
+  "sample_size": 34,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "福州",
+  "level": "L2",
+  "p25": 12.0,
+  "p50": 15.5,
+  "p75": 19.0,
+  "sample_size": 41,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "福州",
+  "level": "L3",
+  "p25": 18.0,
+  "p50": 24.0,
+  "p75": 31.0,
+  "sample_size": 38,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "福州",
+  "level": "L4",
+  "p25": 28.0,
+  "p50": 36.0,
+  "p75": 46.0,
+  "sample_size": 12,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "算法",
+  "city": "福州",
+  "level": "L2",
+  "p25": 16.0,
+  "p50": 22.0,
+  "p75": 29.0,
+  "sample_size": 31,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "算法",
+  "city": "福州",
+  "level": "L3",
+  "p25": 26.0,
+  "p50": 34.0,
+  "p75": 45.0,
+  "sample_size": 33,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "产品运营",
+  "city": "福州",
+  "level": "L3",
+  "p25": 20.0,
+  "p50": 27.0,
+  "p75": 36.0,
+  "sample_size": 30,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "设计",
+  "city": "福州",
+  "level": "L4",
+  "p25": 20.0,
+  "p50": 28.0,
+  "p75": 39.0,
+  "sample_size": 11,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "厦门",
+  "level": "L2",
+  "p25": 10.0,
+  "p50": 13.5,
+  "p75": 17.5,
+  "sample_size": 36,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "厦门",
+  "level": "L3",
+  "p25": 16.0,
+  "p50": 21.0,
+  "p75": 28.0,
+  "sample_size": 32,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "算法",
+  "city": "厦门",
+  "level": "L4",
+  "p25": 24.0,
+  "p50": 32.0,
+  "p75": 42.0,
+  "sample_size": 14,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "产品运营",
+  "city": "厦门",
+  "level": "L2",
+  "p25": 13.0,
+  "p50": 17.0,
+  "p75": 22.0,
+  "sample_size": 18,
+  "fallback_level": 2,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "后端",
+  "city": "北京",
+  "level": "L3",
+  "p25": 26.0,
+  "p50": 34.0,
+  "p75": 44.0,
+  "sample_size": 47,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "数据",
+  "city": "北京",
+  "level": "L4",
+  "p25": 24.0,
+  "p50": 32.0,
+  "p75": 43.0,
+  "sample_size": 15,
+  "fallback_level": 2,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "设计",
+  "city": "北京",
+  "level": "L2",
+  "p25": 12.0,
+  "p50": 16.0,
+  "p75": 21.0,
+  "sample_size": 9,
+  "fallback_level": 3,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "前端",
+  "city": "深圳",
+  "level": "L2",
+  "p25": 11.0,
+  "p50": 14.0,
+  "p75": 18.0,
+  "sample_size": 42,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "测试运维",
+  "city": "深圳",
+  "level": "L1",
+  "p25": 6.0,
+  "p50": 8.0,
+  "p75": 10.5,
+  "sample_size": 58,
+  "fallback_level": 1,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "数据",
+  "city": "深圳",
+  "level": "L3",
+  "p25": 18.0,
+  "p50": 24.0,
+  "p75": 31.0,
+  "sample_size": 13,
+  "fallback_level": 3,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "全部",
+  "city": "REGION:华南",
+  "level": "ALL",
+  "p25": 14.0,
+  "p50": 19.0,
+  "p75": 26.0,
+  "sample_size": 210,
+  "fallback_level": 3,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ },
+ {
+  "job_family": "全部",
+  "city": "NATIONAL",
+  "level": "ALL",
+  "p25": 15.0,
+  "p50": 20.0,
+  "p75": 27.0,
+  "sample_size": 1382,
+  "fallback_level": 4,
+  "updated_at": "2026-11-26T18:00:00+08:00"
+ }
+]

@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "as_of_date": "2026-11-24",
+    "salary_unit": "万元/年",
+    "source": "r2_jobs_merged_v3.csv",
+    "city": "福州",
+    "size_band": null,
+    "families": [
+      "算法",
+      "后端",
+      "前端",
+      "测试运维",
+      "数据",
+      "产品运营",
+      "设计"
+    ],
+    "basis": "R3 融合上下文：可比公司（companies.csv）+ 市场分位（profiles.json）+ 行业工资趋势（industry_wage.csv）"
+  },
+  "comparable_companies": {
+    "city": "福州",
+    "region": "福建",
+    "same_city_count": 4,
+    "companies": [
+      {
+        "company_id": "c09",
+        "name": "网龙",
+        "stock_code": "0777.HK",
+        "industry": "游戏与教育科技",
+        "city_hq": "福州",
+        "employees": 4593.0,
+        "avg_pay_wan": null,
+        "rev_per_head_wan": 131.66,
+        "rd_ratio": null,
+        "year": "2024",
+        "comparable_for_avg_pay": false,
+        "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042300410_c.pdf"
+      },
+      {
+        "company_id": "c10",
+        "name": "新大陆",
+        "stock_code": "000997.SZ",
+        "industry": "支付与物联网",
+        "city_hq": "福州",
+        "employees": 6226.0,
+        "avg_pay_wan": 25.7,
+        "rev_per_head_wan": 140.67,
+        "rd_ratio": 0.5773,
+        "year": "2025",
+        "comparable_for_avg_pay": true,
+        "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-25/1225184535.PDF"
+      },
+      {
+        "company_id": "c11",
+        "name": "星网锐捷",
+        "stock_code": "002396.SZ",
+        "industry": "网络设备/企业网",
+        "city_hq": "福州",
+        "employees": 10304.0,
+        "avg_pay_wan": 40.02,
+        "rev_per_head_wan": 185.92,
+        "rd_ratio": 0.4663,
+        "year": "2025",
+        "comparable_for_avg_pay": true,
+        "source_url": "http://static.cninfo.com.cn/finalpage/2026-03-28/1225044636.PDF"
+      },
+      {
+        "company_id": "c12",
+        "name": "顶点软件",
+        "stock_code": "603383.SH",
+        "industry": "证券IT软件",
+        "city_hq": "福州",
+        "employees": 1672.0,
+        "avg_pay_wan": 20.04,
+        "rev_per_head_wan": 34.78,
+        "rd_ratio": 0.3517,
+        "year": "2025",
+        "comparable_for_avg_pay": true,
+        "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-16/1225107714.PDF"
+      }
+    ]
+  },
+  "salary_benchmark": [
+    {
+      "job_family": "算法",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 25.2,
+      "p50": 36.0,
+      "p75": 65.0,
+      "sample_size": 41,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "后端",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 10.3,
+      "p50": 16.2,
+      "p75": 27.0,
+      "sample_size": 30,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "前端",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 13.2,
+      "p50": 15.0,
+      "p75": 18.5,
+      "sample_size": 34,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "测试运维",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 13.5,
+      "p50": 18.4,
+      "p75": 27.1,
+      "sample_size": 80,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "数据",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 14.3,
+      "p50": 22.1,
+      "p75": 35.2,
+      "sample_size": 40,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "产品运营",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 20.4,
+      "p50": 25.0,
+      "p75": 40.5,
+      "sample_size": 38,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    },
+    {
+      "job_family": "设计",
+      "city": "福州",
+      "level": "ALL",
+      "p25": 9.6,
+      "p50": 13.8,
+      "p75": 31.2,
+      "sample_size": 31,
+      "fallback_level": 1,
+      "updated_at": "2026-11-26T09:59:22+08:00",
+      "basis": "平台实采样本（R2 主表 v3）",
+      "scope": "L1_city_family",
+      "matched": true
+    }
+  ],
+  "industry_wage_trend": {
+    "industry": "信息传输、软件和信息技术服务业",
+    "region": "福建省",
+    "trend": {
+      "城镇非私营单位": [
+        {
+          "year": "2023",
+          "avg_wage_yuan": 165488.0,
+          "growth": 0.0744
+        },
+        {
+          "year": "2024",
+          "avg_wage_yuan": 167438.0,
+          "growth": 0.0118
+        }
+      ],
+      "城镇私营单位": [
+        {
+          "year": "2023",
+          "avg_wage_yuan": 111298.0,
+          "growth": 0.159
+        },
+        {
+          "year": "2024",
+          "avg_wage_yuan": 103295.0,
+          "growth": -0.0719
+        }
+      ]
+    }
+  }
+}

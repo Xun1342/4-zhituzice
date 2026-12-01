@@ -1,0 +1,6 @@
+﻿方法,AUC均值,AUC标准差,PR_AUC均值,前25%召回,单次训练耗时ms,可解释性,Top5特征
+逻辑回归,0.8243,0.0231,0.589,0.6416,16.4,系数方向明确，最强,JobRole_Research Director(1.197)；JobRole_Sales Representative(0.9854)；BusinessTravel_Non-Travel(0.9511)；OverTime_No(0.9308)；OverTime_Yes(0.7973)
+随机森林,0.8103,0.0285,0.5647,0.6757,315.6,特征重要性，较强,MonthlyIncome(0.0753)；Age(0.0559)；OverTime_Yes(0.0555)；TotalWorkingYears(0.0498)；OverTime_No(0.048)
+XGBoost,0.8158,0.0139,0.5755,0.6711,92.7,特征重要性，较强,OverTime_Yes(0.0687)；JobLevel(0.0676)；OverTime_No(0.0605)；JobRole_Sales Executive(0.0462)；StockOptionLevel(0.0395)
+HistGradientBoosting,0.7958,0.024,0.5616,0.6376,473.7,特征重要性，较弱（无逐样本解释）,
+MLP,0.7967,0.0321,0.582,0.6121,145.1,黑箱，无可读特征重要性，最弱,

@@ -1,0 +1,533 @@
+﻿标准词,别名
+Java,JAVA
+Java,java
+Java,J2EE
+Java,Java EE
+Java,Java后端
+Python,python
+Python,Py
+Python,Python3
+Python,py开发
+Golang,Go
+Golang,go
+Golang,Golang
+Golang,Go语言
+Golang,golang
+C++,cpp
+C++,CPlusPlus
+C++,C plus plus
+C++,C++开发
+Spring Boot,SpringBoot
+Spring Boot,Springboot
+Spring Boot,Spring Boot框架
+Spring Boot,SB
+Spring Cloud,SpringCloud
+Spring Cloud,SpringCloud微服务
+Spring Cloud,SC
+MySQL,mysql
+MySQL,MySql
+MySQL,Mysql
+MySQL,关系型数据库MySQL
+Redis,redis
+Redis,缓存Redis
+Redis,Redis缓存
+Kafka,kafka
+Kafka,消息队列Kafka
+Kafka,Kafka消息中间件
+RabbitMQ,rabbitmq
+RabbitMQ,消息队列RabbitMQ
+RabbitMQ,Rabbit MQ
+微服务,Microservice
+微服务,Micro Service
+微服务,微服务架构
+微服务,微服务开发
+分布式,Distributed
+分布式,分布式系统
+分布式,分布式架构
+分布式,分布式开发
+服务端开发,Server
+服务端开发,服务端
+服务端开发,后端服务
+服务端开发,Server-side
+服务端开发,Server Side
+全栈开发,Full Stack
+全栈开发,Fullstack
+全栈开发,全栈
+全栈开发,全栈工程师
+全栈开发,Full-stack
+RESTful API,REST
+RESTful API,Restful
+RESTful API,REST API
+RESTful API,HTTP接口
+RESTful API,Rest接口
+Go语言,Golang
+Go语言,Go
+Go语言,go语言
+Go语言,GoLang
+C#,CSharp
+C#,csharp
+C#,C Sharp
+C#,ASP.NET
+PHP,php
+PHP,Php
+PHP,PHP开发
+Oracle,oracle
+Oracle,Oracle数据库
+Oracle,OCI
+PostgreSQL,Postgres
+PostgreSQL,postgresql
+PostgreSQL,PG数据库
+PostgreSQL,psql
+JavaScript,JS
+JavaScript,js
+JavaScript,javascript
+JavaScript,Java Script
+TypeScript,TS
+TypeScript,ts
+TypeScript,typescript
+TypeScript,Type Script
+React,ReactJS
+React,React.js
+React,react
+React,React Native
+React,RN
+Vue,Vue.js
+Vue,VueJS
+Vue,vue
+Vue,Vue3
+Vue,Vue2
+Vue,Nuxt
+HTML,HTML5
+HTML,html
+HTML,HyperText Markup Language
+HTML,页面结构
+CSS,CSS3
+CSS,css
+CSS,层叠样式表
+CSS,样式表
+前端开发,Frontend
+前端开发,Front-end
+前端开发,FE
+前端开发,Web前端
+前端开发,前端工程师
+小程序开发,Mini Program
+小程序开发,微信小程序
+小程序开发,小程序
+小程序开发,MiniProgram
+小程序,Mini Program
+小程序,微信小程序
+小程序,MiniProgram
+小程序,小程序开发
+Angular,AngularJS
+Angular,Angular.js
+Angular,ng
+Angular,Angular框架
+jQuery,JQuery
+jQuery,jquery
+jQuery,jq
+jQuery,jQuery库
+小程序前端,Mini Program FE
+小程序前端,微信小程序前端
+小程序前端,小程序界面
+Web开发,Web
+Web开发,Web开发工程师
+Web开发,网页开发
+Web开发,Web前端
+移动端开发,Mobile
+移动端开发,客户端开发
+移动端开发,App开发
+移动端开发,Mobile Development
+H5,H5开发
+H5,HTML5页面
+H5,移动H5
+H5,H5页面
+机器学习,ML
+机器学习,Machine Learning
+机器学习,机器学习算法
+机器学习,machine learning
+深度学习,DL
+深度学习,Deep Learning
+深度学习,DeepLearning
+深度学习,深度神经网络
+自然语言处理,NLP
+自然语言处理,Natural Language Processing
+自然语言处理,文本理解
+自然语言处理,语言模型
+计算机视觉,CV
+计算机视觉,Computer Vision
+计算机视觉,图像识别
+计算机视觉,视觉算法
+推荐系统,Recommendation
+推荐系统,RecSys
+推荐系统,推荐算法
+推荐系统,推荐引擎
+大模型,LLM
+大模型,Large Language Model
+大模型,大语言模型
+大模型,大模型语言模型
+大模型,大模型LLM
+Transformer,transformer
+Transformer,Trm
+Transformer,Transformer架构
+Transformer,注意力机制
+BERT,bert
+BERT,Bidirectional Encoder
+BERT,BERT模型
+BERT,预训练语言模型
+强化学习,RL
+强化学习,Reinforcement Learning
+强化学习,RL算法
+强化学习,强化学习算法
+监督微调,SFT
+监督微调,Supervised Fine-Tuning
+监督微调,微调
+监督微调,模型微调
+监督微调,Fine-tuning
+人类反馈强化学习,RLHF
+人类反馈强化学习,Reinforcement Learning from Human Feedback
+人类反馈强化学习,对齐训练
+PyTorch,pytorch
+PyTorch,Torch
+PyTorch,PyTorch框架
+PyTorch,torch框架
+TensorFlow,TF
+TensorFlow,Tensorflow
+TensorFlow,tf
+TensorFlow,TF框架
+TensorFlow,谷歌深度学习框架
+推荐算法,Recommendation Algorithm
+推荐算法,推荐系统算法
+推荐算法,召回排序
+搜索算法,Search Algorithm
+搜索算法,检索算法
+搜索算法,搜索排序
+搜索算法,搜索引擎算法
+RAG,Retrieval-Augmented Generation
+RAG,检索增强生成
+RAG,检索增强
+RAG,RAG生成
+Agent,智能体
+Agent,Agentic
+Agent,AI Agent
+Agent,代理
+Agent,Agent智能体
+模型后训练,Post-training
+模型后训练,Post training
+模型后训练,后训练
+模型后训练,模型对齐
+多模态,Multimodal
+多模态,Multi-modal
+多模态,多模态模型
+多模态,图文多模态
+大模型推理,LLM Inference
+大模型推理,模型推理
+大模型推理,推理加速
+大模型推理,Inference优化
+SQL,sql
+SQL,结构化查询语言
+SQL,SQL语句
+SQL,数据库查询
+数据仓库,DW
+数据仓库,Data Warehouse
+数据仓库,数仓
+数据仓库,Data Warehouse建模
+ETL,Extract Transform Load
+ETL,数据抽取转换加载
+ETL,数据集成
+ETL,ETL开发
+Hadoop,hadoop
+Hadoop,Hadoop生态
+Hadoop,HDFS
+Hadoop,大数据框架Hadoop
+Spark,spark
+Spark,Apache Spark
+Spark,Spark计算引擎
+Spark,SparkSQL
+Flink,flink
+Flink,Apache Flink
+Flink,实时计算Flink
+Flink,流式计算
+Hive,hive
+Hive,Hive数仓
+Hive,HiveQL
+Hive,数据仓库Hive
+HBase,hbase
+HBase,分布式数据库HBase
+HBase,HBase存储
+ClickHouse,Clickhouse
+ClickHouse,CH
+ClickHouse,列式数据库ClickHouse
+ClickHouse,CK
+数据挖掘,Data Mining
+数据挖掘,DM
+数据挖掘,挖掘算法
+数据挖掘,Data Mining算法
+用户画像,User Profile
+用户画像,User Portrait
+用户画像,画像标签
+用户画像,用户标签体系
+数据分析,Data Analysis
+数据分析,数据分析工程师
+数据分析,BI分析
+数据分析,Data Analyst
+数据开发,Data Development
+数据开发,数仓开发
+数据开发,数据工程
+数据开发,Data Engineer
+大数据,Big Data
+大数据,大数据开发
+大数据,大数据平台
+大数据,BigData
+NoSQL,NoSql
+NoSQL,非关系型数据库
+NoSQL,NoSQL数据库
+向量数据库,Vector Database
+向量数据库,向量检索库
+向量数据库,Embedding存储
+向量数据库,向量库
+数据治理,Data Governance
+数据治理,数据质量管理
+数据治理,数据标准
+数据治理,Metadata管理
+报表开发,Report
+报表开发,BI报表
+报表开发,数据报表
+报表开发,报表工具
+Python数据处理,Pandas
+Python数据处理,NumPy
+Python数据处理,numpy
+Python数据处理,pandas数据分析
+数据建模,Data Modeling
+数据建模,维度建模
+数据建模,数仓建模
+数据建模,数据模型设计
+软件测试,Testing
+软件测试,Test
+软件测试,QA
+软件测试,质量保证
+软件测试,测试工程师
+自动化测试,Automated Testing
+自动化测试,Auto Test
+自动化测试,自动化用例
+自动化测试,UI自动化
+接口测试,API Testing
+接口测试,Interface Test
+接口测试,接口自动化
+接口测试,Postman测试
+性能测试,Performance Testing
+性能测试,压力测试
+性能测试,Load Test
+性能测试,并发测试
+测试开发,SDET
+测试开发,Test Development
+测试开发,测开
+测试开发,测试开发工程师
+单元测试,Unit Test
+单元测试,UT
+单元测试,单元用例
+单元测试,JUnit测试
+回归测试,Regression Test
+回归测试,回归用例
+回归测试,回归验证
+黑盒测试,Black Box
+黑盒测试,黑盒
+黑盒测试,功能测试
+黑盒测试,Black-box Testing
+白盒测试,White Box
+白盒测试,白盒
+白盒测试,代码级测试
+白盒测试,White-box Testing
+测试用例设计,Test Case Design
+测试用例设计,用例设计
+测试用例设计,测试方案
+测试用例设计,Test Case
+持续测试,Continuous Testing
+持续测试,CI测试
+持续测试,流水线测试
+持续测试,DevOps测试
+缺陷管理,Bug Management
+缺陷管理,缺陷跟踪
+缺陷管理,Bug跟踪
+缺陷管理,Issue管理
+移动端测试,Mobile Testing
+移动端测试,App测试
+移动端测试,兼容性测试
+移动端测试,手机端测试
+安全测试,Security Testing
+安全测试,渗透测试
+安全测试,漏洞测试
+安全测试,Security Test
+测试框架,Test Framework
+测试框架,自动化框架
+测试框架,Pytest
+测试框架,JUnit框架
+Linux,linux
+Linux,GNU/Linux
+Linux,Linux系统
+Linux,Linux运维
+Docker,docker
+Docker,容器Docker
+Docker,Docker容器
+Docker,Docker镜像
+Kubernetes,K8s
+Kubernetes,k8s
+Kubernetes,K8S
+Kubernetes,容器编排K8s
+Kubernetes,Kube
+DevOps,devops
+DevOps,开发运维一体化
+DevOps,DevOps实践
+DevOps,研发运维
+CI/CD,CICD
+CI/CD,持续集成持续部署
+CI/CD,CI CD
+CI/CD,流水线CI/CD
+运维开发,Ops Development
+运维开发,SRE开发
+运维开发,运维工具开发
+运维开发,DevOps开发
+SRE,Site Reliability Engineering
+SRE,站点可靠性工程
+SRE,稳定性工程师
+云原生,Cloud Native
+云原生,CloudNative
+云原生,云原生架构
+云原生,云原生技术
+基础设施,Infrastructure
+基础设施,Infra
+基础设施,基础架构
+基础设施,IT基础设施
+监控告警,Monitoring
+监控告警,监控系统
+监控告警,Alert
+监控告警,可观测性监控
+部署发布,Deployment
+部署发布,发布部署
+部署发布,上线发布
+部署发布,Deploy
+Nginx,nginx
+Nginx,反向代理Nginx
+Nginx,Web服务器Nginx
+Nginx,网关Nginx
+Git,git
+Git,版本控制Git
+Git,GitLab
+Git,代码版本管理
+Shell脚本,Shell
+Shell脚本,Bash
+Shell脚本,bash脚本
+Shell脚本,Shell编程
+服务器运维,Server Ops
+服务器运维,主机运维
+服务器运维,系统运维
+服务器运维,运维工程师
+容器化,Containerization
+容器化,容器技术
+容器化,容器部署
+容器化,Container
+产品经理,PM
+产品经理,Product Manager
+产品经理,产品策划
+产品经理,产品负责人
+需求分析,Requirement Analysis
+需求分析,需求梳理
+需求分析,需求调研
+需求分析,Requirements
+产品策划,Product Planning
+产品策划,策划
+产品策划,产品规划
+产品策划,Product Planner
+原型设计,Prototype
+原型设计,Axure原型
+原型设计,PRD原型
+原型设计,线框图
+PRD撰写,PRD
+PRD撰写,Product Requirement Document
+PRD撰写,产品需求文档
+PRD撰写,需求文档
+数据分析产品,Product Data
+数据分析产品,数据产品经理
+数据分析产品,Data PM
+用户研究,User Research
+用户研究,用研
+用户研究,用户调研
+用户研究,UR
+竞品分析,Competitive Analysis
+竞品分析,竞品调研
+竞品分析,竞品对比
+竞品分析,Benchmark分析
+项目管理,Project Management
+项目管理,PMO
+项目管理,进度管理
+项目管理,Project Manager
+产品运营,Product Operation
+产品运营,运营策划
+产品运营,用户运营
+产品运营,Operation
+路线图规划,Roadmap
+路线图规划,产品路线图
+路线图规划,版本规划
+路线图规划,产品规划图
+需求优先级,Priority
+需求优先级,需求排序
+需求优先级,P0/P1需求
+需求优先级,优先级管理
+UI设计,UI
+UI设计,User Interface
+UI设计,界面设计
+UI设计,UI视觉设计
+交互设计,IXD
+交互设计,Interaction Design
+交互设计,UE设计
+交互设计,交互设计师
+视觉设计,Visual Design
+视觉设计,视觉传达
+视觉设计,平面设计
+视觉设计,Visual
+Figma,figma
+Figma,Figma设计工具
+Figma,在线设计Figma
+Photoshop,PS
+Photoshop,ps
+Photoshop,Adobe Photoshop
+Photoshop,图像处理PS
+插画设计,Illustration
+插画设计,原画
+插画设计,插画师
+插画设计,Illustrator
+UE5,Unreal Engine 5
+UE5,UE5引擎
+UE5,虚幻5
+UE5,Unreal5
+Unity,unity
+Unity,Unity3D
+Unity,Unity引擎
+Unity,U3D
+Maya,maya
+Maya,Autodesk Maya
+Maya,3D建模Maya
+Maya,Maya建模
+3D设计,3D Design
+3D设计,三维设计
+3D设计,3D建模
+3D设计,3D Artist
+动效设计,Motion Design
+动效设计,动效
+动效设计,交互动效
+动效设计,Animation设计
+用户体验设计,UX
+用户体验设计,User Experience
+用户体验设计,体验设计
+用户体验设计,UED
+图标设计,Icon Design
+图标设计,图标
+图标设计,Icon
+图标设计,界面图标
+设计规范,Design System
+设计规范,设计规范
+设计规范,组件库规范
+设计规范,Design Guideline
+原型图,Wireframe
+原型图,低保真原型
+原型图,线框稿
+原型图,Mockup

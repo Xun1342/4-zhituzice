@@ -1,0 +1,50 @@
+{
+ "rows": 5994,
+ "unique_by_md5": 5994,
+ "dup_rows": 0,
+ "salary_filled": 5633,
+ "salary_fill_rate": 0.9398,
+ "sample_n": 30,
+ "sample_out_of_range": 0,
+ "outliers": [],
+ "city_with_shi": 0,
+ "city_count": 26,
+ "empty": {
+  "job_id": 0,
+  "source": 0,
+  "company": 0,
+  "job_title": 0,
+  "job_family": 0,
+  "city": 0,
+  "salary_min": 361,
+  "salary_max": 361,
+  "salary_months": 361,
+  "salary_raw": 0,
+  "salary_year": 361,
+  "work_year": 5994,
+  "education": 875,
+  "skills": 5156,
+  "jd_text": 3,
+  "company_size": 5991,
+  "publish_time": 5206,
+  "url": 0,
+  "crawl_time": 0
+ },
+ "by_source": {
+  "sz": 5206,
+  "nowcoder": 788
+ },
+ "by_family": {
+  "其他": 4966,
+  "后端": 328,
+  "算法": 201,
+  "运维": 117,
+  "测试": 111,
+  "产品": 110,
+  "数据": 89,
+  "前端": 72
+ },
+ "salary_median_wan": 9.3,
+ "salary_p25_wan": 7.2,
+ "salary_p75_wan": 15.0
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "job_family": "ALL",
+  "city": "REGION:福建",
+  "level": "ALL",
+  "p25": 11.7,
+  "p50": 17.6,
+  "p75": 28.1,
+  "sample_size": null,
+  "fallback_level": 3,
+  "updated_at": "2026-11-24T17:13:48+08:00",
+  "basis": "福建省统计局 2025 年 IT 行业城镇非私营单位年平均工资（全族口径）",
+  "method": "水平取省平均值，分位形状取人社部同行业分位",
+  "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm"
+ },
+ {
+  "job_family": "后端开发",
+  "city": "NATIONAL",
+  "level": "ALL",
+  "p25": 15.9,
+  "p50": 23.9,
+  "p75": 38.1,
+  "sample_size": null,
+  "fallback_level": 4,
+  "updated_at": "2026-11-24T17:13:48+08:00",
+  "basis": "国家统计局 2024 年全国城镇非私营单位 IT 行业年平均工资；分位形状取人社部同行业分位",
+  "source_url": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+ },
+ {
+  "job_family": "前端开发",
+  "city": "NATIONAL",
+  "level": "ALL",
+  "p25": 15.9,
+  "p50": 23.9,
+  "p75": 38.1,
+  "sample_size": null,
+  "fallback_level": 4,
+  "updated_at": "2026-11-24T17:13:48+08:00",
+  "basis": "国家统计局 2024 年全国城镇非私营单位 IT 行业年平均工资；分位形状取人社部同行业分位",
+  "source_url": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+ },
+ {
+  "job_family": "算法工程师",
+  "city": "NATIONAL",
+  "level": "ALL",
+  "p25": 15.9,
+  "p50": 23.9,
+  "p75": 38.1,
+  "sample_size": null,
+  "fallback_level": 4,
+  "updated_at": "2026-11-24T17:13:48+08:00",
+  "basis": "国家统计局 2024 年全国城镇非私营单位 IT 行业年平均工资；分位形状取人社部同行业分位",
+  "source_url": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+ },
+ {
+  "job_family": "软件测试",
+  "city": "NATIONAL",
+  "level": "ALL",
+  "p25": 15.9,
+  "p50": 23.9,
+  "p75": 38.1,
+  "sample_size": null,
+  "fallback_level": 4,
+  "updated_at": "2026-11-24T17:13:48+08:00",
+  "basis": "国家统计局 2024 年全国城镇非私营单位 IT 行业年平均工资；分位形状取人社部同行业分位",
+  "source_url": "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html"
+ }
+]

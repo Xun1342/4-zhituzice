@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-11-26T10:14:18+08:00",
+  "owner": "韩尔洋 102402154（R3 数据工程与融合）",
+  "as_of_date": "2026-11-26",
+  "thresholds": {
+    "field_completeness_core": 0.85,
+    "city_complete_rate": 0.95,
+    "salary_parse_rate": 0.8,
+    "duplicate_rate": 0.25,
+    "outlier_rule": "年包 >300 万 或 <3 万（万元/年）须逐条核对"
+  },
+  "r2_platform": {
+    "source_file": "C:\\Users\\32479\\Desktop\\职途智策_交接_韩尔洋_20261124_v2\\职途智策_交接_韩尔洋_20261124_v2\\01_数据\\R2_福州采集\\r2_jobs_merged_v3.csv",
+    "rows": 8335,
+    "source_distribution": {
+      "nowcoder_school": 788,
+      "sz_opendata": 5206,
+      "zhilian_tianchi": 1788,
+      "liepin_fuzhou": 553
+    },
+    "family_distribution": {
+      "后端": 459,
+      "测试运维": 835,
+      "产品运营": 530,
+      "数据": 469,
+      "算法": 300,
+      "前端": 475,
+      "其他": 4966,
+      "设计": 301
+    },
+    "field_completeness": {
+      "core_fields": {
+        "job_id": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "source": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "company": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "job_title": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "job_family": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "city": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        },
+        "salary_raw": {
+          "non_empty": 8333,
+          "total": 8335,
+          "rate": 0.9998
+        },
+        "salary_year": {
+          "non_empty": 7969,
+          "total": 8335,
+          "rate": 0.9561
+        },
+        "crawl_time": {
+          "non_empty": 8335,
+          "total": 8335,
+          "rate": 1.0
+        }
+      },
+      "core_min_rate": 0.9561,
+      "core_avg_rate": 0.9951,
+      "auxiliary_fields": {
+        "salary_min": {
+          "non_empty": 7969,
+          "total": 8335,
+          "rate": 0.9561
+        },
+        "salary_max": {
+          "non_empty": 7969,
+          "total": 8335,
+          "rate": 0.9561
+        },
+        "salary_months": {
+          "non_empty": 7969,
+          "total": 8335,
+          "rate": 0.9561
+        },
+        "work_year": {
+          "non_empty": 2270,
+          "total": 8335,
+          "rate": 0.2723
+        },
+        "education": {
+          "non_empty": 7246,
+          "total": 8335,
+          "rate": 0.8693
+        },
+        "skills": {
+          "non_empty": 3369,
+          "total": 8335,
+          "rate": 0.4042
+        },
+        "jd_text": {
+          "non_empty": 7779,
+          "total": 8335,
+          "rate": 0.9333
+        },
+        "company_size": {
+          "non_empty": 125,
+          "total": 8335,
+          "rate": 0.015
+        },
+        "publish_time": {
+          "non_empty": 2576,
+          "total": 8335,
+          "rate": 0.3091
+        },
+        "url": {
+          "non_empty": 6547,
+          "total": 8335,
+          "rate": 0.7855
+        }
+      },
+      "note": "核心字段为标识/定位/薪资/凭证；work_year、skills、company_size、publish_time 属契约允许大面积空的辅助字段，不并入核心完整率判定。"
+    },
+    "city": {
+      "empty": 0,
+      "has_shi_suffix": 0,
+      "complete_rate": 1.0
+    },
+    "salary": {
+      "has_raw": 8333,
+      "parsed": 7969,
+      "parse_rate_all": 0.9561,
+      "parse_rate_on_raw": 0.9563,
+      "unparsed": 366
+    },
+    "duplicate": {
+      "dup_rows": 9,
+      "dup_rate": 0.0011,
+      "dedup_key": "company|job_title|city|salary_raw"
+    },
+    "outliers": {
+      "over_300": 0,
+      "under_3": 2,
+      "items": [
+        {
+          "job_id": "90fa5ec09685700962384bf0a2098205",
+          "source": "zhilian_tianchi",
+          "job_title": "平面设计实习生",
+          "city": "长沙",
+          "salary_raw": "1000-2000元/月",
+          "salary_year": 1.8,
+          "kind": "under_3",
+          "verdict": "实习生日薪/低薪岗，低于 3 万/年下限；标记 low_intern，不参与正式分位"
+        },
+        {
+          "job_id": "lp_41732109",
+          "source": "liepin_fuzhou",
+          "job_title": "软件测试实习生",
+          "city": "福州",
+          "salary_raw": "1-3k",
+          "salary_year": 2.4,
+          "kind": "under_3",
+          "verdict": "实习生日薪/低薪岗，低于 3 万/年下限；标记 low_intern，不参与正式分位"
+        }
+      ]
+    }
+  },
+  "r1_official": {
+    "source_file": "C:\\Users\\32479\\Desktop\\职途智策_交接_韩尔洋_20261124_v2\\职途智策_交接_韩尔洋_20261124_v2\\01_数据\\R1_官网扩充\\official_jobs_merged_v2.csv",
+    "rows": 3280,
+    "city_empty": 0,
+    "family_distribution": {
+      "后端": 256,
+      "测试运维": 135,
+      "算法": 202,
+      "产品运营": 1050,
+      "其他": 868,
+      "前端": 201,
+      "数据": 68,
+      "设计": 500
+    },
+    "salary_fields_empty_by_design": true,
+    "note": "官网不披露薪资，salary_* 五列全空是契约设计，不计入薪资可解析率；文本完整性以 jd_text/skills 衡量。"
+  },
+  "r3_tables": {
+    "companies.csv": 12,
+    "industry_wage.csv": 120
+  },
+  "verdict": {
+    "字段完整率(核心)": {
+      "value": 0.9951,
+      "threshold": 0.85,
+      "pass": true
+    },
+    "城市完整率": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "pass": true
+    },
+    "薪资可解析率": {
+      "value": 0.9561,
+      "threshold": 0.8,
+      "pass": true
+    },
+    "重复率": {
+      "value": 0.0011,
+      "threshold": 0.25,
+      "pass": true
+    },
+    "异常值": {
+      "over_300": 0,
+      "under_3": 2,
+      "checked": true,
+      "pass": true,
+      "note": "2 条低于下限均为实习岗，已逐条核对并标记，不参与分位。"
+    }
+  },
+  "caveats": [
+    "深圳 sz_opendata 批无发布时间，按数据集更新日推定为 2025，是最大口径风险。",
+    "辅助字段 work_year/skills/company_size/publish_time 缺失率较高，下游按空值类别处理，不得补 0。",
+    "智联 zhilian_tianchi 为 2017–2019 历史样本，仅作历史对照，不与 2025 当期样本混算当期分位。"
+  ]
+}

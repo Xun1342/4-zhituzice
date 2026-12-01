@@ -1,0 +1,234 @@
+{
+  "items": [
+    {
+      "name": "profiles 真实画像",
+      "path": "data\\real\\profiles.json",
+      "exists": true,
+      "rows": 251,
+      "fields": [
+        "basis",
+        "city",
+        "era",
+        "fallback_level",
+        "job_family",
+        "level",
+        "method",
+        "mixed_era",
+        "n_eff",
+        "p25",
+        "p50",
+        "p75",
+        "sample_size",
+        "updated_at"
+      ],
+      "pass": true
+    },
+    {
+      "name": "kb 知识库",
+      "path": "data\\real\\kb.jsonl",
+      "exists": true,
+      "rows": 218,
+      "fields": [
+        "added_at",
+        "is_mock",
+        "kb_id",
+        "kind",
+        "origin",
+        "section",
+        "source",
+        "source_locator",
+        "text"
+      ],
+      "pass": true
+    },
+    {
+      "name": "公司对标表",
+      "path": "data\\processed\\companies.csv",
+      "exists": true,
+      "rows": 12,
+      "fields": [
+        "company_id",
+        "name",
+        "stock_code",
+        "industry",
+        "city_hq",
+        "employees",
+        "revenue",
+        "cash_to_employees",
+        "avg_pay",
+        "rev_per_head",
+        "rd_ratio",
+        "year",
+        "source_url"
+      ],
+      "pass": true
+    },
+    {
+      "name": "公司全量(含溯源)",
+      "path": "data\\real\\companies_full.json",
+      "exists": true,
+      "rows": 12,
+      "fields": [
+        "avg_pay",
+        "cash_to_employees",
+        "city_hq",
+        "company_id",
+        "employees",
+        "industry",
+        "name",
+        "provenance",
+        "rd_ratio",
+        "rev_per_head",
+        "revenue",
+        "source_url",
+        "stock_code",
+        "year"
+      ],
+      "pass": true
+    },
+    {
+      "name": "行业工资",
+      "path": "data\\processed\\r3_industry_wage.csv",
+      "exists": true,
+      "rows": 329,
+      "fields": [
+        "year",
+        "region",
+        "unit_type",
+        "industry",
+        "post_category",
+        "avg_wage",
+        "prev_year_wage",
+        "growth_rate_pub",
+        "growth_rate_calc",
+        "gap_to_calc",
+        "check_pass",
+        "source_url"
+      ],
+      "pass": true
+    },
+    {
+      "name": "24 格定档",
+      "path": "data\\processed\\r3_24cells.csv",
+      "exists": true,
+      "rows": 24,
+      "fields": [
+        "city",
+        "job_family",
+        "p25",
+        "p50",
+        "p75",
+        "n",
+        "n_eff",
+        "fallback_level",
+        "fallback_path",
+        "raw_n",
+        "raw_n_eff",
+        "downgrade_reason"
+      ],
+      "pass": true
+    },
+    {
+      "name": "异常清单",
+      "path": "data\\processed\\r3_anomalies.csv",
+      "exists": true,
+      "rows": 3,
+      "fields": [
+        "job_title",
+        "job_family",
+        "city",
+        "salary_year",
+        "company",
+        "source",
+        "url"
+      ],
+      "pass": true
+    },
+    {
+      "name": "OCR 比对",
+      "path": "data\\processed\\r3_stats_ocr_compare.json",
+      "exists": true,
+      "rows": 80,
+      "fields": [
+        "crop_size",
+        "fields",
+        "growth_rate_expected",
+        "growth_rate_recognized",
+        "page",
+        "screenshot",
+        "table_crop",
+        "url",
+        "year"
+      ],
+      "pass": true
+    },
+    {
+      "name": "研发占比",
+      "path": "data\\processed\\r3_rd_ratio.json",
+      "exists": true,
+      "rows": 9,
+      "fields": [
+        "000997",
+        "002230",
+        "002396",
+        "301236",
+        "600588",
+        "600718"
+      ],
+      "pass": true
+    },
+    {
+      "name": "港股 supplement",
+      "path": "data\\processed\\r3_companies_hk_supplement.csv",
+      "exists": true,
+      "rows": 3,
+      "fields": [
+        "company_id",
+        "name",
+        "stock_code",
+        "year",
+        "currency",
+        "revenue_yuan",
+        "employees",
+        "employee_benefits_yuan",
+        "avg_benefits_wan",
+        "rev_per_head_wan",
+        "caliber",
+        "eb_items",
+        "self_check",
+        "pages",
+        "source_url",
+        "verified",
+        "note",
+        "alt_calibers"
+      ],
+      "pass": true
+    },
+    {
+      "name": "上下文包 v2",
+      "path": "data\\processed\\context_package_v2.json",
+      "exists": true,
+      "rows": 4,
+      "fields": [
+        "comparable_companies",
+        "industry_wage_trend",
+        "meta",
+        "salary_benchmark"
+      ],
+      "pass": true
+    },
+    {
+      "name": "质量报告",
+      "path": "data\\processed\\quality_report.json",
+      "exists": true,
+      "rows": 3,
+      "fields": [
+        "contract_it",
+        "contract_it_current",
+        "full_table"
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

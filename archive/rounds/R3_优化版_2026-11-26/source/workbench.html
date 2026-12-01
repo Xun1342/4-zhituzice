@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+{% set active = 'workbench' %}
+{% block title %}推演现场 · 职途智策{% endblock %}
+
+{% block content %}
+<div class="phead">
+  <div class="kicker"><svg class="ic"><use href="#i-wb"/></svg>推演现场</div>
+  <h1>它先给结论，再把账摊开</h1>
+  <p>同一份文档，它算出一条方案、一次让步演练、两个备选的代价。下面每一块都能点回它的出处 —— 没有定位的结论，前端标红。</p>
+</div>
+
+<div class="taskbar">
+  <div>
+    <div class="id">TASK · <span id="taskId">S1</span> · 等推演</div>
+    <div class="tt" id="taskTitle">—</div>
+    <div class="meta">
+      <span><svg class="ic"><use href="#i-tool"/></svg><span id="stepMeta">—</span></span>
+      <span><svg class="ic"><use href="#i-link"/></svg><span id="evMeta">—</span></span>
+      <span><svg class="ic"><use href="#i-clock"/></svg><span id="msMeta">—</span></span>
+      <span style="color:var(--warn)" id="degMeta"></span>
+    </div>
+  </div>
+  <div class="st">
+    <span class="pill low" id="statePill">等待推演</span>
+    <span class="ver" id="verTag">提案 —</span>
+  </div>
+</div>
+
+<div class="actions" style="margin:-6px 0 20px">
+  <button class="btn" id="run"><svg class="ic"><use href="#i-arrow"/></svg>开始推演</button>
+  <button class="btn ghost" id="sample">载入示例场景（S1）</button>
+  <button class="btn ghost" id="export"><svg class="ic"><use href="#i-doc"/></svg>导出建议书</button>
+  <span class="hint" id="status">等待推演</span>
+</div>
+
+<div class="decision" id="hero" hidden>
+  <div class="dhead">
+    <span class="cap">决策提案</span>
+    <span class="vtag" id="dVer">v1</span>
+    <span class="st"><span class="pill" id="compliantPill" style="background:rgba(255,255,255,.16);color:#fff">—</span></span>
+  </div>
+  <h2 id="verdict">—</h2>
+  <div class="ds" id="verdictSub"></div>
+
+  <div class="nums">
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-chart"/></svg>建议报价</div>
+      <div class="v" id="mOffer">—</div>
+      <div class="x" id="mOfferNote">—</div>
+    </div>
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-money"/></svg>总成本</div>
+      <div class="v" id="mTotal">—</div>
+      <div class="x">含招聘开销系数</div>
+    </div>
+    <div class="c">
+      <div class="k"><svg class="ic"><use href="#i-pin"/></svg>结余</div>
+      <div class="v" id="mMargin">—</div>
+      <div class="x" id="mMarginNote">—</div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="cap2"><svg class="ic sm" style="stroke:rgba(255,255,255,.55)"><use href="#i-layers"/></svg>预算去向 · <span id="budgetName">—</span> 万怎么分</div>
+    <div class="segs">
+      <div id="stRecruit"></div><div id="stAdjust"></div><div id="stRetain"></div><div id="stLeft"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#4E93BC"></i>新招</span>
+      <span><i style="background:#C9A05C"></i>常规调薪</span>
+      <span><i style="background:#5DAE97"></i>留人</span>
+      <span><i style="background:rgba(255,255,255,.3)"></i>结余</span>
+    </div>
+  </div>
+
+  <div class="dbridge">
+    <svg class="ic"><use href="#i-arrow"/></svg>
+    <span>下面是它<b>没敢替你拍板</b>的：两个方案的代价对比、预算不足时的取舍顺序，以及每一条结论的出处。</span>
+  </div>
+</div>
+
+<div class="card" id="cmpWrap" hidden>
+  <div class="sec"><span class="bar"></span><b>两个方案，代价摆在一起</b>
+    <span class="tail">同一份文档，只改人数</span></div>
+  <div class="cmp" id="cmpBox"></div>
+</div>
+
+<div id="quality" class="stat" hidden></div>
+<div id="degradeBar"></div>
+
+<div class="card">
+  <div class="sec"><span class="bar"></span><b>方案八块</b><span class="tail">每块都能点回出处</span></div>
+  <div id="blocks"><div class="empty">尚未推演。点上方「开始推演」，或用示例场景快速演示。</div></div>
+</div>
+
+<div class="card">
+  <div class="sec"><span class="bar"></span><b>推理轨迹</b><span class="tail">可溯源的实证，不是日志</span></div>
+  <ol class="steps" id="trace"><li class="empty" style="padding-left:0">暂无轨迹</li></ol>
+</div>
+
+<div class="card">
+  <div class="sec"><span class="bar"></span><b>依据抽屉</b><span class="tail" id="evTail">—</span></div>
+  <ul class="ev-list" id="evidence"><li class="empty">暂无依据</li></ul>
+  <div class="fnline" style="margin-top:14px">点一条结论，这里会高亮它的出处；找不到定位的结论，会在上面标红，不会悄悄混过去。</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const S1 = { employees:118, city:"福州", budget:900000,
+  positions:[{job_family:"后端开发", headcount:3, level:"L2"}],
+  salary_band:{min:150000, max:220000}, turnover_rate:0.085,
+  headcount_by_family:{"后端开发":30}, turnover_by_family:["后端开发"] };
+
+let lastPlan = null, lastAlt = null;
+
+const L = {
+  job_family:"岗位族", headcount:"人数", level:"级别", priority:"优先级", reason:"理由",
+  offer_range:"报价区间", recommend:"建议报价", market_percentile:"市场分位", band_check:"倒挂检查",
+  risk_level:"风险", action:"干预动作", cost:"成本",
+  recruit:"新招成本", retain:"留人成本", adjust:"调薪成本", total:"总成本",
+  budget:"预算", margin:"结余", compliant:"合规", channel_priority:"渠道优先级",
+  time_to_hire:"到岗周期", milestones:"里程碑", tradeoff_order:"取舍顺序",
+  assumptions:"假设", gaps:"数据缺口", not_applicable:"不适用",
+};
+
+function ctx() {
+  const s = sessionStorage.getItem("zz_context");
+  try { return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+
+async function run(context) {
+  const st = EL("#status");
+  st.textContent = "推演中…";
+  EL("#statePill").textContent = "推演中";
+  try {
+    const plan = await api("/api/plan", { method:"POST", body: { context } });
+    lastPlan = plan;
+    renderPlan(plan);
+    EL("#statePill").textContent = "已完成";
+    st.textContent = `完成 · ${plan.steps_used} 步 · ${(plan.trace||[]).length} 次工具调用`;
+    await runAlt(context, plan);
+  } catch (e) {
+    st.textContent = errText(e);
+    // 断网兜底：加载预存的示例结果，保证现场演示不至于白屏
+    try {
+      const demo = await (await fetch("/static/demo_plan.json")).json();
+      lastPlan = demo; renderPlan(demo);
+      EL("#statePill").textContent = "演示模式";
+      st.textContent = "接口不可用，已加载预存示例结果（演示模式）";
+    } catch (e2) { st.textContent = "接口不可用，示例结果也读不到"; }
+  }
+}
+
+/** 备选方案：只改人数，其余不动。用来把省下的钱和推迟的周数摆在一起。 */
+async function runAlt(context, mainPlan) {
+  const pos = (context.positions || []).slice();
+  const n = pos.reduce((s, p) => s + (p.headcount || 0), 0);
+  if (!pos.length || n < 2) { EL("#cmpWrap").hidden = true; return; }
+  const alt = JSON.parse(JSON.stringify(context));
+  alt.positions = [{ job_family: pos[0].job_family, headcount: n - 1, level: pos[0].level || "L2" }];
+  try {
+    const p2 = await api("/api/plan", { method:"POST", body: { context: alt } });
+    lastAlt = p2;
+    renderCmp(mainPlan, p2, n);
+  } catch (e) {
+    EL("#cmpWrap").hidden = true;
+  }
+}
+
+function renderCmp(a, b, n) {
+  const A = a.blocks.budget || {}, B = b.blocks.budget || {};
+  const ea = a.blocks.execution || {}, eb = b.blocks.execution || {};
+  const fam = ((a.blocks.salary_advice || [])[0] || {}).job_family || "后端";
+  const weeks = (ex) => {
+    const t = (ex.time_to_hire || {})[fam];
+    return Array.isArray(t) ? `${t[0]}~${t[1]} 周` : (t || "—");
+  };
+  const pctA = A.budget ? Math.round(A.total / A.budget * 100) : 0;
+  const pctB = B.budget ? Math.round(B.total / B.budget * 100) : 0;
+  const r = (label, val, cls) => `<div class="r ${cls || ""}"><span>${label}</span><b>${val}</b></div>`;
+
+  EL("#cmpBox").innerHTML = `
+    <div class="cmpc rec">
+      <svg class="mini-ring" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#E8EFF5" stroke-width="4"/>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#1E6D9E" stroke-width="4"
+          stroke-dasharray="${pctA} 100" transform="rotate(-90 20 20)"/>
+      </svg>
+      <div class="t">招 ${n} 人 <span class="pill blue">推荐</span></div>
+      <div class="sb">编制达成，代价是缓冲薄</div>
+      <div class="rows">
+        ${r("总成本", wan(A.total))}
+        ${r("结余", wan(A.margin), A.margin < 0 ? "bad" : "good")}
+        ${r("预算占用", pctA + "%")}
+        ${r("到岗周期", weeks(ea))}
+      </div>
+    </div>
+    <div class="cmpc">
+      <svg class="mini-ring" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#E8EFF5" stroke-width="4"/>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#8D9CAB" stroke-width="4"
+          stroke-dasharray="${pctB} 100" transform="rotate(-90 20 20)"/>
+      </svg>
+      <div class="t">只招 ${n - 1} 人</div>
+      <div class="sb">省下的钱，换不回来那一个人</div>
+      <div class="rows">
+        ${r("总成本", wan(B.total))}
+        ${r("结余", wan(B.margin), "good")}
+        ${r("比推荐方案", "省 " + wan((A.total || 0) - (B.total || 0)), "dim")}
+        ${r("到岗周期", weeks(eb), "dim")}
+      </div>
+    </div>`;
+  EL("#cmpWrap").hidden = false;
+}
+
+function renderPlan(plan) {
+  const b = plan.blocks || {}, q = plan.quality || {};
+  const bd = b.budget || {};
+  const sa = (b.salary_advice || [])[0] || {};
+
+  // ---- 决策卡：先给结论 ----
+  EL("#hero").hidden = false;
+  const ratio = bd.budget ? bd.margin / bd.budget : 0;
+  let verdict, sub;
+  if (bd.compliant === false) {
+    verdict = '这个预算<em>我做不到。</em>';
+    sub = `预算 ${wan(bd.budget)}，跑完取舍顺序仍超 ${wan(Math.abs(bd.margin))}。要么加钱，要么把目标降成「先补 1 人顶上」。`;
+    EL("#verTag").textContent = "提案 · 超支";
+  } else if (ratio < 0.1) {
+    verdict = '能招，<em>但缓冲太薄。</em>';
+    sub = `按福州实测分位报价，钱花掉 ${Math.round((1 - ratio) * 100)}%，只剩 ${wan(bd.margin)}。这季度只要走一个人，结余就没了。`;
+    EL("#verTag").textContent = "提案 v1";
+  } else {
+    verdict = '能招，<em>预算还留余地。</em>';
+    sub = `总成本 ${wan(bd.total)}，占预算 ${Math.round(bd.total / (bd.budget || 1) * 100)}%，还剩 ${wan(bd.margin)} 可以应对突发。`;
+    EL("#verTag").textContent = "提案 v1";
+  }
+  EL("#verdict").innerHTML = verdict;
+  EL("#verdictSub").textContent = (b.summary && b.summary.lines || []).slice(0, 2).join(" ") || sub;
+  EL("#dVer").textContent = "v1";
+  EL("#compliantPill").textContent = bd.compliant === false ? "预算超支" : (bd.compliant === true ? "预算合规" : "预算未判定");
+
+  EL("#mOffer").innerHTML = `${wan(sa.recommend).replace(" 万", "")}<small>万/年</small>`;
+  EL("#mOfferNote").textContent = sa.market_percentile || "无分位";
+  EL("#mTotal").innerHTML = `${wan(bd.total).replace(" 万", "")}<small>万</small>`;
+  EL("#mMargin").innerHTML = `${wan(bd.margin).replace(" 万", "")}<small>万</small>`;
+  EL("#mMargin").style.color = ratio > 0.1 ? "#9EE3C4" : (ratio > 0 ? "#F0C98A" : "#F09A92");
+  EL("#mMarginNote").textContent = bd.budget ? `占预算 ${Math.round((bd.margin / bd.budget) * 100)}%` : "—";
+
+  // ---- 堆叠条 ----
+  const bg = bd.budget || (bd.total || 1);
+  EL("#budgetName").textContent = (bg / 10000).toFixed(0);
+  const seg = (id, v, color, label, minPct) => {
+    const el = EL("#" + id), p = Math.max(0, v / bg * 100);
+    el.style.width = p + "%";
+    el.style.background = color;
+    el.textContent = (p >= minPct && label) ? `${label} ${(v / 10000).toFixed(1)}` : "";
+  };
+  seg("stRecruit", bd.recruit || 0, "#4E93BC", "新招", 14);
+  seg("stAdjust", bd.adjust || 0, "#C9A05C", "调薪", 10);
+  seg("stRetain", bd.retain || 0, "#5DAE97", "留人", 10);
+  const left = Math.max(0, (bd.budget || 0) - (bd.total || 0));
+  const sl = EL("#stLeft");
+  sl.style.width = (left / bg * 100) + "%";
+  sl.style.background = "rgba(255,255,255,.2)";
+  sl.textContent = left / bg > 0.1 ? `余 ${(left / 10000).toFixed(1)}` : "";
+
+  // ---- 任务条与质量 ----
+  const pos = (ctx() || {}).positions || [];
+  EL("#taskTitle").textContent = `${(ctx() || {}).city || ""} · 下季度招 ${pos.map(p => p.job_family + " " + p.headcount + " 人").join("、") || "—"}`;
+  EL("#stepMeta").textContent = `${plan.steps_used || 0} 步 · ${(plan.trace || []).length} 次调用`;
+  EL("#evMeta").textContent = `${(b.evidence || []).length} 条依据`;
+  const ms = Number(q.elapsed_ms || (plan.trace || []).reduce((s, t) => s + (t.elapsed_ms || 0), 0));
+  EL("#msMeta").textContent = ms.toFixed(1) + " ms";
+  const deg = plan.degraded || [];
+  EL("#degMeta").textContent = deg.length ? `${deg.length} 项降级` : "";
+
+  EL("#quality").hidden = false;
+  EL("#quality").innerHTML = `
+    <div class="box"><div class="n">${plan.steps_used || 0}/${q.max_steps || 6}</div><div class="l">工具步数</div></div>
+    <div class="box"><div class="n">${q.evidence_count || 0}</div><div class="l">依据条数</div></div>
+    <div class="box"><div class="n">${q.degraded_count || 0}</div><div class="l">降级项</div></div>
+    <div class="box"><div class="n">${bd.compliant === false ? "超支" : (bd.compliant === true ? "合规" : "未判定")}</div><div class="l">预算</div></div>`;
+
+  EL("#degradeBar").innerHTML = deg.length
+    ? `<div class="bar"><strong>以下事项因数据缺失已降级，结论需谨慎引用：</strong><ul>${deg.map(d => `<li>${d}</li>`).join("")}</ul></div>`
+    : "";
+
+  // ---- 八块 ----
+  const sum = (b.summary || {}).lines || [];
+  let html = `<div class="blk"><h4><span class="num">1</span>结论摘要</h4>
+    <div class="quote">${sum.map(s => `<div>${s}</div>`).join("") || "—"}</div></div>`;
+
+  html += `<div class="blk"><h4><span class="num">2</span>招聘组合</h4>`
+    + ptable(b.hiring_plan, ["job_family","headcount","level","priority","reason"])
+    + `</div>`;
+
+  html += `<div class="blk"><h4><span class="num">3</span>薪资建议
+      <button class="btn ghost small" style="margin-left:auto" onclick="askBand()">补薪酬带宽</button></h4>`;
+  (b.salary_advice || []).forEach(s => {
+    const lo = s.offer_range && s.offer_range[0], hi = s.offer_range && s.offer_range[1];
+    const mid = s.recommend;
+    const pct = (lo && hi) ? Math.min(100, Math.round((mid - lo) / (hi - lo) * 100)) : 50;
+    const m = String(s.market_percentile || "").match(/口径\s*L(\d)/);
+    const flv = m ? Number(m[1]) : 4;
+    const risky = flv >= 3 || !(lo && hi);
+    const flag = risky ? `<div class="gap-warn">报价不是本城实测分位得出（${s.market_percentile || "无分位"}），属假设值，签字前请补薪酬带宽或改用实测价。</div>` : "";
+    html += `<div style="margin-bottom:14px" data-fam="${s.job_family}">
+      <div style="margin-bottom:7px"><strong>${s.job_family}</strong> ${tag(s.market_percentile || "", flv >= 3 ? "danger" : (flv === 2 ? "warn" : "ok"))}
+      ${s.band_check ? tag(s.band_check, s.band_check.includes("超") ? "danger" : (s.band_check.includes("无法") ? "warn" : "ok")) : ""}</div>
+      <div class="pct"><span class="val">${wan(lo)} ~ ${wan(hi)}</span>
+        <div class="track"><div class="fill" style="left:0;width:${pct}%"></div>
+        <div class="mk" style="left:${pct}%"></div></div>
+        <span class="val">建议 ${wan(mid)}</span></div>${flag}</div>`;
+  });
+  if (!(b.salary_advice || []).length) html += `<div class="empty">无薪资建议</div>`;
+  html += `</div>`;
+
+  html += `<div class="blk"><h4><span class="num">4</span>留人安排
+      <button class="btn ghost small" style="margin-left:auto" onclick="askHead()">补在岗人数</button></h4>`
+    + ptable(b.retention, ["job_family","risk_level","headcount","action","cost"]) + `</div>`;
+
+  html += `<div class="blk"><h4><span class="num">5</span>预算分配</h4>
+    <div class="kv">
+      <div class="k">新招成本</div><div>${wan(bd.recruit)}</div>
+      <div class="k">留人成本</div><div>${wan(bd.retain)}</div>
+      <div class="k">调薪成本</div><div>${wan(bd.adjust)}</div>
+      <div class="k">总成本</div><div><strong>${wan(bd.total)}</strong></div>
+      <div class="k">预算 / 结余</div><div>${wan(bd.budget)} / <span style="color:${bd.margin < 0 ? 'var(--danger)' : 'var(--ok)'}">${wan(bd.margin)}</span></div>
+      <div class="k">是否合规</div><div>${bd.compliant === null ? tag("不可判定","warn") : (bd.compliant ? tag("合规","ok") : tag("超支","danger"))}</div>
+      <div class="k">替换成本代理</div><div>${wan(bd.replace_proxy)} <span class="hint">（按总成本×25%，非净收益）</span></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">${bd.note || ""}</p></div>`;
+
+  const ex = b.execution || {};
+  html += `<div class="blk"><h4><span class="num">6</span>执行路径</h4>
+    <div class="kv">
+      <div class="k">渠道优先级</div><div>${(ex.channel_priority || []).join(" → ") || "—"}</div>
+      <div class="k">到岗周期</div><div>${Object.entries(ex.time_to_hire || {}).map(([f, w]) => `${f} ${w[0]}~${w[1]} 周`).join("；") || "—"}</div>
+      <div class="k">里程碑</div><div>${(ex.milestones || []).join("；") || "—"}</div>
+    </div>
+    ${(ex.tradeoff_order || []).length ? `<h3 style="margin:14px 0 8px">预算不足时的取舍顺序</h3>
+      <div class="nodeps">${(ex.tradeoff_order || []).map((t, i) =>
+        `${i ? '<span class="arw">→</span>' : ''}<span class="nodep"><b>${t.action}</b>${t.effect}</span>`).join("")}</div>` : ""}</div>`;
+
+  html += `<div class="blk"><h4><span class="num">7</span>依据链</h4>
+    <ul class="ev-list">${(b.evidence || []).map(e => `<li><span class="claim">${e.claim}</span>
+      <span class="loc"><span class="src">${e.source_type}</span> · ${e.loc}${e.url ? ` · <a href="${e.url}" target="_blank" rel="noopener" style="color:#0a58ca">原文</a>` : ""}</span></li>`).join("") || "<li class='empty'>无</li>"}</ul></div>`;
+
+  const rk = b.risks || {};
+  const exp = rk.exposure;
+  const expRow = exp ? `<div class="k">风险敞口</div><div>预计年流失 <b>${exp.expected_leavers_total}</b> 人
+    （企业口径 ${(exp.annual_rate * 100).toFixed(1)}%，IBM 基准 ${((exp.ibm_base_rate || 0) * 100).toFixed(2)}%，b=${exp.b}）
+    ${(exp.by_family || []).filter(x => x.expected_leavers).slice(0, 3).map(x => `${x.job_family} ${x.expected_leavers} 人`).join(" · ")}</div>` : "";
+  html += `<div class="blk"><h4><span class="num">8</span>风险与假设</h4>
+    <div class="kv">
+      ${expRow}
+      <div class="k">替代值清单</div><div><ul style="margin:0;padding-left:16px">${(rk.assumptions || []).map(x => `<li>${x}</li>`).join("") || "<li>—</li>"}</ul></div>
+      <div class="k">数据缺口</div><div>${(rk.gaps || []).join("；") || "无"}</div>
+      <div class="k">不适用情形</div><div><ul style="margin:0;padding-left:16px">${(rk.not_applicable || []).map(x => `<li>${x}</li>`).join("") || "<li>—</li>"}</ul></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">${rk.disclaimer || ""}${exp ? " " + (exp.note || "") : ""}</p></div>`;
+
+  EL("#blocks").innerHTML = html;
+
+  // ---- 轨迹 ----
+  const tr = plan.trace || [];
+  EL("#trace").innerHTML = tr.length ? tr.map(t => `
+    <li><span class="tool">${t.tool}</span> ${t.ok ? tag("成功","ok") : tag("降级","warn")}
+      <span class="cost">${t.elapsed_ms} ms</span>
+      <span class="sum">${t.summary}</span></li>`).join("")
+    : `<li class="empty" style="padding-left:0">本次未调用工具</li>`;
+
+  // ---- 依据抽屉 ----
+  const ev = b.evidence || [];
+  EL("#evTail").textContent = `${ev.length} 条 · 每条带定位`;
+  EL("#evidence").innerHTML = ev.length ? ev.map((e, i) => `
+    <li data-ev="${i}" onclick="this.classList.toggle('on')">
+      <span class="claim">${e.claim}</span>
+      <span class="loc"><span class="src">${e.source_type || "来源"}</span> · ${e.loc || "未给定位"}${e.url ? ` · <a href="${e.url}" target="_blank" rel="noopener" style="color:#0a58ca">原文</a>` : ""}</span></li>`).join("")
+    : `<li class="empty">本次没有可引用的依据，结论应视为占位</li>`;
+
+  ELS("#blocks [data-fam]").forEach(el => {
+    el.style.cursor = "pointer";
+    el.title = "点此定位依据";
+    el.onclick = () => jumpEv(el.dataset.fam);
+  });
+}
+
+function jumpEv(fam) {
+  const items = ELS("#evidence li[data-ev]");
+  let hit = 0;
+  items.forEach(li => {
+    const on = fam && li.textContent.includes(fam);
+    li.classList.toggle("on", !!on);
+    if (on && !hit) { li.scrollIntoView({ block: "center", behavior: "smooth" }); hit++; }
+  });
+  if (!hit) EL("#status").textContent = `依据抽屉里没有「${fam}」的出处`;
+}
+
+function askBand() {
+  const v = prompt("请输入现有薪酬带宽（万元/年，格式：15~22）");
+  if (!v) return;
+  const m = v.match(/(\d+(?:\.\d+)?)\s*[~-]\s*(\d+(?:\.\d+)?)/);
+  if (!m) { EL("#status").textContent = "格式不对，应写成 15~22"; return; }
+  const c = ctx() || S1;
+  c.salary_band = { min: parseFloat(m[1]) * 10000, max: parseFloat(m[2]) * 10000 };
+  sessionStorage.setItem("zz_context", JSON.stringify(c));
+  run(c);
+}
+
+function ptable(rows, cols) {
+  if (!rows || !rows.length) return `<div class="empty">无</div>`;
+  return `<table><thead><tr>${cols.map(c => `<th>${L[c] || c}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td>${r[c] ?? "—"}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+function askHead() {
+  const n = prompt("请输入各岗位族在岗人数，格式：后端开发=30,前端开发=12\n（留人金额需要它才能算，缺了只给动作不给钱）");
+  if (!n) return;
+  const c = ctx() || S1;
+  const hbf = {};
+  n.split(/[,，]/).forEach(p => { const [k, v] = p.split("="); if (k && v) hbf[k.trim()] = parseInt(v); });
+  c.headcount_by_family = hbf;
+  sessionStorage.setItem("zz_context", JSON.stringify(c));
+  run(c);
+}
+
+EL("#run").onclick = () => {
+  const c = ctx();
+  if (!c) { EL("#status").textContent = "没有上下文，先载入示例或回到上传页"; return; }
+  run(c);
+};
+EL("#sample").onclick = () => { sessionStorage.setItem("zz_context", JSON.stringify(S1)); run(S1); };
+EL("#export").onclick = async () => {
+  if (!lastPlan) { EL("#status").textContent = "先推演再导出"; return; }
+  try {
+    const r = await api("/api/export", { method:"POST", body: { blocks: lastPlan.blocks, render: true }});
+    EL("#status").textContent = `建议书已生成：${r.filename}（打开后按 Ctrl+A、F9 更新目录）`;
+    window.open(r.download_url, "_blank");
+  } catch (e) { EL("#status").textContent = errText(e); }
+};
+
+const c0 = ctx();
+if (c0) run(c0);
+</script>
+{% endblock %}

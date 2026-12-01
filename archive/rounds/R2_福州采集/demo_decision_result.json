@@ -1,0 +1,32 @@
+{
+ "scenario": {
+  "city": "福州",
+  "family": "后端",
+  "need": [
+   [
+    "中级(3-5年)",
+    2
+   ],
+   [
+    "应届/1年内",
+    1
+   ]
+  ],
+  "budget": 90
+ },
+ "nation": 32.400000000000006,
+ "time_weighted": 54.599999999999994,
+ "fuzhou_measured": 40.53,
+ "detail": {
+  "family_p50": {
+   "n": 30,
+   "p25": 10.35,
+   "p50": 16.2,
+   "p75": 27.0,
+   "scope": "fuzhou_it",
+   "note": "同城+同族+IT行业，达标"
+  },
+  "mid_direct": 15.0,
+  "junior_derived": 10.53
+ }
+}

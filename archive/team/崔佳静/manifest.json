@@ -1,0 +1,113 @@
+{
+  "module": "R1 官网岗位文本采集",
+  "generated_at": "2026-11-24T10:56:56+08:00",
+  "total_records": 200,
+  "fields": [
+    "job_id",
+    "company",
+    "job_title",
+    "job_family",
+    "city",
+    "duty",
+    "requirement",
+    "skills",
+    "publish_time",
+    "url",
+    "crawl_time",
+    "raw_hash"
+  ],
+  "by_company": {
+    "腾讯": 200
+  },
+  "by_city": {
+    "深圳": 116,
+    "广州": 28,
+    "上海": 11,
+    "成都": 6,
+    "北京": 29,
+    "杭州": 2,
+    "武汉": 2,
+    "重庆": 3,
+    "西安": 2,
+    "南京": 1
+  },
+  "by_family": {
+    "产品": 19,
+    "UI": 12,
+    "算法": 52,
+    "(未归类)": 3,
+    "后端": 61,
+    "前端": 2,
+    "数据": 29,
+    "测试": 21,
+    "运维": 1
+  },
+  "empty_field_rate": 0.1329,
+  "empty_field_count": 319,
+  "field_empty_detail": {
+    "job_id": 0,
+    "company": 0,
+    "job_title": 0,
+    "job_family": 3,
+    "city": 0,
+    "duty": 0,
+    "requirement": 199,
+    "skills": 117,
+    "publish_time": 0,
+    "url": 0,
+    "crawl_time": 0,
+    "raw_hash": 0
+  },
+  "note": {
+    "requirement_field": "腾讯详情接口路径未公开，列表条目职责与要求混排在 Responsibility；requirement 段取空，已在职责 duty 段保留完整正文，未编造任职要求。",
+    "city_note": "岗位城市以岗位实际办公地为准，不带“市”后缀；样本以深圳等总部/主要办公城市为主，未强行凑六个城市。",
+    "data_source": "仅接入 R1-1 探测通过的腾讯 careers 公开 JSON 接口；其余 11 家探测结论见 docs/R1-1_入口探测表.csv。"
+  },
+  "failed_entries": [],
+  "dropped_companies": [
+    {
+      "company": "用友",
+      "reason": "career.yonyou.com 为 JS 渲染，未探测到公开列表接口，未登录"
+    },
+    {
+      "company": "金蝶",
+      "reason": "Moka 托管页，公开 API 返回 401 Need Login；按约束不绕过登录"
+    },
+    {
+      "company": "科大讯飞",
+      "reason": "主页为 JS 骨架，未定位到公开招聘列表接口，待渲染环境复核"
+    },
+    {
+      "company": "东软",
+      "reason": "careers 静态页仅有栏目导航，无岗位列表与正文链接"
+    },
+    {
+      "company": "中科软",
+      "reason": "站点请求超时不可达"
+    },
+    {
+      "company": "软通动力",
+      "reason": "career.isoftstone.com 为 JS 渲染，未探测到公开列表接口"
+    },
+    {
+      "company": "泛微",
+      "reason": "主页未含岗位列表，招聘路径返回 404"
+    },
+    {
+      "company": "网龙",
+      "reason": "主页未含岗位列表，招聘路径返回 404"
+    },
+    {
+      "company": "新大陆",
+      "reason": "SSL 证书异常 / 502，不绕过证书校验"
+    },
+    {
+      "company": "星网锐捷",
+      "reason": "主页未含岗位列表，/careers/ 返回 404"
+    },
+    {
+      "company": "顶点软件",
+      "reason": "旺才 Hotjob 托管页 JS 渲染，公开列表接口 404，未登录"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "url": "http://career.yonyou.com/",
+    "status": 200,
+    "final_url": "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/index.html",
+    "ctype": "text/html; charset=utf-8",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=145; scripts=3",
+    "company": "用友"
+  },
+  {
+    "url": "https://app.mokahr.com/campus-recruitment/kingdeehr/166565?locale=zh-CN",
+    "status": 200,
+    "final_url": "https://app.mokahr.com/campus-recruitment/kingdeehr/166565?locale=zh-CN",
+    "ctype": "text/html; charset=utf-8",
+    "type": "needs_render",
+    "has_job": true,
+    "json_keys": [],
+    "note": "html_len=34; scripts=13",
+    "company": "金蝶"
+  },
+  {
+    "url": "https://www.neusoft.com/careers/",
+    "status": 200,
+    "final_url": "https://www.neusoft.com/careers/",
+    "ctype": "text/html; charset=UTF-8",
+    "type": "static_html",
+    "has_job": true,
+    "json_keys": [],
+    "note": "html_len=11419; scripts=14",
+    "company": "东软"
+  },
+  {
+    "url": "https://career.isoftstone.com/",
+    "status": 200,
+    "final_url": "https://career.isoftstone.com/",
+    "ctype": "text/html",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=5669; scripts=10",
+    "company": "软通动力"
+  },
+  {
+    "url": "https://www.isoftstone.com/zh-cn/htmls/campusRecruitment/index.html",
+    "status": 200,
+    "final_url": "https://www.isoftstone.com/zh-cn/htmls/campusRecruitment/index.html",
+    "ctype": "text/html",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=29844; scripts=35",
+    "company": "软通动力"
+  },
+  {
+    "url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html",
+    "status": 200,
+    "final_url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html",
+    "ctype": "text/html; charset=utf-8",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=145; scripts=3",
+    "company": "顶点软件"
+  },
+  {
+    "url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/school.html",
+    "status": 200,
+    "final_url": "https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/school.html",
+    "ctype": "text/html; charset=utf-8",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=145; scripts=3",
+    "company": "顶点软件"
+  },
+  {
+    "url": "https://careers.tencent.com/search.html",
+    "status": 200,
+    "final_url": "https://careers.tencent.com/search.html",
+    "ctype": "text/html; charset=utf-8",
+    "type": "needs_render",
+    "has_job": true,
+    "json_keys": [],
+    "note": "html_len=9; scripts=13",
+    "company": "腾讯"
+  },
+  {
+    "url": "https://www.weaver.com.cn/about/join.html",
+    "status": 404,
+    "final_url": "https://www.weaver.com.cn/about/join.html",
+    "ctype": "text/html",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=8165; scripts=12",
+    "company": "泛微"
+  },
+  {
+    "url": "http://www.nd.com.cn/about/join.html",
+    "status": 404,
+    "final_url": "https://www.nd.com.cn/about/join.html",
+    "ctype": "text/html",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=33; scripts=0",
+    "company": "网龙"
+  },
+  {
+    "url": "https://www.star-net.cn/careers/",
+    "status": 404,
+    "final_url": "https://www.star-net.cn/careers/",
+    "ctype": "text/html; charset=iso-8859-1",
+    "type": "needs_render",
+    "has_job": true,
+    "json_keys": [],
+    "note": "html_len=81; scripts=0",
+    "company": "星网锐捷"
+  },
+  {
+    "url": "http://www.newlandcomputer.com/",
+    "status": 502,
+    "final_url": "http://www.newlandcomputer.com/",
+    "ctype": "text/html",
+    "type": "needs_render",
+    "has_job": false,
+    "json_keys": [],
+    "note": "html_len=31; scripts=0",
+    "company": "新大陆"
+  }
+]

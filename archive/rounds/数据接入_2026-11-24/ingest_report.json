@@ -1,0 +1,116 @@
+{
+ "generated_at": "2026-11-24T17:13:48+08:00",
+ "min_sample": 30,
+ "sources": {
+  "platform_wanghao": {
+   "raw": 20,
+   "kept": 4,
+   "drop_family": {
+    "其他": 13,
+    "产品经理": 3
+   },
+   "drop_salary": 0,
+   "dup": 0,
+   "salary_outlier": 0,
+   "mapped_by_title": 1
+  },
+  "official_cuijiajing": {
+   "raw": 200,
+   "by_contract_family": {
+    "未归类": 59,
+    "算法工程师": 56,
+    "后端开发": 62,
+    "前端开发": 2,
+    "软件测试": 21
+   },
+   "skills_backfilled": 168,
+   "skill_std_terms": 132
+  },
+  "national_mohrss": {
+   "p25": 6.4,
+   "p50": 9.6,
+   "p75": 15.3,
+   "occupation": "信息传输、软件和信息技术服务人员",
+   "occupation_code": "404",
+   "source_url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/laodongguanxi_/fwyd/202607/t20260708_579822.html",
+   "unit": "万元/年"
+  },
+  "han_profiles_audit": {
+   "exists": true,
+   "rows": 20,
+   "families": [
+    "前端",
+    "后端",
+    "数据",
+    "测试",
+    "算法",
+    "运维"
+   ],
+   "fallback_level_types": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "has_aggregate_rows": false,
+   "duplicate_keys": 0,
+   "issues": [
+    "族名 ['前端', '后端', '数据', '测试', '算法', '运维'] 与契约四族不一致，直接入库会让 query 全部落空",
+    "fallback_level 是字符串，工具层按整数比较，前端会拼成 LL1",
+    "缺 ALL / REGION / NATIONAL 三层聚合行，四级降级会断在第 2 级",
+    ""
+   ]
+  }
+ },
+ "quality": {},
+ "layers": {
+  "L1": 0,
+  "L2": 0,
+  "L3": 1,
+  "L4": 4,
+  "skipped_cells": [
+   {
+    "job_family": "后端开发",
+    "city": "上海",
+    "n": 1
+   },
+   {
+    "job_family": "后端开发",
+    "city": "东莞",
+    "n": 1
+   },
+   {
+    "job_family": "后端开发",
+    "city": "深圳",
+    "n": 1
+   },
+   {
+    "job_family": "算法工程师",
+    "city": "上海",
+    "n": 1
+   }
+  ]
+ },
+ "cells": [
+  {
+   "job_family": "后端开发",
+   "city": "深圳",
+   "n": 1
+  },
+  {
+   "job_family": "后端开发",
+   "city": "东莞",
+   "n": 1
+  },
+  {
+   "job_family": "后端开发",
+   "city": "上海",
+   "n": 1
+  },
+  {
+   "job_family": "算法工程师",
+   "city": "上海",
+   "n": 1
+  }
+ ]
+}

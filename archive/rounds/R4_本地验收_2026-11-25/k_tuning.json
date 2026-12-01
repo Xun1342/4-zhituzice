@@ -1,0 +1,32 @@
+[
+  {
+    "k": 6,
+    "silhouette": 0.0637,
+    "mean_purity": 0.6389,
+    "min_purity": 0.3198
+  },
+  {
+    "k": 8,
+    "silhouette": 0.0647,
+    "mean_purity": 0.7517,
+    "min_purity": 0.3708
+  },
+  {
+    "k": 10,
+    "silhouette": 0.0648,
+    "mean_purity": 0.7975,
+    "min_purity": 0.3815
+  },
+  {
+    "k": 12,
+    "silhouette": 0.0602,
+    "mean_purity": 0.8252,
+    "min_purity": 0.3809
+  },
+  {
+    "k": 16,
+    "silhouette": 0.0619,
+    "mean_purity": 0.8286,
+    "min_purity": 0.5289
+  }
+]

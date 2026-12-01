@@ -1,0 +1,13 @@
+﻿company,url,page_type,status,bytes,fields,need_login,conclusion,evidence,probe_time
+腾讯,https://careers.tencent.com/,static_html,200,7977,job_title/city/duty(视页面),否,可采,岗位字样仅 1 处，疑似栏目页,2026-11-24T17:19:23+08:00
+用友,https://www.yonyou.com/,static_html,200,91967,job_title/city/duty(视页面),否,可采,岗位字样仅 0 处，疑似栏目页,2026-11-24T17:19:27+08:00
+金蝶,https://www.kingdee.com/products/cosmic_hr.html,static_html,200,249285,job_title/city/duty(视页面),否,可采,岗位字样仅 11 处，疑似栏目页,2026-11-24T17:19:31+08:00
+科大讯飞,https://www.iflytek.com/,needs_render,200,2971,—,否,放弃,正文过短 2971B,2026-11-24T17:19:34+08:00
+东软,https://www.neusoft.com/careers/,static_html,200,88141,job_title/city/duty(视页面),否,可采,岗位字样仅 0 处，疑似栏目页,2026-11-24T17:19:38+08:00
+中科软,http://www.sinosoft.com.cn,unreachable,,0,—,否,放弃,"ConnectTimeout: HTTPConnectionPool(host='www.sinosoft.com.cn', port=80): Max retries exceeded wi",2026-11-24T17:20:04+08:00
+软通动力,https://www.isoftstone.com/,static_html,200,98921,job_title/city/duty(视页面),否,可采,岗位字样仅 0 处，疑似栏目页,2026-11-24T17:20:07+08:00
+泛微,https://www.weaver.com.cn/,static_html,200,187200,job_title/city/duty(视页面),否,可采,岗位字样仅 0 处，疑似栏目页,2026-11-24T17:20:10+08:00
+网龙,https://www.nd.com.cn/,static_html,200,29769,job_title/city/duty(视页面),否,可采,岗位字样仅 0 处，疑似栏目页,2026-11-24T17:20:12+08:00
+新大陆,https://www.newlandcomputer.com,unreachable,,0,—,否,放弃,"SSLError: HTTPSConnectionPool(host='www.newlandcomputer.com', port=443): Max retries excee",2026-11-24T17:20:15+08:00
+星网锐捷,https://www.star-net.cn/,static_html,200,41484,job_title/city/duty(视页面),否,可采,岗位字样仅 2 处，疑似栏目页,2026-11-24T17:20:18+08:00
+顶点软件,https://www.apexsoft.com.cn/,static_html,200,17484,job_title/city/duty(视页面),否,可采,岗位字样仅 2 处，疑似栏目页,2026-11-24T17:20:22+08:00

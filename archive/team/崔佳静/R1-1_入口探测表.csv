@@ -1,0 +1,13 @@
+﻿公司,页面地址,类型,可获取字段,是否需要登录,结论,备注
+腾讯,https://careers.tencent.com/tencentcareer/api/post/Query,json_api,PostId/RecruitPostName/LocationName/CategoryName/BGName/ProductName/Responsibility/RequireWorkYearsName/LastUpdateTime/PostURL,否,可采,公开JSON接口，Count=2073；列表已含职责段；详情接口路径未公开，requirement段取空并在manifest注明
+用友,http://career.yonyou.com/,needs_render,JS异步加载，静态HTML无岗位正文,否,需浏览器渲染,未登录；公开列表接口未探测到，放弃直接采集
+金蝶,https://app.mokahr.com/campus-recruitment/kingdeehr/166565,needs_render,Moka托管页面，岗位由前端异步请求,是(接口401 Need Login),放弃,公开API返回401 Need Login；按硬约束不尝试绕过
+科大讯飞,https://www.iflytek.com/,needs_render,主页为JS骨架，未定位到公开招聘列表接口,否,需浏览器渲染,待渲染环境复核；本轮不采
+东软,https://www.neusoft.com/careers/,static_html,静态页仅栏目导航，无岗位列表与正文链接,否,放弃,页面未提供可解析岗位正文；不编造
+中科软,http://www.sinosoft.com.cn,unreachable,连接超时,否,放弃,请求超时，站点不可达
+软通动力,https://career.isoftstone.com/,needs_render,JS异步加载，静态HTML无岗位正文,否,需浏览器渲染,公开列表接口未探测到，放弃直接采集
+泛微,https://www.weaver.com.cn/,static_html,主页未含岗位列表；/about/join.html 返回404,否,放弃,未定位到可解析招聘页
+网龙,http://www.nd.com.cn/,static_html,主页未含岗位列表；招聘路径404,否,放弃,未定位到可解析招聘页
+新大陆,https://www.newlandcomputer.com,unreachable,SSL连接错误,否,放弃,证书/SSL异常，HTTP 502；不绕过证书校验
+星网锐捷,https://www.star-net.cn/,static_html,主页未含岗位列表；/careers/ 返回404,否,放弃,未定位到可解析招聘页
+顶点软件,https://wecruit.hotjob.cn/SU62d669e0bef57c0f7dbabacf/pb/social.html,needs_render,旺才(Hotjob)托管页，JS异步加载,否,需浏览器渲染,公开列表接口404；未登录，放弃直接采集

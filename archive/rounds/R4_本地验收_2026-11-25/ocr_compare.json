@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-11-25",
+  "A_real_annual_report": {
+    "files": [
+      "data/images/ocr_in/xnrj.png",
+      "data/images/ocr_in/dfsoft.png"
+    ],
+    "truth_note": "真值由人工逐行读图确定（2026-11-25），OCR 文本取自 data/images/ocr_result.jsonl 的 img_r01/img_r03",
+    "xnrj": {
+      "tally": {
+        "total": 12,
+        "found": 6,
+        "repairable": 1,
+        "lost": 5,
+        "direct_rate": 0.5,
+        "recoverable_rate": 0.5833
+      },
+      "rows": [
+        {
+          "name": "阮加勇",
+          "truth": 153.49,
+          "status": "found",
+          "ocr": "153．49",
+          "cause": "小数点被识别为全角句点，数值可读"
+        },
+        {
+          "name": "黄昌洪",
+          "truth": 116.12,
+          "status": "repairable",
+          "ocr": "11 & 12",
+          "cause": "1 与 6 混淆，需人工修"
+        },
+        {
+          "name": "郑炜彤",
+          "truth": 99.46,
+          "status": "found",
+          "ocr": "99．46",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "name": "魏和文",
+          "truth": 87.5,
+          "status": "lost",
+          "ocr": "",
+          "cause": "整行漏检"
+        },
+        {
+          "name": "王志刚",
+          "truth": 85.46,
+          "status": "found",
+          "ocr": "85．46",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "name": "李怀宇",
+          "truth": 68.81,
+          "status": "found",
+          "ocr": "68．81",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "name": "郑宏",
+          "truth": 44.36,
+          "status": "lost",
+          "ocr": "",
+          "cause": "整行漏检"
+        },
+        {
+          "name": "李寅彦",
+          "truth": 27.59,
+          "status": "found",
+          "ocr": "27．59",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "name": "陈勇",
+          "truth": 11.6,
+          "status": "found",
+          "ocr": "11．6",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "name": "郑相涵",
+          "truth": 8.4,
+          "status": "lost",
+          "ocr": "",
+          "cause": "三名独立董事同为 8.4，同名多值整块丢失"
+        },
+        {
+          "name": "洪芳芳",
+          "truth": 8.4,
+          "status": "lost",
+          "ocr": "",
+          "cause": "同上"
+        },
+        {
+          "name": "谢帮生",
+          "truth": 8.4,
+          "status": "lost",
+          "ocr": "",
+          "cause": "同上"
+        }
+      ],
+      "names": [
+        {
+          "truth": "阮加勇",
+          "ocr": "阮加菪",
+          "ok": false
+        },
+        {
+          "truth": "黄昌洪",
+          "ocr": "黄昌淇",
+          "ok": false
+        },
+        {
+          "truth": "郑炜彤",
+          "ocr": "郑炜彤",
+          "ok": true
+        },
+        {
+          "truth": "魏和文",
+          "ocr": "怀宇",
+          "ok": false
+        },
+        {
+          "truth": "谢帮生",
+          "ocr": "谢帮生",
+          "ok": true
+        }
+      ]
+    },
+    "dfsoft": {
+      "tally": {
+        "total": 11,
+        "found": 7,
+        "repairable": 4,
+        "lost": 0,
+        "direct_rate": 0.6364,
+        "recoverable_rate": 1.0
+      },
+      "rows": [
+        {
+          "field": "员工总数",
+          "truth": 1672,
+          "status": "found",
+          "ocr": "1672",
+          "cause": "整数直接可读"
+        },
+        {
+          "field": "人均薪酬（万）",
+          "truth": 20.17,
+          "status": "repairable",
+          "ocr": "20 彐 7 万",
+          "cause": "『.1』被识别为『彐』，需人工修"
+        },
+        {
+          "field": "人均创收（万）",
+          "truth": 34.78,
+          "status": "found",
+          "ocr": "34．78 万",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "field": "人均创利（万）",
+          "truth": 10.68,
+          "status": "found",
+          "ocr": "10．68 万",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "field": "员工数行业中位",
+          "truth": 1486,
+          "status": "found",
+          "ocr": "1486",
+          "cause": "整数直接可读"
+        },
+        {
+          "field": "薪酬行业中位（万）",
+          "truth": 25.79,
+          "status": "found",
+          "ocr": "25．79 万",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "field": "创收行业中位（万）",
+          "truth": 54.79,
+          "status": "found",
+          "ocr": "54．79 万",
+          "cause": "小数点全角，数值可读"
+        },
+        {
+          "field": "员工数同比",
+          "truth": -7.93,
+          "status": "repairable",
+          "ocr": "一 7 、 93",
+          "cause": "负号被识别为汉字『一』，小数点被识别为『、』"
+        },
+        {
+          "field": "薪酬同比",
+          "truth": -2.39,
+          "status": "repairable",
+          "ocr": "一 2 、 39",
+          "cause": "同上一类"
+        },
+        {
+          "field": "创收同比",
+          "truth": -4.84,
+          "status": "repairable",
+          "ocr": "4 ． 84",
+          "cause": "负号丢失，正负方向读错"
+        },
+        {
+          "field": "创利同比",
+          "truth": 0.61,
+          "status": "found",
+          "ocr": "0 ． 61",
+          "cause": "小数点全角，数值可读"
+        }
+      ]
+    },
+    "overall": {
+      "total": 23,
+      "found": 13,
+      "repairable": 5,
+      "lost": 5,
+      "direct_rate": 0.5652,
+      "recoverable_rate": 0.7826
+    }
+  },
+  "B_real_job_shots": {
+    "count": 46,
+    "salary_hit": 44,
+    "salary_hit_rate": 0.9565,
+    "avg_ocr_chars": 681.5,
+    "usage": "只作『能否读到薪资线索』的统计，金额不作为入库数值"
+  },
+  "C_synthetic_baseline": {
+    "count": 117,
+    "usage": "渲染图 + 自写真值，仅用于 OCR 流程回归，禁止计入采集质量指标"
+  }
+}

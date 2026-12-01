@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "generated_at": "2026-11-26T20:26:46+08:00",
+  "as_of_data": "2026-11-24",
+  "salary_unit": "万元/年（中位月薪 × 发薪月数 ÷ 10000，含年终）",
+  "input": {
+   "city": "福州",
+   "employees": 120,
+   "job_family": "后端"
+  },
+  "sources": [
+   "companies.json（年报 R3）",
+   "profiles.json（平台实采 v5）",
+   "industry_wage.json（统计局 R3）"
+  ],
+  "gaps": [
+   "companies 仅 4 家（c09–c12），c01–c08 未随包",
+   "industry_wage 仅福建省 IT 门类 4 条，其余 116 条未随包"
+  ]
+ },
+ "comparable_companies": {
+  "city": "福州",
+  "scale_rule": "同城同规模区间 60–240 人内可比公司不足 2 家，已放宽到同城全部（4 家），规模差异需在结论里说明",
+  "relaxed": true,
+  "count": 4,
+  "companies": [
+   {
+    "company_id": "c09",
+    "name": "网龙",
+    "stock_code": "0777.HK",
+    "industry": "软件和信息技术服务业",
+    "employees": 3994,
+    "avg_pay": "",
+    "rev_per_head": 112.04,
+    "rd_ratio": "",
+    "year": 2025,
+    "comparable_for_avg_pay": null
+   },
+   {
+    "company_id": "c10",
+    "name": "新大陆",
+    "stock_code": "000997.SZ",
+    "industry": "计算机、通信和其他电子设备制造业",
+    "employees": 6703,
+    "avg_pay": 23.49,
+    "rev_per_head": 115.55,
+    "rd_ratio": 0.5362,
+    "year": 2024,
+    "comparable_for_avg_pay": null
+   },
+   {
+    "company_id": "c11",
+    "name": "星网锐捷",
+    "stock_code": "002396.SZ",
+    "industry": "计算机、通信和其他电子设备制造业",
+    "employees": 10304,
+    "avg_pay": 40.02,
+    "rev_per_head": 185.92,
+    "rd_ratio": 0.4663,
+    "year": 2025,
+    "comparable_for_avg_pay": null
+   },
+   {
+    "company_id": "c12",
+    "name": "顶点软件",
+    "stock_code": "603383.SH",
+    "industry": "软件和信息技术服务业",
+    "employees": 1672,
+    "avg_pay": 20.04,
+    "rev_per_head": 34.78,
+    "rd_ratio": 0.3517,
+    "year": 2025,
+    "comparable_for_avg_pay": null
+   }
+  ],
+  "note": "人均薪酬口径为「支付给职工以及为职工支付的现金 ÷ 期末员工数」；港股按权责发生制留空，不参与比较"
+ },
+ "salary_benchmark": {
+  "found": true,
+  "city": "福州",
+  "job_family": "后端",
+  "p25": 12.95,
+  "p50": 18.2,
+  "p75": 27.0,
+  "sample_size": 82,
+  "n_eff": 74.9,
+  "fallback_level": 1,
+  "era": "current",
+  "basis": "measured",
+  "method": "同城同族当期实测分位",
+  "note": null,
+  "updated_at": "2026-11-26T19:24:55+08:00"
+ },
+ "industry_wage_trend": {
+  "industry": "信息传输、软件和信息技术服务业",
+  "region": "福建省",
+  "rows": [
+   {
+    "region": "福建省",
+    "industry": "信息传输、软件和信息技术服务业",
+    "unit_type": "城镇非私营单位",
+    "year": 2024,
+    "avg_wage": 167438,
+    "growth_rate": 1.2,
+    "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm",
+    "source_grade": "A/官方"
+   },
+   {
+    "region": "福建省",
+    "industry": "信息传输、软件和信息技术服务业",
+    "unit_type": "城镇私营单位",
+    "year": 2024,
+    "avg_wage": 103295,
+    "growth_rate": -7.2,
+    "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202506/t20250612_6924342.htm",
+    "source_grade": "A/官方"
+   },
+   {
+    "region": "福建省",
+    "industry": "信息传输、软件和信息技术服务业",
+    "unit_type": "城镇非私营单位",
+    "year": 2025,
+    "avg_wage": 176094,
+    "growth_rate": 5.2,
+    "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm",
+    "source_grade": "A/官方"
+   },
+   {
+    "region": "福建省",
+    "industry": "信息传输、软件和信息技术服务业",
+    "unit_type": "城镇私营单位",
+    "year": 2025,
+    "avg_wage": 104740,
+    "growth_rate": 1.4,
+    "source_url": "https://tjj.fujian.gov.cn/xxgk/tjxx/gzqk/202606/t20260617_7164491.htm",
+    "source_grade": "A/官方"
+   }
+  ],
+  "note": "单位为元/年，仅作基准尺子；非私营与私营分列，不得混求均值"
+ }
+}

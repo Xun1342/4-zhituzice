@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>职途智策 · Agent 工作流原型 v3</title>
+<style>
+:root{
+  --ink:#0D1A26;--ink-2:#33475B;--sub:#6B7C8C;--faint:#96A5B3;
+  --line:#E3E8ED;--line-2:#EFF3F6;--bg:#F6F8FA;--card:#FFFFFF;
+  --brand:#0F4C75;--brand-2:#1E6D9E;--brand-3:#3D90BF;--brand-soft:#EEF5FA;
+  --ok:#0B7B57;--ok-soft:#E8F6F0;--warn:#B25E09;--warn-soft:#FFF6E9;
+  --danger:#B3261E;--danger-soft:#FDF1F0;--amber:#C98A2E;
+  --radius:14px;--mono:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.n,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.cap{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:600}
+svg.ic{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.lg{width:20px;height:20px}
+svg.ic.xs{width:12px;height:12px}
+.sprite{display:none}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:40;height:60px;display:flex;align-items:center;gap:24px;padding:0 28px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:27px;height:27px;border-radius:8px;flex:none;background:linear-gradient(150deg,#2278A8,#0F4C75);
+  display:grid;place-items:center;box-shadow:0 2px 7px rgba(15,76,117,.22)}
+.logo .mark svg{width:15px;height:15px;stroke:#fff;stroke-width:1.8;fill:none}
+.logo b{font-size:15px;font-weight:650;letter-spacing:.2px;display:block;line-height:1.2}
+.logo .sub{font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav button{border:0;background:none;font:inherit;font-size:12.5px;color:var(--sub);padding:7px 14px;border-radius:9px;
+  cursor:pointer;transition:.16s;display:flex;align-items:center;gap:7px}
+.nav button svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none}
+.nav button:hover{color:var(--ink);background:var(--line-2)}
+.nav button.on{color:#fff;background:var(--brand);font-weight:600;box-shadow:0 2px 8px rgba(15,76,117,.18)}
+.health{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ok);font-weight:500;
+  padding:5px 11px;border:1px solid #CBE9DC;background:var(--ok-soft);border-radius:20px}
+.health i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block}
+
+.wrap{max-width:1340px;margin:0 auto;padding:24px 28px 70px}
+.page{display:none}.page.on{display:block;animation:fade .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.card.pad0{padding:0;overflow:hidden}
+.sec{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec .bar{width:3px;height:15px;border-radius:2px;background:var(--brand-2);flex:none}
+.sec b{font-size:13px;font-weight:650}
+.sec .tail{margin-left:auto;font-size:11px;color:var(--faint)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:12.5px;
+  font-weight:600;padding:9px 17px;border-radius:9px;border:1px solid transparent;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(15,76,117,.16)}
+.btn.primary:hover{background:var(--brand-2)}
+.btn.ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+.btn.ghost:hover{border-color:#C6D2DC;background:#FCFDFE}
+.btn.sm{padding:5px 11px;font-size:11.5px;border-radius:7px}
+.btn.sm svg{width:12px;height:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pill.hi{background:var(--danger-soft);color:var(--danger)}
+.pill.mid{background:var(--warn-soft);color:var(--warn)}
+.pill.low{background:var(--ok-soft);color:var(--ok)}
+.pill.gray{background:#F4F6F8;color:var(--sub)}
+.pill.blue{background:var(--brand-soft);color:var(--brand)}
+
+/* =================== P1 对话 =================== */
+.grid-task{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+
+.thread{padding:22px 24px}
+.msg{display:flex;gap:12px;margin-bottom:20px}
+.msg.user{flex-direction:row-reverse}
+.msg .av{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#fff}
+.msg .av.agent{background:linear-gradient(150deg,#2278A8,#0F4C75);box-shadow:0 2px 7px rgba(15,76,117,.18)}
+.msg .av.agent svg{width:15px;height:15px;stroke:#fff;stroke-width:1.7;fill:none}
+.msg .av.me{background:#E7EDF3;color:var(--ink-2);font-family:inherit}
+.msg .col{max-width:calc(100% - 44px)}
+.msg .who{font-size:10.5px;color:var(--faint);margin-bottom:5px;display:flex;gap:8px;align-items:center}
+.msg.user .who{justify-content:flex-end}
+.bubble{background:#fff;border:1px solid var(--line);border-left:2.5px solid var(--brand-2);
+  border-radius:3px 12px 12px 12px;padding:13px 16px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.msg.user .bubble{background:#F1F7FB;border:1px solid #DCEAF3;border-right:2.5px solid var(--brand-3);
+  border-radius:12px 3px 12px 12px;color:var(--ink)}
+.bubble b{color:var(--ink);font-weight:600}
+.bubble .quote{font-family:var(--mono);font-size:12px;background:#F7FAFC;border-radius:6px;padding:2px 6px;color:var(--brand)}
+
+/* 文档卡 */
+.doc{display:flex;align-items:center;gap:12px;margin-top:11px;padding:11px 13px;background:#FAFCFE;
+  border:1px solid #E7EFF5;border-radius:9px}
+.doc .ic-doc{width:34px;height:34px;border-radius:8px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.doc .ic-doc svg{width:17px;height:17px;stroke:var(--brand-2);stroke-width:1.6;fill:none}
+.doc .nm{font-size:12.5px;font-weight:600}
+.doc .meta{font-size:10.5px;color:var(--faint);font-family:var(--mono);margin-top:1px}
+.doc .badge{margin-left:auto}
+
+/* 抽取结果小表 */
+.mini{margin-top:11px;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.mini table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.mini th{text-align:left;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+  padding:7px 10px;background:#FAFBFC;border-bottom:1px solid var(--line-2);font-weight:600}
+.mini td{padding:7px 10px;border-bottom:1px solid var(--line-2)}
+.mini tr:last-child td{border-bottom:0}
+.mini td.f{font-weight:600;white-space:nowrap}
+.mini td.f svg{width:13px;height:13px;stroke:var(--faint);stroke-width:1.6;fill:none;vertical-align:-2px;margin-right:5px}
+.mini td.v{font-family:var(--mono);font-size:12px}
+.mini td.miss{font-family:inherit;color:var(--faint)}
+
+/* 发现卡（琥珀） */
+.finding{margin-top:12px;border:1px solid #EFDCBE;background:var(--warn-soft);border-radius:10px;padding:13px 15px}
+.finding .hd{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:650;color:var(--warn);margin-bottom:5px}
+.finding .hd svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none}
+.finding .bd{font-size:12.5px;line-height:1.75;color:#7A4410}
+.finding .ask-in{display:flex;gap:8px;margin-top:11px;align-items:center}
+.finding .opt{flex:1;font:inherit;font-size:12px;padding:6px 10px;border:1px solid #E2CBA8;border-radius:7px;
+  background:#fff;color:#7A4410;cursor:pointer;text-align:left}
+.finding .opt:hover{border-color:#C99A5E}
+.finding .opt.sel{border-color:#B25E09;background:#fff;font-weight:600;box-shadow:0 0 0 2px rgba(178,94,9,.1)}
+
+/* 追问输入 */
+.askblk{margin-top:11px;display:grid;gap:9px}
+.askone{padding:11px 13px;background:#FBFCFE;border:1px solid var(--line-2);border-radius:9px}
+.askone .q{font-size:12px;color:var(--ink-2);margin-bottom:8px;line-height:1.6}
+.askone .q .tg{display:inline-block;font-size:9.5px;padding:1px 5px;border-radius:4px;background:#fff;
+  border:1px solid var(--line);color:var(--sub);margin-right:6px;vertical-align:1px;font-weight:600}
+.askone .in{display:flex;gap:8px;align-items:center}
+input,select{font:inherit;font-family:var(--mono);font-size:12.5px;padding:7px 10px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--ink);width:100%}
+select{font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(30,109,158,.1)}
+.unit{font-size:11px;color:var(--faint);white-space:nowrap}
+
+/* 右侧：任务理解 */
+.under .grp{margin-bottom:16px}
+.under .grp:last-child{margin-bottom:0}
+.under .gh{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.under .gh .cap{margin:0}
+.under .gh .cnt{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:auto}
+.under ul{list-style:none;padding:0;margin:0}
+.under li{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:5px 0;color:var(--sub)}
+.under li .st{width:15px;height:15px;border-radius:50%;flex:none;display:grid;place-items:center}
+.under li .st svg{width:9px;height:9px;stroke-width:2;fill:none}
+.under li .st.ok{background:var(--ok-soft)}.under li .st.ok svg{stroke:var(--ok)}
+.under li .st.wait{background:#F1F4F7}.under li .st.wait svg{stroke:var(--faint)}
+.under li .st.bad{background:var(--warn-soft)}.under li .st.bad svg{stroke:var(--warn)}
+.under li .vl{margin-left:auto;font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+.under li.open{color:var(--ink)}
+.under .note{margin-top:14px;padding:10px 12px;background:var(--brand-soft);border-radius:9px;
+  font-size:11px;line-height:1.7;color:var(--brand)}
+
+/* =================== P2 推演 =================== */
+.taskbar{display:flex;align-items:center;gap:16px;padding:14px 20px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;margin-bottom:16px}
+.taskbar .id{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+.taskbar .tt{font-size:15px;font-weight:650;letter-spacing:-.2px}
+.taskbar .meta{display:flex;gap:14px;font-size:11px;color:var(--sub);margin-top:2px}
+.taskbar .meta span{display:flex;align-items:center;gap:5px}
+.taskbar .meta svg{width:12px;height:12px;stroke:var(--faint);stroke-width:1.6;fill:none}
+.taskbar .st{margin-left:auto;display:flex;align-items:center;gap:10px}
+.taskbar .ver{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:var(--brand)}
+.recalc{display:flex;align-items:center;gap:7px}
+.recalc input{width:74px;font-size:12px;padding:6px 9px;text-align:right}
+.recalc .unit{font-size:10.5px;color:var(--faint)}
+
+.g3{display:grid;grid-template-columns:1.08fr .8fr .92fr;gap:16px;align-items:start}
+
+/* 左：提案 */
+.verdict{font-size:17px;font-weight:650;letter-spacing:-.3px;line-height:1.5;margin-bottom:4px}
+.verdict em{font-style:normal;color:var(--brand-2)}
+.verdict-sub{font-size:12px;color:var(--sub);line-height:1.7}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 4px;border:1px solid var(--line-2);
+  border-radius:10px;overflow:hidden;background:var(--line-2);gap:1px}
+.metrics .m{background:#fff;padding:11px 13px}
+.metrics .m .k{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.metrics .m .v{font-family:var(--mono);font-size:18px;font-weight:600;margin-top:3px;line-height:1.15}
+.metrics .m .v small{font-size:10px;color:var(--faint);font-weight:400;margin-left:1px}
+
+.prop{padding:15px 0;border-bottom:1px solid var(--line-2)}
+.prop:last-child{border-bottom:0;padding-bottom:0}
+.prop .ph{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.prop .ph .nm{font-size:12px;font-weight:650}
+.prop .ph .acts{margin-left:auto;display:flex;gap:5px;opacity:0;transition:.15s}
+.prop:hover .ph .acts{opacity:1}
+.prop .why{font-size:11.5px;color:var(--sub);line-height:1.7;margin-bottom:9px}
+.prop .why b{color:var(--ink-2);font-weight:600}
+
+/* 薪资轴 */
+.axis{position:relative;height:46px;margin:20px 0 0}
+.axis .rail{position:absolute;left:0;right:0;top:16px;height:9px;border-radius:5px;
+  background:linear-gradient(90deg,#F0F5F9,#DCE9F2 45%,#E8EFF5)}
+.axis .band{position:absolute;top:16px;height:9px;border-radius:5px;background:rgba(30,109,158,.16)}
+.axis .tick{position:absolute;top:11px;width:2px;height:19px;background:var(--brand-2);border-radius:1px;transform:translateX(-1px)}
+.axis .tick i{position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--brand-2);display:block}
+.axis .tick.me{background:var(--amber)}.axis .tick.me i{background:var(--amber);box-shadow:0 0 0 2.5px rgba(201,138,46,.18)}
+.axis .tick.me::after{content:"报价";position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;color:var(--amber);font-weight:600;white-space:nowrap}
+.axis .lab{position:absolute;top:32px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.axis .lab .k{font-size:9.5px;color:var(--faint);letter-spacing:.05em}
+.axis .lab .v{font-family:var(--mono);font-size:12px;font-weight:600;display:block;line-height:1.3}
+.axis .lab.first{transform:none;text-align:left}
+.axis .lab.last{transform:translateX(-100%);text-align:right}
+
+/* 环形 + 预算 */
+.budget{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center;margin-top:6px}
+.donut{width:88px;height:88px;position:relative}
+.donut svg{width:100%;height:100%}
+.donut .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .ctr .v{font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.1}
+.donut .ctr .k{font-size:9.5px;color:var(--faint)}
+.bd{display:grid;gap:6px}
+.bd .it{display:flex;align-items:center;gap:7px;font-size:11.5px}
+.bd .it i{width:7px;height:7px;border-radius:2px;flex:none}
+.bd .it .nm{color:var(--sub);width:34px;flex:none;font-size:11px}
+.bd .it .v{font-family:var(--mono);font-weight:600;margin-left:auto}
+.bd .it .pc{font-family:var(--mono);font-size:10px;color:var(--faint);width:36px;text-align:right}
+
+/* 步骤条 */
+.flow{display:flex;margin-top:4px}
+.step{flex:1;position:relative;padding-top:20px}
+.step::before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--line)}
+.step::after{content:"";position:absolute;top:2px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;
+  border:1.5px solid var(--brand-3)}
+.step:first-child::after{background:var(--brand);border-color:var(--brand)}
+.step b{font-size:10.5px;display:block}
+.step span{font-size:9.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 中：思考 */
+.think{padding:20px 22px}
+.tline{list-style:none;padding:0;margin:0;position:relative}
+.tline::before{content:"";position:absolute;left:8px;top:10px;bottom:12px;width:1.5px;background:var(--line)}
+.tline li{position:relative;padding:0 0 17px 28px}
+.tline li:last-child{padding-bottom:0}
+.tline .dot{position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#fff;
+  border:1.5px solid var(--brand-3);display:grid;place-items:center}
+.tline .dot svg{width:9px;height:9px;stroke:var(--brand-3);stroke-width:1.8;fill:none}
+.tline .dot.warn{border-color:var(--amber);background:var(--warn-soft)}
+.tline .dot.warn svg{stroke:var(--warn)}
+.tline .dot.think{border-color:#C9D6E0;background:#F7FAFC}
+.tline .dot.think svg{stroke:var(--faint)}
+.tline .r1{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.tline .nm{font-size:11.5px;font-weight:600}
+.tline .tool{font-family:var(--mono);font-size:10px;color:var(--brand-2);background:var(--brand-soft);
+  padding:1px 5px;border-radius:4px}
+.tline .ms{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-left:auto}
+.tline .say{font-size:11.5px;color:var(--ink-2);line-height:1.65}
+.tline .say .hl{background:linear-gradient(transparent 62%,rgba(201,138,46,.22) 62%);padding:0 1px}
+.tline .res{margin-top:5px;font-size:10.5px;color:var(--faint);font-family:var(--mono);line-height:1.6}
+
+/* 右：证据 */
+.ev{list-style:none;padding:0;margin:0}
+.ev li{padding:10px;border-radius:8px;cursor:pointer;transition:.15s;border-bottom:1px solid var(--line-2)}
+.ev li:last-child{border-bottom:0}
+.ev li:hover{background:#FBFCFD}
+.ev li.on{background:var(--brand-soft);box-shadow:inset 2px 0 0 var(--brand-2)}
+.ev .cl{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.55}
+.ev .cl svg{width:13px;height:13px;flex:none;margin-top:1px;stroke:var(--brand-3);stroke-width:1.6;fill:none}
+.ev .lc{margin-left:21px;margin-top:4px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ev .src{font-size:9.5px;padding:1px 6px;border-radius:4px;background:#F4F7FA;color:var(--sub);border:1px solid var(--line-2)}
+.ev .pos{font-size:10px;color:var(--faint);font-family:var(--mono)}
+
+.conf{margin-top:14px;padding:13px 14px;background:#FAFBFC;border-radius:10px;border:1px solid var(--line-2)}
+.conf .row{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--sub);margin-bottom:8px}
+.conf .row:last-child{margin-bottom:0}
+.conf .row .lb{width:58px;flex:none}
+.conf .row .bar{flex:1;height:5px;border-radius:3px;background:#EEF2F6;position:relative;overflow:hidden}
+.conf .row .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;display:block}
+.conf .row .st{width:26px;text-align:right;font-family:var(--mono);font-weight:600;font-size:10px}
+
+/* 让步记录 */
+.steps-log{margin-top:14px;padding:12px 14px;background:var(--warn-soft);border:1px solid #F0DEC2;border-radius:10px}
+.steps-log .hd{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:650;color:var(--warn);margin-bottom:7px}
+.steps-log .hd svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.7;fill:none}
+.steps-log ol{margin:0;padding-left:16px;font-size:11px;color:#7A4410;line-height:1.85}
+.steps-log .empty{font-size:11px;color:#A8834F}
+
+/* =================== P3 可信 =================== */
+.grid-trust{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.tools{display:grid;gap:1px;background:var(--line-2);border-radius:10px;overflow:hidden;border:1px solid var(--line-2)}
+.trow{display:grid;grid-template-columns:1.4fr .8fr .7fr .6fr;background:#fff;padding:10px 13px;font-size:11.5px;align-items:center}
+.trow.hd{background:#FAFBFC;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.trow .tn{font-family:var(--mono);font-size:11px;color:var(--brand-2);font-weight:600}
+.trow .ms{font-family:var(--mono);color:var(--sub);font-size:10.5px}
+table.ev2{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.ev2 th{text-align:left;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+  padding:8px 10px;background:#FAFBFC;border-bottom:1px solid var(--line-2);font-weight:600}
+.ev2 td{padding:8px 10px;border-bottom:1px solid var(--line-2)}
+.ev2 tr:last-child td{border-bottom:0}
+.ev2 td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.ev2 tr.best td{background:#FAFDFB;font-weight:600}
+.ev2 td.tag{font-size:9.5px}
+.note-line{margin-top:12px;font-size:10.5px;color:var(--faint);line-height:1.7}
+
+footer{max-width:1340px;margin:0 auto;padding:16px 28px 34px;display:flex;gap:18px;flex-wrap:wrap;
+  font-size:10.5px;color:var(--faint);border-top:1px solid var(--line)}
+footer span{display:flex;align-items:center;gap:5px}
+footer svg{width:12px;height:12px;stroke:var(--faint);stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+
+<svg class="sprite">
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h1a8 8 0 018 8z"/></symbol>
+  <symbol id="i-wb" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9v-6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M4 21V8l5-3v16M9 21V11l5 3v7M14 21V14l6 3v4"/><path d="M2 21h20"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="8" r="2.4"/><path d="M15.5 14.2c2.6.2 4.5 2 4.5 4.8"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.2c0-1.1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.8-3.6 1.4-5 2.3-5 3.5 1.1 1.7 2.5 1.7 2.5 1.7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v.01M12 11v5"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a3.5 3.5 0 105 5l-2 2-5-5z"/><path d="M12 9L4 17v3h3l8-8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.5-1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-6.2 6-11a6 6 0 10-12 0c0 4.8 6 11 6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  <symbol id="i-risk" viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2.5-6 2 3H21"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-1.5 4 1.5 4H5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 00-6 0 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1"/><path d="M12 5a3 3 0 016 0 3 3 0 012 5 3 3 0 00-2 5 3 3 0 00-6 1"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3 11v2h6v-2A6 6 0 0012 3z" transform="translate(-1 0)"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="logo">
+    <span class="mark"><svg><use href="#i-target"/></svg></span>
+    <div><b>职途智策</b><div class="sub">用人决策 Agent · 会追问 会算账 说清依据</div></div>
+  </div>
+  <nav class="nav">
+    <button data-go="p1" class="on"><svg><use href="#i-chat"/></svg>交代任务</button>
+    <button data-go="p2"><svg><use href="#i-wb"/></svg>推演现场</button>
+    <button data-go="p3"><svg><use href="#i-shield"/></svg>凭什么可信</button>
+  </nav>
+  <div class="health"><i></i>接口正常</div>
+</div>
+
+<!-- ==================== P1 ==================== -->
+<div class="page on" id="p1">
+  <div class="wrap">
+    <div class="grid-task">
+      <!-- 对话流 -->
+      <div class="card thread">
+        <div class="sec"><span class="bar"></span><b>任务会话</b><span class="tail">第 1 轮 · 共 2 轮追问额度</span></div>
+
+        <div class="msg">
+          <div class="av agent"><svg><use href="#i-target"/></svg></div>
+          <div class="col">
+            <div class="who"><span>职途智策 Agent</span><span>22:04</span></div>
+            <div class="bubble">
+              收到。我先把你这份文档读完了 —— <b>42 个文本块</b>，抽出 5 个字段能定，2 个要你确认。<br>
+              在出方案之前，我先说清楚我能算到什么程度。
+              <div class="doc">
+                <span class="ic-doc"><svg><use href="#i-doc"/></svg></span>
+                <div><div class="nm">sample_s1.docx</div><div class="meta">118 人 · 福州 · 秋招季 · 36 KB</div></div>
+                <span class="badge"><span class="pill low"><svg class="ic xs" style="stroke:currentColor"><use href="#i-check"/></svg>已解析</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg user">
+          <div class="av me">吴</div>
+          <div class="col">
+            <div class="who"><span>22:04</span><span>你</span></div>
+            <div class="bubble">下季度想招 3 个后端，预算大概 90 万。看看这么配合不合适，该开多少。</div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="av agent"><svg><use href="#i-target"/></svg></div>
+          <div class="col">
+            <div class="who"><span>职途智策 Agent</span><span>22:05</span></div>
+            <div class="bubble">
+              好，我先给你看我读到的东西 —— 每一行都有出处，你可以逐条核。
+              <div class="mini"><table>
+                <thead><tr><th style="width:96px">字段</th><th style="width:86px">值</th><th style="width:66px">位置</th><th>原文</th></tr></thead>
+                <tbody>
+                  <tr><td class="f"><svg><use href="#i-city"/></svg>城市</td><td class="v">福州</td><td style="font-size:10px;color:var(--faint)">第 3 段</td><td style="font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">总部位于福州市鼓楼区…</td></tr>
+                  <tr><td class="f"><svg><use href="#i-users"/></svg>总人数</td><td class="v">118</td><td style="font-size:10px;color:var(--faint)">第 3 段</td><td style="font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">全公司共有员工 118 人</td></tr>
+                  <tr><td class="f"><svg><use href="#i-user"/></svg>招聘</td><td class="v">后端 ×3</td><td style="font-size:10px;color:var(--faint)">第 5 段</td><td style="font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">本季度计划招后端 3 人</td></tr>
+                  <tr><td class="f"><svg><use href="#i-money"/></svg>预算</td><td class="v">90 万</td><td style="font-size:10px;color:var(--faint)">第 7 段</td><td style="font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">本季度人力预算 90 万</td></tr>
+                  <tr><td class="f"><svg><use href="#i-risk"/></svg>离职率</td><td class="v">8.5%</td><td style="font-size:10px;color:var(--faint)">第 9 段</td><td style="font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">近 12 个月离职 9 人</td></tr>
+                  <tr><td class="f"><svg><use href="#i-money"/></svg>薪酬带宽</td><td class="miss">未读到</td><td style="font-size:10px;color:var(--faint)">—</td><td style="font-size:11px;color:var(--faint)">—</td></tr>
+                </tbody>
+              </table></div>
+
+              <div class="finding">
+                <div class="hd"><svg><use href="#i-warn"/></svg>我发现一处对不上的地方，不敢替你选</div>
+                <div class="bd">分部门人数加起来是 <b class="num">62 人</b>，但总人数写的是 <b class="num">118 人</b>，差 56 人。这两个数会直接影响人均成本，你确认按哪个走。</div>
+                <div class="ask-in">
+                  <button class="opt sel" id="optA">按 118 人（全公司口径）</button>
+                  <button class="opt" id="optB">按 62 人（分部门合计）</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="av agent"><svg><use href="#i-target"/></svg></div>
+          <div class="col">
+            <div class="who"><span>职途智策 Agent</span><span>22:05</span></div>
+            <div class="bubble">
+              还有两项我拿不到，缺了它们我只会给你一个拍脑袋的价，所以必须问你。
+              <div class="askblk">
+                <div class="askone">
+                  <div class="q"><span class="tg">决定性</span>现有后端岗位的年薪带宽是多少？不给我这个，我算出的报价可能比你们内部同级还高，直接造成倒挂。</div>
+                  <div class="in"><input value="18" style="text-align:right"><span class="unit">万 ~</span>
+                    <input value="24" style="text-align:right"><span class="unit">万 / 年</span></div>
+                </div>
+                <div class="askone">
+                  <div class="q"><span class="tg">修正性</span>后端团队的离职倾向你感觉怎样？不给也行，我会用行业先验，但结论会标成「估算」。</div>
+                  <div class="in"><select><option>不清楚，用行业先验</option><option>明显偏高</option><option>比较稳定</option></select></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="av agent"><svg><use href="#i-target"/></svg></div>
+          <div class="col">
+            <div class="who"><span>职途智策 Agent</span><span>22:06</span></div>
+            <div class="bubble" style="border-left-color:var(--warn);background:#FFFBF4">
+              补齐了。我现在按这个前提往下算：<b>118 人、福州、招 3 名后端、预算 90 万、带宽 18–24 万</b>。
+              如果中途有哪一步我判断不了，我会停下来告诉你，不会编一个数糊过去。
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:9px;align-items:center;margin-top:6px;padding-top:16px;border-top:1px solid var(--line-2)">
+          <button class="btn primary" data-go="p2"><svg><use href="#i-arrow"/></svg>让它开始推演</button>
+          <span style="font-size:11px;color:var(--faint)">预计 3 步 · 上限 6 步 · 超时 40 秒</span>
+        </div>
+      </div>
+
+      <!-- 右侧：任务理解 -->
+      <div class="card under">
+        <div class="sec"><span class="bar"></span><b>它现在的判断</b><span class="tail">实时</span></div>
+
+        <div class="grp">
+          <div class="gh"><span class="cap">决定性字段</span><span class="cnt">3 / 5</span></div>
+          <ul>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>所在城市<span class="vl">福州</span></li>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>员工总数<span class="vl">118</span></li>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>招聘岗位与人数<span class="vl">3</span></li>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>可用预算<span class="vl">90 万</span></li>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>薪酬带宽<span class="vl">18–24</span></li>
+          </ul>
+        </div>
+
+        <div class="grp">
+          <div class="gh"><span class="cap">修正性字段</span><span class="cnt">1 / 4</span></div>
+          <ul>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>离职率<span class="vl">8.5%</span></li>
+            <li><span class="st wait"><svg><use href="#i-plus"/></svg></span>各族人头分布<span class="vl">估算</span></li>
+            <li><span class="st wait"><svg><use href="#i-plus"/></svg></span>到岗周期<span class="vl">经验值</span></li>
+            <li><span class="st wait"><svg><use href="#i-plus"/></svg></span>招聘渠道成本<span class="vl">缺</span></li>
+          </ul>
+        </div>
+
+        <div class="grp">
+          <div class="gh"><span class="cap">加分性字段</span><span class="cnt">1 / 2</span></div>
+          <ul>
+            <li class="open"><span class="st ok"><svg><use href="#i-check"/></svg></span>分部门构成<span class="vl">62／118</span></li>
+            <li><span class="st wait"><svg><use href="#i-plus"/></svg></span>明年扩编计划<span class="vl">缺</span></li>
+          </ul>
+        </div>
+
+        <div class="grp">
+          <div class="gh"><span class="cap">冲突</span><span class="cnt">1 项</span></div>
+          <ul>
+            <li class="open"><span class="st bad"><svg><use href="#i-warn"/></svg></span>62 人与 118 人不一致<span class="vl">已确认</span></li>
+          </ul>
+        </div>
+
+        <div class="note">
+          缺的这三项我不会硬填。它们会让结论带上「估算」标签，签字前你可以回来补，补完我重算。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== P2 ==================== -->
+<div class="page" id="p2">
+  <div class="wrap">
+    <div class="taskbar">
+      <div>
+        <div class="id">TASK · S1 · 22:06 发起</div>
+        <div class="tt">福州 118 人软件公司 · 下季度招 3 名后端</div>
+        <div class="meta">
+          <span><svg><use href="#i-tool"/></svg>3 步 · 5 次调用</span>
+          <span><svg><use href="#i-clock"/></svg>6.5 ms</span>
+          <span><svg><use href="#i-link"/></svg>5 条依据全可定位</span>
+          <span style="color:var(--warn)"><svg style="stroke:currentColor"><use href="#i-warn"/></svg>2 项降级</span>
+        </div>
+      </div>
+      <div class="st">
+        <span class="pill low"><svg class="ic xs" style="stroke:currentColor"><use href="#i-check"/></svg>已完成</span>
+        <span class="ver" id="verTag">提案 v1</span>
+        <div class="recalc">
+          <span style="font-size:11px;color:var(--sub)">预算改成</span>
+          <input id="budgetIn" value="90">
+          <span class="unit">万</span>
+          <button class="btn ghost sm" id="btnRecalc"><svg><use href="#i-refresh"/></svg>重算</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g3">
+      <!-- 左：提案 -->
+      <div class="card">
+        <div class="sec"><span class="bar"></span><b>它的提案</b><span class="tail" id="propTail">已核对 5 条依据</span></div>
+
+        <div class="verdict" id="verdict">能招，<em>但缓冲太薄。</em></div>
+        <div class="verdict-sub" id="verdictSub">按福州实测 P50 报价，三人的钱花掉九成预算，只剩 6.21 万。这季度只要走一个人，结余就没了。</div>
+
+        <div class="metrics">
+          <div class="m"><div class="k">建议报价</div><div class="v" id="mOffer">16.2<small>万</small></div></div>
+          <div class="m"><div class="k">总成本</div><div class="v" id="mTotal">83.79<small>万</small></div></div>
+          <div class="m"><div class="k">结余</div><div class="v" id="mMargin" style="color:var(--ok)">6.21<small>万</small></div></div>
+        </div>
+
+        <div class="prop">
+          <div class="ph"><span class="nm">① 招什么、招几个</span>
+            <span class="pill hi">先招</span>
+            <span class="acts"><button class="btn ghost sm">改</button></span></div>
+          <div class="why">后端 ×3，L2 级。你现有 118 人里后端是缺口最大的一族，<b>且业务线已排期</b>，再压就影响交付。</div>
+          <div class="flow">
+            <div class="step"><b>定薪定编</b><span>第 2 周</span></div>
+            <div class="step"><b>完成首面</b><span>第 6 周</span></div>
+            <div class="step"><b>发出 offer</b><span>第 9 周</span></div>
+            <div class="step"><b>到岗</b><span id="etaWeek">第 10 周</span></div>
+          </div>
+        </div>
+
+        <div class="prop">
+          <div class="ph"><span class="nm">② 开多少钱</span>
+            <span class="pill low">L1 标准口径</span>
+            <span class="pill low">未倒挂</span>
+            <span class="acts"><button class="btn ghost sm">改</button></span></div>
+          <div class="why">我按 <b>福州后端实测 P50 = 16.2 万</b> 定，没往 P75 靠。理由：样本 30 条刚好卡在门槛上，往高了报没有证据支撑；且 16.2 落在你 18–24 万带宽下沿，<b>不会打破内部平衡</b>。</div>
+          <div class="axis">
+            <div class="rail"></div>
+            <div class="band" style="left:0;width:35.7%"></div>
+            <div class="tick" style="left:0"></div>
+            <div class="tick" style="left:35.7%"></div>
+            <div class="tick" style="left:100%"></div>
+            <div class="tick me" style="left:35.7%"></div>
+            <div class="lab first" style="left:0"><span class="k">P25</span><span class="v">10.2</span></div>
+            <div class="lab" style="left:35.7%"><span class="k">P50</span><span class="v">16.2</span></div>
+            <div class="lab last" style="left:100%"><span class="k">P75</span><span class="v">27.0</span></div>
+          </div>
+        </div>
+
+        <div class="prop">
+          <div class="ph"><span class="nm">③ 钱怎么分</span>
+            <span class="acts"><button class="btn ghost sm">改</button></span></div>
+          <div class="why">按配置的 6 : 3 : 1 起分，再按你的约束改写：<b>文档写明核心岗有流失风险，留人比例提到 3 成</b>。</div>
+          <div class="budget">
+            <div class="donut">
+              <svg viewBox="0 0 100 100" id="donutSvg">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#F0F4F7" stroke-width="13"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#0F4C75" stroke-width="13"
+                  stroke-dasharray="190 264" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#C98A2E" stroke-width="13"
+                  stroke-dasharray="61 264" stroke-dashoffset="-190" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#3D90BF" stroke-width="13"
+                  stroke-dasharray="11 264" stroke-dashoffset="-251" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="ctr"><div class="v" id="donutPct">93%</div><div class="k">预算占用</div></div>
+            </div>
+            <div class="bd">
+              <div class="it"><i style="background:#0F4C75"></i><span class="nm">新招</span><span class="v" id="bdRecruit">60.75</span><span class="pc">72.5%</span></div>
+              <div class="it"><i style="background:#C98A2E"></i><span class="nm">调薪</span><span class="v" id="bdAdjust">19.44</span><span class="pc" id="bdAdjustPc">23.2%</span></div>
+              <div class="it"><i style="background:#3D90BF"></i><span class="nm">留人</span><span class="v" id="bdRetain">3.60</span><span class="pc" id="bdRetainPc">4.3%</span></div>
+            </div>
+          </div>
+          <div class="steps-log" id="logBox">
+            <div class="hd"><svg><use href="#i-layers"/></svg>超预算时的让步顺序</div>
+            <div class="empty" id="logEmpty">当前没有让步 —— 90 万够用。</div>
+            <ol id="logList" style="display:none"></ol>
+          </div>
+        </div>
+
+        <div class="prop">
+          <div class="ph"><span class="nm">④ 走的人怎么办</span>
+            <span class="pill hi">高 0.84</span>
+            <span class="acts"><button class="btn ghost sm">改</button></span></div>
+          <div class="why">七族里后端流失风险最高（<b>0.84</b>），我把它排在干预第一位：4 名骨干调薪 5% 加培训，<b>3.6 万</b>。算法 0.78 次之，但不在本轮编制内，只登记不动钱。</div>
+          <div style="margin-top:4px">
+            <div style="height:24px;border-radius:7px;overflow:hidden;display:flex">
+              <div style="flex:2.2;background:#C0402F;display:grid;place-items:center;color:#fff;font-size:9.5px;font-weight:600">高 2 族</div>
+              <div style="flex:3.4;background:#C98A2E;display:grid;place-items:center;color:#fff;font-size:9.5px;font-weight:600">中 3 族</div>
+              <div style="flex:1.4;background:#3C8A6E;display:grid;place-items:center;color:#fff;font-size:9.5px;font-weight:600">低 2 族</div>
+            </div>
+            <div style="display:flex;gap:12px;font-size:9.5px;color:var(--faint);margin-top:7px">
+              <span>高：后端 0.84 / 算法 0.78</span><span>中：产品 0.55 / 数据 0.48 / 前端 0.41</span>
+            </div>
+          </div>
+          <div class="finding" style="margin-top:11px;background:#FBFCFE;border-color:#E7EFF5">
+            <div class="bd" style="color:var(--sub)">这一块我<b>把握不足</b>：缺各岗位族在岗人数，人数是按总人数估的，金额按培训中位数给的。签字前建议补齐，我在右栏标了。</div>
+          </div>
+        </div>
+
+        <div class="actions" style="display:flex;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)">
+          <button class="btn primary"><svg><use href="#i-doc"/></svg>导出决策建议书</button>
+          <button class="btn ghost"><svg><use href="#i-plus"/></svg>补数据重算</button>
+        </div>
+      </div>
+
+      <!-- 中：思考 -->
+      <div class="card think">
+        <div class="sec"><span class="bar"></span><b>它怎么想的</b><span class="tail">逐步可查</span></div>
+
+        <ul class="tline" id="tline">
+          <li>
+            <span class="dot think"><svg><use href="#i-brain"/></svg></span>
+            <div class="r1"><span class="nm">先规划</span><span class="ms">0 ms</span></div>
+            <div class="say">缺预算、缺带宽、缺分族人头 —— 三个缺口里，<span class="hl">预算和带宽是阻断性的</span>，不补就不该往下算。所以先追问，不先调工具。</div>
+            <div class="res">→ 追问 2 项，均在第 1 轮内完成</div>
+          </li>
+          <li>
+            <span class="dot"><svg><use href="#i-chart"/></svg></span>
+            <div class="r1"><span class="nm">查市场价</span><span class="tool">salary_percentile</span><span class="ms">0.4 ms</span></div>
+            <div class="say">福州 × 后端 → <b>P50 16.2 万</b>，样本 30 条。刚好卡在 30 条门槛，<span class="hl">再多一条异常就掉到全市口径</span>，所以我没敢用 P75 给你撑场面。</div>
+            <div class="res">fallback_level=1 · n_eff=30.0 · 未降级</div>
+          </li>
+          <li>
+            <span class="dot"><svg><use href="#i-risk"/></svg></span>
+            <div class="r1"><span class="nm">算谁会走</span><span class="tool">attrition_risk</span><span class="ms">0.3 ms</span></div>
+            <div class="say">用你自报的 8.5% 校准后：后端 <b>0.84</b> 判高、产品 0.55 中、测试 0.33 中。这里我只给档位，<span class="hl">不给人数</span> —— 因为分族人头是估的。</div>
+            <div class="res">输出档位 3 条 · 人数字段留空 · 标「估算」</div>
+          </li>
+          <li>
+            <span class="dot"><svg><use href="#i-money"/></svg></span>
+            <div class="r1"><span class="nm">算总账</span><span class="tool">budget_calc</span><span class="ms">0.2 ms</span></div>
+            <div class="say">3 × 16.2 × 1.25 = <b>60.75</b>；加调薪 19.44、留人 3.6，合计 <b>83.79</b>，占 90 万的 93%。<span class="hl">合规，但缓冲只有 6.21 万</span>。</div>
+            <div class="res">compliant=true · margin=6.21 · 倒挂检查通过</div>
+          </li>
+          <li>
+            <span class="dot"><svg><use href="#i-flag"/></svg></span>
+            <div class="r1"><span class="nm">找内部约束</span><span class="tool">retrieve_policy</span><span class="ms">0.2 ms</span></div>
+            <div class="say">知识库里翻到两条硬约束：<b>内部调薪上限 10%</b>、招聘管理系数 1.25。报价和分配都按它们卡住，不是我自己定的。</div>
+            <div class="res">命中 2 条 · 附来源定位</div>
+          </li>
+          <li>
+            <span class="dot"><svg><use href="#i-eye"/></svg></span>
+            <div class="r1"><span class="nm">自查</span><span class="ms">0 ms</span></div>
+            <div class="say">核对三件事：报的价在不在带宽内、总数加不加得回来、每条结论有没有出处。<span class="hl">前两项过，第三项 5 条全有定位</span>。两项降级如实写进风险块。</div>
+            <div class="res">5 / 5 依据可定位 · 降级 2 项 · 无硬算字段</div>
+          </li>
+        </ul>
+
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--faint);line-height:1.7">
+          每一步都记了工具名、入参和返回摘要。答辩时可以逐条点开看，不是事后补的日志。
+        </div>
+      </div>
+
+      <!-- 右：证据 -->
+      <div class="card">
+        <div class="sec"><span class="bar"></span><b>凭什么这么说</b><span class="tail">5 条 · 点左栏可定位</span></div>
+
+        <ul class="ev" id="evList">
+          <li class="on"><div class="cl"><svg><use href="#i-chart"/></svg><span>后端 P50 报价 16.2 万</span></div>
+            <div class="lc"><span class="src">市场数据</span><span class="pos">福州 · 后端 · 30 条 · L1</span></div></li>
+          <li><div class="cl"><svg><use href="#i-doc"/></svg><span>预算 90 万来自你的文档</span></div>
+            <div class="lc"><span class="src">企业文档</span><span class="pos">第 7 段</span></div></li>
+          <li><div class="cl"><svg><use href="#i-doc"/></svg><span>离职率 8.5% 来自你的文档</span></div>
+            <div class="lc"><span class="src">企业文档</span><span class="pos">第 9 段</span></div></li>
+          <li><div class="cl"><svg><use href="#i-flag"/></svg><span>招聘管理系数 1.25</span></div>
+            <div class="lc"><span class="src">内部规范</span><span class="pos">recruit_overhead_ratio</span></div></li>
+          <li><div class="cl"><svg><use href="#i-flag"/></svg><span>内部调薪上限 10%</span></div>
+            <div class="lc"><span class="src">内部规范</span><span class="pos">薪酬管理办法 · 第 12 条</span></div></li>
+        </ul>
+
+        <div class="conf">
+          <div class="cap" style="margin-bottom:10px">它对自己结论的把握</div>
+          <div class="row"><span class="lb">市场分位</span><span class="bar"><i style="width:74%;background:#3C8A6E"></i></span><span class="st" style="color:var(--ok)">高</span></div>
+          <div class="row"><span class="lb">预算总账</span><span class="bar"><i style="width:88%;background:#3C8A6E"></i></span><span class="st" style="color:var(--ok)">高</span></div>
+          <div class="row"><span class="lb">风险档位</span><span class="bar"><i style="width:82%;background:#3C8A6E"></i></span><span class="st" style="color:var(--ok)">高</span></div>
+          <div class="row"><span class="lb">留人金额</span><span class="bar"><i style="width:32%;background:#C98A2E"></i></span><span class="st" style="color:var(--warn)">中</span></div>
+          <div class="row"><span class="lb">到岗周期</span><span class="bar"><i style="width:38%;background:#C98A2E"></i></span><span class="st" style="color:var(--warn)">中</span></div>
+        </div>
+
+        <div class="note-line" style="margin-top:12px">
+          中档的两项都是因为字段缺失，不是模型不行。补齐后我重算，会把这两条升到高。
+        </div>
+
+        <div class="finding" style="margin-top:14px;background:var(--brand-soft);border-color:#D3E5F1">
+          <div class="hd" style="color:var(--brand)"><svg><use href="#i-info"/></svg>如果你不按这个方案走</div>
+          <div class="bd" style="color:var(--brand);font-size:11.5px">只招 2 人：总成本降到 <b class="num">63.54 万</b>，结余 26.46 万，但后端交付排期要往后推约 4 周。这个代价你得认。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== P3 ==================== -->
+<div class="page" id="p3">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;gap:16px;margin-bottom:20px">
+      <div>
+        <h1 style="font-size:22px;font-weight:650;letter-spacing:-.3px;margin-bottom:5px">凭什么可信</h1>
+        <p style="font-size:12.5px;color:var(--sub);max-width:720px;line-height:1.7">不靠自述。五个工具真的被调过，十个场景跑了五条路径，去掉市场数据薪资合理性就归零 —— 这比任何指标都更能说明钱花在哪。</p>
+      </div>
+    </div>
+
+    <div class="grid-trust">
+      <div class="card">
+        <div class="sec"><span class="bar"></span><b>五个工具的实测表现</b><span class="tail">纯内存 · 无网络</span></div>
+        <div class="tools">
+          <div class="trow hd"><span>工具</span><span>本次调用</span><span>耗时</span><span>状态</span></div>
+          <div class="trow"><span class="tn">salary_percentile</span><span>1 次</span><span class="ms">0.4 ms</span><span><span class="pill low">正常</span></span></div>
+          <div class="trow"><span class="tn">attrition_risk</span><span>1 次</span><span class="ms">0.3 ms</span><span><span class="pill low">正常</span></span></div>
+          <div class="trow"><span class="tn">budget_calc</span><span>1 次</span><span class="ms">0.2 ms</span><span><span class="pill low">正常</span></span></div>
+          <div class="trow"><span class="tn">retrieve_policy</span><span>1 次</span><span class="ms">0.2 ms</span><span><span class="pill low">正常</span></span></div>
+          <div class="trow"><span class="tn">query_job_market</span><span>1 次</span><span class="ms">0.4 ms</span><span><span class="pill low">正常</span></span></div>
+        </div>
+        <div class="note-line">冷启动 6.5 ms，缓存命中 0.2 ms。工具内部出错一律包成 error 返回，不穿透到 Agent。</div>
+
+        <div class="sec" style="margin-top:22px"><span class="bar"></span><b>一组消融，说明数据值多少钱</b></div>
+        <div style="display:grid;gap:10px">
+          <div style="padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:#FAFCFE">
+            <div style="display:flex;align-items:center;gap:8px;font-size:11.5px">
+              <svg class="ic" style="stroke:var(--danger)"><use href="#i-warn"/></svg>
+              <span style="font-weight:600">去掉市场数据</span>
+              <span style="margin-left:auto;font-family:var(--mono);font-size:11px">
+                <span style="color:var(--faint);text-decoration:line-through">1.00</span>
+                <span style="color:var(--danger);font-weight:600">0.00</span></span>
+            </div>
+            <div style="font-size:10.5px;color:var(--sub);margin-top:4px">薪资合理性直接归零 —— 没有外部价，Agent 只能瞎报。</div>
+          </div>
+          <div style="padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:#FAFCFE">
+            <div style="display:flex;align-items:center;gap:8px;font-size:11.5px">
+              <svg class="ic" style="stroke:var(--danger)"><use href="#i-warn"/></svg>
+              <span style="font-weight:600">去掉风险模型</span>
+              <span style="margin-left:auto;font-family:var(--mono);font-size:11px">
+                <span style="color:var(--faint);text-decoration:line-through">0.483</span>
+                <span style="color:var(--danger);font-weight:600">0.00</span></span>
+            </div>
+            <div style="font-size:10.5px;color:var(--sub);margin-top:4px">风险覆盖归零 —— 方案还是能出，但完全不知道该先救谁。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec"><span class="bar"></span><b>十个场景 × 五条路径</b><span class="tail">全部现场跑出来</span></div>
+        <table class="ev2">
+          <thead><tr><th style="width:34%">路径</th><th>预算合规</th><th>薪资合理</th><th>风险覆盖</th><th>依据完整</th></tr></thead>
+          <tbody>
+            <tr><td>规则基线</td><td class="n">0.600</td><td class="n">0.900</td><td class="n">0.000</td><td class="n">0.000</td></tr>
+            <tr><td>单次提示</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td></tr>
+            <tr class="best"><td>完整 Agent</td><td class="n">0.600</td><td class="n">1.000</td><td class="n">0.483</td><td class="n">0.953</td></tr>
+            <tr><td>消融 · 去市场数据</td><td class="n">0.400</td><td class="n" style="color:var(--danger)">0.000</td><td class="n">0.483</td><td class="n">0.783</td></tr>
+            <tr><td>消融 · 去风险模型</td><td class="n">0.600</td><td class="n">1.000</td><td class="n" style="color:var(--danger)">0.000</td><td class="n">0.917</td></tr>
+          </tbody>
+        </table>
+        <div class="note-line">
+          单次提示四个指标全是 0，因为它连结构化输出都给不出。规则基线能凑合规，但不会说依据 —— 这正是 Agent 与脚本的分界线。
+        </div>
+
+        <div style="margin-top:18px;padding:13px 15px;background:var(--brand-soft);border-radius:10px;font-size:11px;line-height:1.75;color:var(--brand)">
+          <b style="display:block;margin-bottom:4px">这三个空位，是我们和其他方案的区别</b>
+          入口空位：别人要先买系统，我们收一份 Word 就能开始。<br>
+          问题空位：别人在算工资怎么核算，真实断层在「这个岗该开多少」。<br>
+          证据空位：别人停在报模型指标，我们能证明每块数据的价值。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span><svg><use href="#i-money"/></svg>金额统一按万元</span>
+  <span><svg><use href="#i-risk"/></svg>风险分档只作排序，不承诺离职概率</span>
+  <span><svg><use href="#i-info"/></svg>替换成本为代理值，非净收益</span>
+  <span><svg><use href="#i-pin"/></svg>口径降级一律标注，不伪装</span>
+  <span><svg><use href="#i-clock"/></svg>缺数据不硬算，先追问或降级</span>
+</footer>
+
+<script>
+/* 页面切换 */
+document.querySelectorAll("[data-go]").forEach(b=>{
+  b.onclick=()=>{
+    const id=b.dataset.go;
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+    document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("on",n.dataset.go===id));
+    window.scrollTo({top:0,behavior:"instant"});
+  };
+});
+
+/* 冲突选项 */
+["optA","optB"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.onclick=()=>{
+    document.getElementById("optA").classList.toggle("sel",id==="optA");
+    document.getElementById("optB").classList.toggle("sel",id==="optB");
+  };
+});
+
+/* 证据高亮 */
+document.querySelectorAll("#evList li").forEach(li=>li.onclick=()=>li.classList.toggle("on"));
+
+/* ====== 预算重算：真实的让步顺序 ====== */
+const P50=16.2, HEADS=12, COEF=1.25;
+function plan(budget){
+  let people=3, rate=0.10, retain=3.6, notes=[];
+  const recruit=()=>people*P50*COEF;
+  const adjust=()=>HEADS*P50*rate;
+  const total=()=>recruit()+adjust()+retain;
+  if(total()>budget){ rate=0.05; notes.push("让步一：内部调薪 10% → 5%，省 9.72 万"); }
+  if(total()>budget){ retain=1.8; notes.push("让步二：留人只保高风险族，3.6 → 1.80 万"); }
+  if(total()>budget){ people=2; notes.push("让步三：招聘 3 → 2 人，排期约延后 4 周"); }
+  return {people,rate,retain,total:total(),margin:budget-total(),ok:total()<=budget,notes};
+}
+function setDonut(recruit, adjust, retain, budget){
+  const C=264;
+  const cs=document.getElementById("donutSvg").querySelectorAll("circle");
+  const a1=recruit/budget*C, a2=adjust/budget*C, a3=retain/budget*C;
+  cs[1].setAttribute("stroke-dasharray",a1+" "+C);
+  cs[1].setAttribute("stroke-dashoffset",0);
+  cs[2].setAttribute("stroke-dasharray",a2+" "+C);
+  cs[2].setAttribute("stroke-dashoffset",-a1);
+  cs[3].setAttribute("stroke-dasharray",a3+" "+C);
+  cs[3].setAttribute("stroke-dashoffset",-(a1+a2));
+}
+document.getElementById("btnRecalc").onclick=()=>{
+  const b=parseFloat(document.getElementById("budgetIn").value)||90;
+  const p=plan(b);
+  document.getElementById("verTag").textContent="提案 v"+(b===90?1:2);
+  document.getElementById("mTotal").innerHTML=p.total.toFixed(2)+"<small>万</small>";
+  const mg=document.getElementById("mMargin");
+  mg.innerHTML=p.margin.toFixed(2)+"<small>万</small>";
+  mg.style.color=p.margin>8?"var(--ok)":(p.margin>0?"var(--warn)":"var(--danger)");
+  document.getElementById("bdRecruit").textContent=(p.people*P50*COEF).toFixed(2);
+  document.getElementById("bdAdjust").textContent=(HEADS*P50*p.rate).toFixed(2);
+  document.getElementById("bdAdjustPc").textContent=(HEADS*P50*p.rate/p.total*100).toFixed(1)+"%";
+  document.getElementById("bdRetain").textContent=p.retain.toFixed(2);
+  document.getElementById("bdRetainPc").textContent=(p.retain/p.total*100).toFixed(1)+"%";
+  document.getElementById("donutPct").textContent=Math.round(p.total/b*100)+"%";
+  setDonut(p.people*P50*COEF, HEADS*P50*p.rate, p.retain, b);
+  document.getElementById("etaWeek").textContent=p.people===2?"第 14 周":"第 10 周";
+
+  if(b===90){
+    document.getElementById("verdict").innerHTML='能招，<em>但缓冲太薄。</em>';
+    document.getElementById("verdictSub").textContent="按福州实测 P50 报价，三人的钱花掉九成预算，只剩 6.21 万。这季度只要走一个人，结余就没了。";
+  }else if(p.ok && p.margin<2){
+    document.getElementById("verdict").innerHTML='能招，<em>但几乎没缓冲。</em>';
+    document.getElementById("verdictSub").textContent=b+" 万压完只剩 "+p.margin.toFixed(2)+" 万，等于裸奔。只要走一个人，这季度就超支。";
+  }else if(p.ok && p.notes.length<=1){
+    document.getElementById("verdict").innerHTML='能招，<em>一个没少。</em>';
+    document.getElementById("verdictSub").textContent="预算压到 "+b+" 万。我先不动人数 —— 把调薪从 10% 收到 5%，总成本 "+p.total.toFixed(2)+" 万，合规。";
+  }else if(p.ok){
+    document.getElementById("verdict").innerHTML='能招，<em>但要让三次。</em>';
+    document.getElementById("verdictSub").textContent=b+" 万压到这个数，我已经让到底了：最后只招 "+p.people+" 人，后端到岗要往后推约 4 周。";
+  }else{
+    document.getElementById("verdict").innerHTML='这个预算<em>我做不到。</em>';
+    document.getElementById("verdictSub").textContent=b+" 万连砍到 2 人都不够。要么加钱，要么把本轮目标降级成'只补 1 人先顶上'。";
+  }
+
+  const box=document.getElementById("logBox"), ol=document.getElementById("logList"), em=document.getElementById("logEmpty");
+  if(p.notes.length){
+    em.style.display="none"; ol.style.display="block";
+    ol.innerHTML=p.notes.map(n=>"<li>"+n+"</li>").join("");
+  }else{
+    em.style.display="block"; ol.style.display="none";
+  }
+};
+</script>
+</body>
+</html>

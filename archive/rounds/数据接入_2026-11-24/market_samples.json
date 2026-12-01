@@ -1,0 +1,46 @@
+[
+ {
+  "job_family": "后端开发",
+  "city": "深圳",
+  "level": "ALL",
+  "salary_year": 40.0,
+  "company": "字节跳动",
+  "job_title": "Java",
+  "work_year": null,
+  "source": "nowcoder",
+  "job_id": "79f30ec83c1a8f54"
+ },
+ {
+  "job_family": "后端开发",
+  "city": "东莞",
+  "level": "ALL",
+  "salary_year": 41.6,
+  "company": "华为HUAWEI",
+  "job_title": "软件开发工程师",
+  "work_year": null,
+  "source": "nowcoder",
+  "job_id": "c1162aedb1be9afc"
+ },
+ {
+  "job_family": "后端开发",
+  "city": "上海",
+  "level": "ALL",
+  "salary_year": 48.0,
+  "company": "上海华为技术有限公司",
+  "job_title": "后端/数据库开发数据库工程师（实习&秋招）",
+  "work_year": null,
+  "source": "nowcoder",
+  "job_id": "116d08efee303e93"
+ },
+ {
+  "job_family": "算法工程师",
+  "city": "上海",
+  "level": "ALL",
+  "salary_year": 37.5,
+  "company": "华为云",
+  "job_title": "AI算法工程师/推理工程师",
+  "work_year": null,
+  "source": "nowcoder",
+  "job_id": "674ba6d40bb90e42"
+ }
+]

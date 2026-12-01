@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>职途智策 · UI 原型</title>
+<style>
+:root{
+  --ink:#101828;
+  --ink-2:#344054;
+  --sub:#667085;
+  --faint:#98A2B3;
+  --line:#E4E7EC;
+  --line-2:#F2F4F7;
+  --bg:#F7F8FA;
+  --card:#FFFFFF;
+  --brand:#12466B;
+  --brand-2:#1C5F8F;
+  --brand-soft:#EDF4FA;
+  --ok:#0E7A54;
+  --ok-soft:#EAF7F1;
+  --warn:#B54708;
+  --warn-soft:#FFF6ED;
+  --danger:#B42318;
+  --danger-soft:#FEF3F2;
+  --radius:12px;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:13.5px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:28px;
+  padding:0 32px;height:58px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.logo{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15.5px;letter-spacing:.3px;color:var(--brand)}
+.logo .mark{
+  width:22px;height:22px;border-radius:6px;flex:none;
+  background:linear-gradient(140deg,#1C5F8F,#12466B);
+  display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700
+}
+.logo .sub{font-size:11.5px;font-weight:400;color:var(--faint);letter-spacing:0;margin-left:2px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav button{
+  border:0;background:none;font:inherit;font-size:13px;color:var(--sub);
+  padding:7px 14px;border-radius:8px;cursor:pointer;transition:.15s
+}
+.nav button:hover{color:var(--ink);background:var(--line-2)}
+.nav button.on{color:var(--brand);background:var(--brand-soft);font-weight:600}
+.health{
+  display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ok);
+  padding:4px 10px;border:1px solid #C7E7D9;background:var(--ok-soft);border-radius:20px
+}
+.health i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1400px;margin:0 auto;padding:26px 32px 72px}
+.page{display:none}
+.page.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.head{margin-bottom:22px}
+.head h1{font-size:24px;font-weight:650;letter-spacing:-.2px;margin-bottom:5px}
+.head p{color:var(--sub);font-size:13px;max-width:760px}
+
+/* ---------- 卡片 ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;
+}
+.card.pad{padding:18px 20px}
+.card-h{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.card-h b{font-size:13.5px;font-weight:650;letter-spacing:.2px}
+.card-h .idx{
+  width:19px;height:19px;border-radius:5px;background:var(--brand-soft);color:var(--brand);
+  font-size:11px;font-weight:700;display:grid;place-items:center;flex:none
+}
+.card-h .tail{margin-left:auto;font-size:11.5px;color:var(--faint)}
+
+/* ---------- 第一页 ---------- */
+.grid-upload{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+.drop{
+  border:1.5px dashed #C9D3DF;border-radius:var(--radius);background:#FCFDFE;
+  padding:38px 24px;text-align:center;cursor:pointer;transition:.18s
+}
+.drop:hover{border-color:var(--brand-2);background:var(--brand-soft)}
+.drop .ic{
+  width:44px;height:44px;margin:0 auto 14px;border-radius:11px;background:#fff;
+  border:1px solid var(--line);display:grid;place-items:center;font-size:19px;color:var(--brand-2)
+}
+.drop strong{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.drop span{font-size:12px;color:var(--sub);line-height:1.8}
+.tips{margin-top:14px;font-size:11.5px;color:var(--faint);line-height:1.9}
+.tips b{color:var(--ink-2);font-weight:600}
+
+.coverage{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.cov{background:#FAFBFC;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px}
+.cov .n{font-size:19px;font-weight:650;color:var(--brand);line-height:1.3}
+.cov .l{font-size:11px;color:var(--sub);margin-top:1px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{
+  text-align:left;font-weight:600;color:var(--sub);font-size:11.5px;
+  padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+  background:#FAFBFC
+}
+th:first-child{border-radius:7px 0 0 0}
+th:last-child{border-radius:0 7px 0 0}
+td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600;white-space:nowrap}
+td.loc{color:var(--faint);font-size:11.5px}
+td.raw{color:var(--sub);font-size:11.5px;max-width:260px}
+
+.bar{
+  display:flex;gap:9px;align-items:flex-start;border-radius:9px;padding:11px 14px;
+  font-size:12.5px;line-height:1.7;margin:14px 0
+}
+.bar .t{font-weight:650;white-space:nowrap}
+.bar.danger{background:var(--danger-soft);border:1px solid #FBD9D4;color:var(--danger)}
+.bar.warn{background:var(--warn-soft);border:1px solid #FBE3C6;color:var(--warn)}
+.bar.info{background:var(--brand-soft);border:1px solid #D4E4F1;color:var(--brand)}
+
+.ask{display:grid;gap:9px;margin-top:6px}
+.ask .row{
+  display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:center;
+  padding:11px 14px;background:#FAFBFC;border:1px solid var(--line-2);border-radius:9px
+}
+.ask .row label{font-size:12.5px;color:var(--ink-2)}
+.ask .inputs{display:flex;gap:7px;align-items:center}
+input,select{
+  font:inherit;font-size:12.5px;padding:7px 10px;border:1px solid var(--line);
+  border-radius:7px;background:#fff;color:var(--ink);width:100%
+}
+input:focus,select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(28,95,143,.09)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;font-weight:600;
+  padding:9px 17px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:.15s
+}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-2)}
+.btn.ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+.btn.ghost:hover{border-color:#C3CDDA;background:#FCFDFE}
+.btn.mini{padding:4px 11px;font-size:11.5px;font-weight:500}
+.actions{display:flex;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.status{font-size:11.5px;color:var(--faint)}
+
+/* ---------- 第二页 ---------- */
+.toolbar{
+  display:flex;align-items:center;gap:10px;padding:12px 18px;margin-bottom:16px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius)
+}
+.toolbar .status{margin-left:auto}
+.quality{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.q .n{font-size:21px;font-weight:650;line-height:1.25;color:var(--brand)}
+.q .n small{font-size:12px;font-weight:400;color:var(--faint);margin-left:2px}
+.q .l{font-size:11px;color:var(--sub)}
+.q .n.good{color:var(--ok)}
+.q .n.bad{color:var(--danger)}
+
+.g3{display:grid;grid-template-columns:1.15fr .95fr .95fr;gap:16px;align-items:start}
+
+/* 八块方案 */
+.blk{padding:15px 0;border-bottom:1px solid var(--line-2)}
+.blk:first-child{padding-top:0}
+.blk:last-child{border-bottom:0;padding-bottom:0}
+.blk h4{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;
+  margin-bottom:11px;color:var(--ink)
+}
+.blk h4 .n{
+  width:17px;height:17px;border-radius:4px;background:#F2F5F9;color:var(--sub);
+  font-size:10.5px;font-weight:700;display:grid;place-items:center;flex:none
+}
+.blk h4 .tail{margin-left:auto}
+
+.quote{
+  background:#FAFCFE;border-left:2.5px solid var(--brand-2);border-radius:0 8px 8px 0;
+  padding:12px 15px;font-size:13px;line-height:1.95;color:var(--ink-2)
+}
+.quote div+div{margin-top:6px}
+
+/* 薪资区间条 */
+.salary{padding:11px 0;border-bottom:1px dashed var(--line-2)}
+.salary:last-child{border-bottom:0;padding-bottom:0}
+.salary .top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.salary .top b{font-size:12.5px}
+.track{
+  position:relative;height:7px;border-radius:4px;background:#F0F3F6;margin:0 0 7px
+}
+.track .range{position:absolute;height:100%;border-radius:4px;background:linear-gradient(90deg,#D8E8F4,#9FC5E0)}
+.track .mid{position:absolute;top:-4px;width:2px;height:15px;border-radius:2px;background:var(--brand)}
+.track .mid::after{
+  content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;
+  background:var(--brand);border:2px solid #fff;box-shadow:0 0 0 1px var(--brand)
+}
+.scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-bottom:2px}
+.salary .foot{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--sub)}
+.salary .foot b{font-size:14px;color:var(--ink);font-weight:650}
+
+/* 预算 */
+.kv{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;font-size:12.5px;align-items:baseline}
+.kv .k{color:var(--sub);font-size:11.5px}
+.kv .v{font-variant-numeric:tabular-nums}
+.kv .v b{font-size:14px}
+.kv .v .unit{font-size:11px;color:var(--faint);margin-left:2px}
+
+/* 轨迹 */
+.trace{list-style:none;padding:0;position:relative}
+.trace::before{
+  content:"";position:absolute;left:7px;top:9px;bottom:9px;width:1.5px;background:var(--line)
+}
+.trace li{position:relative;padding:0 0 15px 26px}
+.trace li:last-child{padding-bottom:0}
+.trace li .dot{
+  position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--brand-2);display:grid;place-items:center;
+  font-size:8px;color:var(--brand-2);font-weight:700
+}
+.trace li .dot.err{border-color:var(--warn);color:var(--warn)}
+.trace .tool{
+  font-family:var(--mono);font-size:11.5px;color:var(--brand);font-weight:600;
+  background:#F4F8FB;padding:1px 6px;border-radius:4px
+}
+.trace .ms{font-size:10.5px;color:var(--faint);margin-left:6px;font-variant-numeric:tabular-nums}
+.trace .sum{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.7}
+
+/* 依据抽屉 */
+.ev{list-style:none;padding:0}
+.ev li{
+  padding:10px 0;border-bottom:1px dashed var(--line-2);cursor:pointer;border-radius:5px;transition:.15s
+}
+.ev li:last-child{border-bottom:0}
+.ev li:hover{background:#FCFDFE}
+.ev li.on{background:var(--danger-soft);border-left:2.5px solid var(--danger);padding-left:9px}
+.ev .claim{font-size:12.5px;color:var(--ink);display:block;margin-bottom:3px}
+.ev .loc{font-size:11px;color:var(--faint)}
+.ev .src{
+  font-size:10.5px;padding:1px 6px;border-radius:3px;background:var(--brand-soft);color:var(--brand-2);
+  margin-right:5px
+}
+
+/* 表格里的风险 */
+.pill{
+  display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;
+  padding:2px 8px;border-radius:20px;white-space:nowrap
+}
+.pill.hi{background:var(--danger-soft);color:var(--danger)}
+.pill.mid{background:var(--warn-soft);color:var(--warn)}
+.pill.low{background:var(--ok-soft);color:var(--ok)}
+.pill.l1{background:var(--ok-soft);color:var(--ok)}
+.pill.l2{background:var(--warn-soft);color:var(--warn)}
+.pill.l3,.pill.l4{background:var(--danger-soft);color:var(--danger)}
+
+/* ---------- 第三页 ---------- */
+.grid-market{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+.query{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:11px;align-items:end}
+.query .f label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:5px}
+.fam-title{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.fam-title b{font-size:18px;font-weight:650}
+.gauge{margin:24px 0 8px}
+.gauge .axis{
+  position:relative;height:30px;border-radius:8px;overflow:hidden;
+  background:linear-gradient(90deg,#F4F8FC,#E8F0F7 40%,#DCE8F2)
+}
+.gauge .tick{position:absolute;top:0;bottom:0;width:2px;background:var(--brand-2)}
+.gauge .fillzone{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(28,95,143,.10),rgba(28,95,143,.02))}
+.tick-labels{position:relative;height:40px;margin-top:8px}
+.gauge .lbl{
+  position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;color:var(--faint);
+  text-align:center;white-space:nowrap;line-height:1.5
+}
+.gauge .lbl b{display:block;font-size:12px;color:var(--ink);font-weight:600}
+.gauge .lbl.right{transform:translateX(-100%);text-align:right}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:22px}
+.mini .m{background:#FAFBFC;border:1px solid var(--line-2);border-radius:9px;padding:10px 13px}
+.mini .m .l{font-size:11px;color:var(--sub)}
+.mini .m .n{font-size:15px;font-weight:600;margin-top:1px}
+
+footer{
+  max-width:1400px;margin:0 auto;padding:0 32px 34px;color:var(--faint);font-size:11.5px;
+  display:flex;gap:18px;flex-wrap:wrap
+}
+
+@media(max-width:1180px){
+  .grid-upload,.g3,.grid-market{grid-template-columns:1fr}
+  .coverage,.quality{grid-template-columns:repeat(2,1fr)}
+  .query{grid-template-columns:1fr 1fr}
+  .ask .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <span class="mark">职</span>职途智策
+    <span class="sub">多源招聘数据融合与用人决策 Agent</span>
+  </div>
+  <nav class="nav">
+    <button data-go="p1" class="on">上传与画像</button>
+    <button data-go="p2">推演工作台</button>
+    <button data-go="p3">市场与分位</button>
+    <button data-go="p4">求职者视角</button>
+  </nav>
+  <div class="health"><i></i>接口正常</div>
+</div>
+
+<!-- ================= 第一页 ================= -->
+<div class="page on" id="p1">
+  <div class="wrap">
+    <div class="head">
+      <h1>上传企业需求文档</h1>
+      <p>上传一份自有 Word，系统读清组织与人力现状。决定性字段缺失时才追问，单轮最多 3 问、全程最多 2 轮，已读到的字段不会再问。</p>
+    </div>
+
+    <div class="grid-upload">
+      <div>
+        <div class="card">
+          <div class="card-h"><span class="idx">1</span><b>上传文档</b></div>
+          <div class="drop">
+            <div class="ic">↑</div>
+            <strong>点击选择，或把 .docx 拖到这里</strong>
+            <span>单文件不超过 20MB<br>只收 Word 正文，不收扫描件与截图</span>
+          </div>
+          <div class="tips">
+            <b>示例文档：</b>data/mock/sample_s1.docx（118 人 / 福州 / 招 3 名后端 / 预算 90 万）
+          </div>
+          <div class="actions">
+            <button class="btn primary">上传并解析</button>
+            <span class="status">等待选择文件</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-h"><span class="idx">2</span><b>画像确认</b><span class="tail">sample_s1.docx · 118 人</span></div>
+
+          <div class="coverage">
+            <div class="cov"><div class="n num">3/5</div><div class="l">决定性字段</div></div>
+            <div class="cov"><div class="n num">1/4</div><div class="l">修正性字段</div></div>
+            <div class="cov"><div class="n num">1/2</div><div class="l">加分性字段</div></div>
+            <div class="cov"><div class="n num">42</div><div class="l">文本块</div></div>
+          </div>
+
+          <table>
+            <thead><tr><th style="width:118px">字段</th><th style="width:180px">读到的值</th><th style="width:96px">依据位置</th><th>原文片段</th></tr></thead>
+            <tbody>
+              <tr><td class="k">所在城市</td><td>福州</td><td class="loc">文档第 3 段</td><td class="raw">公司总部位于福建省福州市鼓楼区…</td></tr>
+              <tr><td class="k">员工总数</td><td>118 人</td><td class="loc">文档第 3 段</td><td class="raw">目前全公司共有员工 118 人。</td></tr>
+              <tr><td class="k">招聘岗位</td><td>后端开发 × 3</td><td class="loc">文档第 5 段</td><td class="raw">本季度计划招聘后端开发 3 人，工作地点在福州。</td></tr>
+              <tr><td class="k">可用预算</td><td>90.0 万</td><td class="loc">文档第 7 段</td><td class="raw">本季度人力预算核定 90 万元。</td></tr>
+              <tr><td class="k">离职率</td><td>8.5%</td><td class="loc">文档第 9 段</td><td class="raw">近 12 个月累计离职 9 人。</td></tr>
+              <tr><td class="k">薪酬带宽</td><td style="color:var(--faint)">未读到</td><td class="loc">—</td><td class="raw">—</td></tr>
+            </tbody>
+          </table>
+
+          <div class="bar danger">
+            <span class="t">待确认冲突</span>
+            <span>分部门人数合计 62 人，与总数 118 人相差 56 人。系统不替你做取舍，请确认以哪个为准。</span>
+          </div>
+
+          <div class="card-h" style="margin:18px 0 4px"><b style="color:var(--sub);font-size:12px;font-weight:600">需要你补 2 项（剩 2 轮）</b></div>
+          <div class="ask">
+            <div class="row">
+              <label>现有后端岗位的薪酬带宽是多少？决定了提出的报价会不会打破内部平衡。</label>
+              <div class="inputs">
+                <input placeholder="下限 18"><span style="color:var(--faint)">~</span><input placeholder="上限 24"><span style="color:var(--faint);font-size:11.5px">万/年</span>
+              </div>
+            </div>
+            <div class="row">
+              <label>文档里出现两个员工总数，以哪个为准？</label>
+              <div class="inputs">
+                <select><option>118 人（全公司口径）</option><option>62 人（分部门合计）</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" data-go="p2">提交并进入推演</button>
+            <button class="btn ghost">仅提交确认</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 第二页 ================= -->
+<div class="page" id="p2">
+  <div class="wrap">
+    <div class="head">
+      <h1>推演工作台</h1>
+      <p>左栏给出八块可执行结论，中栏是每一步工具调用的实证，右栏是每条结论的出处。点左侧任一族名，右侧自动定位到它引用的数据。</p>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn primary">重新推演</button>
+      <button class="btn ghost">载入示例 S1</button>
+      <button class="btn ghost">导出决策建议书</button>
+      <span class="status">完成 · 3 步 · 5 次工具调用 · 6.5 ms</span>
+    </div>
+
+    <div class="quality">
+      <div class="q"><div class="n num">3<small>/6</small></div><div class="l">工具步数</div></div>
+      <div class="q"><div class="n num">5</div><div class="l">依据条数</div></div>
+      <div class="q"><div class="n num bad">2</div><div class="l">降级项</div></div>
+      <div class="q"><div class="n good">合规</div><div class="l">预算判定</div></div>
+    </div>
+
+    <div class="bar warn">
+      <span class="t">已降级</span>
+      <span>未提供各岗位族在岗人数，风险测算与留人金额按经验估算，签字前请补在岗人数。</span>
+    </div>
+
+    <div class="g3">
+      <!-- 左：八块 -->
+      <div class="card pad">
+        <div class="card-h"><b>方案八块</b><span class="tail">福州 · 118 人 · 预算 90 万</span></div>
+
+        <div class="blk">
+          <h4><span class="n">1</span>结论摘要</h4>
+          <div class="quote">
+            <div>本季度招 3 名后端，按福州实测 P50 定价 16.2 万/年，落在你给的 18–24 万带宽下沿，不会倒挂。</div>
+            <div>总成本 83.79 万，占预算 93%，结余 6.21 万，可以执行。</div>
+            <div>后端是七族里流失风险最高的一族（0.84），建议先锁内部骨干，再开外部招聘。</div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">2</span>招聘组合</h4>
+          <table>
+            <thead><tr><th>岗位族</th><th class="num">人数</th><th>级别</th><th>优先级</th></tr></thead>
+            <tbody>
+              <tr><td class="k">后端开发</td><td class="num">3</td><td>L2</td><td><span class="pill hi">先招</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">3</span>薪资建议<span class="tail"><button class="btn ghost mini">补薪酬带宽</button></span></h4>
+
+          <div class="salary">
+            <div class="top">
+              <b>后端开发</b>
+              <span class="pill l1">标准口径 L1</span>
+              <span class="pill low">在带宽内</span>
+            </div>
+            <div class="scale"><span>P25 10.2</span><span>P50 16.2</span><span>P75 27.0</span></div>
+            <div class="track">
+              <div class="range" style="left:0;width:100%"></div>
+              <div class="mid" style="left:35%"></div>
+            </div>
+            <div class="foot">
+              <b>建议 16.2 万</b><span>区间 10.2 – 27.0 万/年 · 样本 30 条</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">4</span>留人安排<span class="tail"><button class="btn ghost mini">补在岗人数</button></span></h4>
+          <table>
+            <thead><tr><th>岗位族</th><th>风险</th><th class="num">人数</th><th class="num">成本</th></tr></thead>
+            <tbody>
+              <tr><td class="k">后端开发</td><td><span class="pill hi">高 0.84</span></td><td class="num">4</td><td class="num">3.6 万</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">5</span>预算分配</h4>
+          <div class="kv">
+            <div class="k">新招成本</div><div class="v"><b>60.75</b><span class="unit">万</span> <span style="color:var(--faint);font-size:11px">3 人 × 16.2 万 × 1.25 招聘管理系数</span></div>
+            <div class="k">留人成本</div><div class="v"><b>3.60</b><span class="unit">万</span> <span style="color:var(--faint);font-size:11px">4 人 × 5000 调薪 + 4000 培训</span></div>
+            <div class="k">调薪成本</div><div class="v"><b>19.44</b><span class="unit">万</span> <span style="color:var(--faint);font-size:11px">12 人 × 16.2 万 × 10%</span></div>
+            <div class="k">总成本</div><div class="v"><b style="color:var(--brand)">83.79</b><span class="unit">万</span></div>
+            <div class="k">预算 / 结余</div><div class="v">90.00 万 / <span style="color:var(--ok);font-weight:600">6.21 万</span></div>
+            <div class="k">是否合规</div><div class="v"><span class="pill low">合规</span></div>
+            <div class="k">替换成本代理</div><div class="v">20.95<span class="unit">万</span> <span style="color:var(--faint);font-size:11px">总成本 × 25%，代理值非净收益</span></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">6</span>执行路径</h4>
+          <div class="kv">
+            <div class="k">渠道优先级</div><div class="v">内推 → 垂直招聘 → 综合平台</div>
+            <div class="k">到岗周期</div><div class="v">后端开发 6–9 周 <span style="color:var(--faint);font-size:11px">经验区间，非实测</span></div>
+            <div class="k">里程碑</div><div class="v">第 2 周定薪定编 · 第 6 周完成一面 · 第 9 周发出 offer</div>
+          </div>
+          <div style="margin-top:13px">
+            <div style="font-size:11.5px;color:var(--faint);margin-bottom:7px">预算不足时的取舍顺序</div>
+            <ol style="margin:0;padding-left:18px;font-size:12px;color:var(--sub);line-height:2">
+              <li>先把留人预算压到最低，只保高风险族骨干</li>
+              <li>再把调薪幅度从 10% 降到 5%</li>
+              <li>最后才减招聘人数，一次减 1 名</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">7</span>依据链</h4>
+          <ul class="ev" style="margin:0">
+            <li data-fam="后端开发"><span class="claim">后端开发 P50 报价 16.2 万</span><span class="loc"><span class="src">市场数据</span>福州 · 后端 · 样本 30 条 · 口径 L1</span></li>
+            <li><span class="claim">预算 90 万来自企业文档</span><span class="loc"><span class="src">企业文档</span>第 7 段</span></li>
+            <li><span class="claim">离职率 8.5% 来自企业文档</span><span class="loc"><span class="src">企业文档</span>第 9 段</span></li>
+            <li><span class="claim">招聘管理系数 1.25 取自配置</span><span class="loc"><span class="src">内部规范</span>config.yaml · recruit_overhead_ratio</span></li>
+            <li><span class="claim">内部调薪幅度上限 10%</span><span class="loc"><span class="src">内部规范</span>人事薪酬管理办法 第 12 条</span></li>
+          </ul>
+        </div>
+
+        <div class="blk">
+          <h4><span class="n">8</span>风险与假设</h4>
+          <div class="kv">
+            <div class="k">替代值清单</div><div class="v" style="font-size:12px;color:var(--sub)">到岗周期取经验区间；留人成本按培训均值估算；替换成本为代理值</div>
+            <div class="k">数据缺口</div><div class="v" style="font-size:12px;color:var(--sub)">缺各岗位族在岗人数；缺企业自报离职分族数据</div>
+            <div class="k">不适用情形</div><div class="v" style="font-size:12px;color:var(--sub)">城市样本低于 30 条时，报价不得作为定价依据</div>
+          </div>
+          <div class="bar info" style="margin:13px 0 0">
+            <span>风险档位只作排序与干预优先级，不承诺具体离职概率。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中：轨迹 -->
+      <div class="card pad">
+        <div class="card-h"><b>推理轨迹</b><span class="tail">3 步 · 5 调用</span></div>
+        <p style="font-size:11.5px;color:var(--faint);margin:-8px 0 16px">每一次工具调用都留痕，这是「可溯源」的实证，不是运行日志。</p>
+
+        <ul class="trace">
+          <li>
+            <span class="dot">1</span>
+            <span class="tool">salary_percentile</span><span class="ms">0.4 ms</span>
+            <span class="sum">福州 · 后端 → P50 16.2 万，样本 30 条，口径 L1，未降级。</span>
+          </li>
+          <li>
+            <span class="dot">2</span>
+            <span class="tool">attrition_risk</span><span class="ms">0.3 ms</span>
+            <span class="sum">企业离职率 8.5% 校准后，后端 0.84 判为高，产品运营 0.55 为中，测试运维 0.33 为中。</span>
+          </li>
+          <li>
+            <span class="dot">3</span>
+            <span class="tool">budget_calc</span><span class="ms">0.2 ms</span>
+            <span class="sum">3 人 × 16.2 万 × 1.25 = 60.75 万；加留人与调薪合计 83.79 万，结余 6.21 万，合规。</span>
+          </li>
+          <li>
+            <span class="dot">4</span>
+            <span class="tool">retrieve_policy</span><span class="ms">0.2 ms</span>
+            <span class="sum">命中内部调薪上限 10%、招聘管理系数 1.25 两条内部规范，作为报价约束。</span>
+          </li>
+          <li>
+            <span class="dot err">5</span>
+            <span class="tool">attrition_risk</span><span class="ms">—</span>
+            <span class="sum">缺各岗位族在岗人数，风险只给档位不给人数，留人金额按经验估算。</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 右：依据 -->
+      <div class="card pad">
+        <div class="card-h"><b>依据抽屉</b><span class="tail">5 条 · 均可定位</span></div>
+        <p style="font-size:11.5px;color:var(--faint);margin:-8px 0 14px">每条结论都能回溯到文档段落或数据字段。点左栏族名可定位。</p>
+
+        <ul class="ev" id="evList">
+          <li class="on"><span class="claim">后端开发 P50 报价 16.2 万</span><span class="loc"><span class="src">市场数据</span>福州 · 后端 · 样本 30 条 · 口径 L1</span></li>
+          <li><span class="claim">预算 90 万来自企业文档</span><span class="loc"><span class="src">企业文档</span>第 7 段</span></li>
+          <li><span class="claim">离职率 8.5% 来自企业文档</span><span class="loc"><span class="src">企业文档</span>第 9 段</span></li>
+          <li><span class="claim">招聘管理系数 1.25 取自配置</span><span class="loc"><span class="src">内部规范</span>config.yaml · recruit_overhead_ratio</span></li>
+          <li><span class="claim">内部调薪幅度上限 10%</span><span class="loc"><span class="src">内部规范</span>人事薪酬管理办法 第 12 条</span></li>
+        </ul>
+
+        <div class="bar danger" style="margin:16px 0 0">
+          <span class="t">必须提示</span>
+          <span>到岗周期与留人成本属经验估算，写进建议书时已标「估算」，不得当作实测数据对外引用。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 第三页 ================= -->
+<div class="page" id="p3">
+  <div class="wrap">
+    <div class="head">
+      <h1>市场薪资与分位</h1>
+      <p>口径会如实标注。同城同族才是标准口径，退到全市、区域、全国都写明层级，不伪装成标准口径。</p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="query">
+        <div class="f"><label>岗位族</label><select><option>后端</option><option>前端</option><option>算法</option><option>数据</option><option>测试运维</option><option>产品运营</option><option>设计</option></select></div>
+        <div class="f"><label>城市</label><select><option>福州</option><option>厦门</option><option>杭州</option><option>上海</option><option>深圳</option><option>北京</option><option>广州</option><option>成都</option></select></div>
+        <div class="f"><label>级别（可选）</label><select><option>不限</option><option>L1 应届</option><option>L2 初级</option><option>L3 中级</option><option>L4 高级</option></select></div>
+        <button class="btn primary">查询</button>
+      </div>
+    </div>
+
+    <div class="grid-market">
+      <div class="card">
+        <div class="fam-title">
+          <b>福州 · 后端</b>
+          <span class="pill l1">标准口径 L1</span>
+          <span style="font-size:11.5px;color:var(--faint);margin-left:auto">更新于 2026-11-24</span>
+        </div>
+
+        <div class="gauge">
+          <div class="axis">
+            <div class="fillzone" style="width:100%"></div>
+            <div class="tick" style="left:35%"></div>
+          </div>
+          <div class="tick-labels">
+            <span class="lbl" style="left:0;transform:none"><b>P25</b>10.2 万</span>
+            <span class="lbl" style="left:35%"><b>P50</b>16.2 万</span>
+            <span class="lbl right" style="left:100%"><b>P75</b>27.0 万</span>
+          </div>
+        </div>
+
+        <div class="mini">
+          <div class="m"><div class="l">样本量</div><div class="n num">30 条</div></div>
+          <div class="m"><div class="l">有效样本 n_eff</div><div class="n num">30.0</div></div>
+          <div class="m"><div class="l">口径层级</div><div class="n">L1</div></div>
+        </div>
+
+        <div class="bar info" style="margin-top:20px">
+          <span>P50 落在企业带宽 18–24 万的下沿。若以 P50 定薪，不会打破内部平衡；若招不到人，上限可谈到 P75 内。</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><b>市场样本</b><span class="tail">命中 30 条 · 展示前 8 条</span></div>
+        <table>
+          <thead><tr><th>公司</th><th>岗位</th><th class="num">年包</th><th>年限</th></tr></thead>
+          <tbody>
+            <tr><td>某国内大型电子商务公司</td><td>JAVA 供应链研发高级经理</td><td class="num">138.0</td><td>10 年以上</td></tr>
+            <tr><td>某股份制银行科技子公司</td><td>后端开发工程师</td><td class="num">32.4</td><td>5-10 年</td></tr>
+            <tr><td>某通信设备上市公司</td><td>Java 开发工程师</td><td class="num">26.0</td><td>3-5 年</td></tr>
+            <tr><td>某省内软件服务商</td><td>服务端开发</td><td class="num">21.6</td><td>3-5 年</td></tr>
+            <tr><td>某政务信息化集成商</td><td>Java 后端</td><td class="num">19.2</td><td>1-3 年</td></tr>
+            <tr><td>某中型 SaaS 公司</td><td>后端开发</td><td class="num">16.8</td><td>1-3 年</td></tr>
+            <tr><td>某创业团队</td><td>Java 工程师</td><td class="num">14.4</td><td>1-3 年</td></tr>
+            <tr><td>某外包服务商</td><td>初级后端</td><td class="num">10.8</td><td>1 年以内</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--faint);margin-top:12px">年包口径 = 中位月薪 × 发薪月数，单位万元每年。薪资来自招聘平台公开岗位卡片。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 第四页 ================= -->
+<div class="page" id="p4">
+  <div class="wrap">
+    <div class="head">
+      <h1>求职者视角</h1>
+      <p>同一份市场数据换一个问法：这个岗位在福州值多少钱，你该往哪个价位谈。只复用薪资分位接口，不做新推理。</p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="query">
+        <div class="f"><label>岗位族</label><select><option>后端</option><option>前端</option><option>算法</option></select></div>
+        <div class="f"><label>城市</label><select><option>福州</option><option>厦门</option><option>杭州</option></select></div>
+        <div class="f"><label>你的工作年限</label><select><option>0-1 年</option><option selected>2-3 年</option><option>4-6 年</option><option>7 年以上</option></select></div>
+        <button class="btn primary">看行情</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="fam-title">
+        <b>福州 · 后端</b>
+        <span class="pill l1">标准口径 L1</span>
+      </div>
+
+      <div class="gauge">
+        <div class="axis">
+          <div class="fillzone" style="width:100%"></div>
+          <div class="tick" style="left:35%"></div>
+        </div>
+        <div class="tick-labels">
+          <span class="lbl" style="left:0;transform:none"><b>P25</b>10.2 万</span>
+          <span class="lbl" style="left:35%"><b>P50</b>16.2 万</span>
+          <span class="lbl right" style="left:100%"><b>P75</b>27.0 万</span>
+        </div>
+      </div>
+
+      <div class="mini">
+        <div class="m"><div class="l">市场中位</div><div class="n num">16.2 万</div></div>
+        <div class="m"><div class="l">你的参考区间 <span class="pill l2" style="font-size:9.5px">经验推算</span></div><div class="n num">12.2 – 17.9 万</div></div>
+        <div class="m"><div class="l">样本</div><div class="n num">30 条</div></div>
+      </div>
+
+      <div class="quote" style="margin-top:20px">
+        2–3 年这个段位，谈到 P50 附近（16 万左右）是合理区间，低于 P25 就该继续看机会。你在福州，这个价位的岗位供给不算紧张，可以多比几家。
+      </div>
+      <p style="font-size:11px;color:var(--faint);margin-top:12px">价位来自招聘平台公开岗位卡片，年包口径，不构成薪酬承诺。「你的参考区间」按年限经验推算，非实测。</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>金额单位：人民币元，界面统一按万元展示</span>
+  <span>风险分档仅作排序与干预优先级，不承诺离职概率</span>
+  <span>替换成本为代理值，非净收益</span>
+  <span>口径降级一律标注，不伪装为标准口径</span>
+</footer>
+
+<script>
+document.querySelectorAll("[data-go]").forEach(b=>{
+  b.onclick=()=>{
+    const id=b.dataset.go;
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+    document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("on",n.dataset.go===id));
+    window.scrollTo({top:0});
+  };
+});
+document.querySelectorAll("#evList li").forEach(li=>{
+  li.onclick=()=>li.classList.toggle("on");
+});
+document.querySelectorAll('[data-fam]').forEach(el=>{
+  el.style.cursor="pointer";
+  el.onclick=()=>{
+    document.querySelectorAll("#evList li").forEach(li=>{
+      li.classList.toggle("on", li.textContent.includes(el.dataset.fam));
+    });
+  };
+});
+</script>
+</body>
+</html>

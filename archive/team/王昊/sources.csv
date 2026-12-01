@@ -1,0 +1,6 @@
+source_id,来源名称,网址,许可条款,字段对应关系,获取方式,用途,状态,登记时间,备注
+SRC-001,人力资源和社会保障部《企业薪酬调查信息（2025年）》,https://www.mohrss.gov.cn/SYrlzyhshbzb/laodongguanxi_/fwyd/202607/t20260708_579822.html,政府公开信息；免费查阅；引用须注明来源；未见禁止性条款,职业代码/职业名称→job_family；10%/25%/50%/75%/90% 分位→分位基准；单位万元/年 与契约一致,网页直接阅读与打印；无登录、无付费,基准源,已登记,2026-11-22,聚合口径；无公司/城市/岗位明细；不产生记录级样本
+SRC-002,牛客网 校招职位推荐页,https://www.nowcoder.com/jobs/recommend/campus,站点服务条款；robots 未禁 /jobs,招聘卡片文本→job_title/company/city/education/salary_raw；薪资形如 16-26K * 15薪,浏览器渲染后读取可见文本；无需登录,采集源,在用（样本 20 条）,2026-11-22,page 参数无效；单页固定 20 条不可累加
+SRC-003,BOSS直聘,https://www.zhipin.com,站点服务条款；robots 含 Disallow: *?city=*,列表接口必需 city 参数→命中禁则,encryptJobId/brandName/jobName/salaryDesc/cityName 等→契约全字段,授权登录会话读取,主源,暂停,2026-11-22,实测 security.html?code=37 风控；未绕过
+SRC-004,拉勾网,https://www.lagou.com,站点服务条款,positionName/companyFullName/salary/workYear 等→契约字段,positionAjax 接口,第一兜底,暂停,2026-11-22,前置阿里云 WAF；请求 robots.txt 即返回滑动验证页
+SRC-005,实习僧,https://www.shixiseng.com,robots.txt 为空（无声明）,name/cname/minsalary/maxsalary→job_title/company/salary_raw 等,浏览器渲染后读取,选补（仅日薪）,待验证,2026-11-22,薪资位于压缩的 __NUXT__ 载荷；静态文本无 元/天 命中

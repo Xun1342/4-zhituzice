@@ -1,0 +1,97 @@
+{
+  "base": "http://127.0.0.1:5000",
+  "passed": 18,
+  "total": 18,
+  "steps": [
+    {
+      "step": "GET /",
+      "ok": true,
+      "detail": "200 19298B"
+    },
+    {
+      "step": "GET /workbench",
+      "ok": true,
+      "detail": "200 27811B"
+    },
+    {
+      "step": "GET /market",
+      "ok": true,
+      "detail": "200 9632B"
+    },
+    {
+      "step": "GET /mirror",
+      "ok": true,
+      "detail": "200 8876B"
+    },
+    {
+      "step": "GET /api/health",
+      "ok": true,
+      "detail": "tools=5"
+    },
+    {
+      "step": "GET /api/percentile 福州后端",
+      "ok": true,
+      "detail": "p50=18.2 n=82 n_eff=74.9 L1"
+    },
+    {
+      "step": "设计族样本门槛标注",
+      "ok": true,
+      "detail": "有效样本 28.6 条，低于 30 条门槛：按计划书口径该格应降一级，这里保留实测数字并显式标注，不静默当标准口径"
+    },
+    {
+      "step": "GET /api/market + 技能簇",
+      "ok": true,
+      "detail": "total=82 kw=['开发', '技术', '系统']"
+    },
+    {
+      "step": "GET /api/image-channel",
+      "ok": true,
+      "detail": "keys=['char_acc_avg', 'engine', 'hit', 'needs_review']"
+    },
+    {
+      "step": "POST /api/upload",
+      "ok": true,
+      "detail": "file_id=e57b6fe4"
+    },
+    {
+      "step": "POST /api/extract",
+      "ok": true,
+      "detail": "字段 ['budget', 'city', 'employees', 'positions', 'salary_band', 'turnover_count']，缺失 []，冲突 0"
+    },
+    {
+      "step": "抽取值核对",
+      "ok": true,
+      "detail": "employees=120 budget=900000.0 band={'max': 286000.0, 'min': 195000.0}"
+    },
+    {
+      "step": "POST /api/complete",
+      "ok": true,
+      "detail": "merged keys=['budget', 'city', 'employees', 'positions', 'salary_band', 'turnover_count', 'turnover_rate'] still_missing=[]"
+    },
+    {
+      "step": "POST /api/plan",
+      "ok": true,
+      "detail": "总成本=682500.0 依据=4 步数=3"
+    },
+    {
+      "step": "风险降级（文档未给分族在岗）",
+      "ok": true,
+      "detail": "缺 headcount_by_family 时风险工具跳过，不编造敞口，属预期降级"
+    },
+    {
+      "step": "风险敞口（补分族在岗后）",
+      "ok": true,
+      "detail": "预计流失=4.5 b=0.9305 留人条目=1 步数=4"
+    },
+    {
+      "step": "POST /api/export",
+      "ok": true,
+      "detail": "export_id=86cdb0e8"
+    },
+    {
+      "step": "GET 建议书下载",
+      "ok": true,
+      "detail": "200 40711B"
+    }
+  ]
+}

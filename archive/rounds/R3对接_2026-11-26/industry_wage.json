@@ -1,0 +1,38 @@
+{
+ "as_of": "2026-11-26",
+ "note": "R3 industry_wage.csv 120 条中仅福建省 IT 门类 4 条随包可见",
+ "rows": [
+  {
+   "year": 2023,
+   "unit_type": "城镇非私营单位",
+   "industry": "信息传输、软件和信息技术服务业",
+   "region": "福建省",
+   "avg_wage": 165488.0,
+   "growth": 0.0744
+  },
+  {
+   "year": 2024,
+   "unit_type": "城镇非私营单位",
+   "industry": "信息传输、软件和信息技术服务业",
+   "region": "福建省",
+   "avg_wage": 167438.0,
+   "growth": 0.0118
+  },
+  {
+   "year": 2023,
+   "unit_type": "城镇私营单位",
+   "industry": "信息传输、软件和信息技术服务业",
+   "region": "福建省",
+   "avg_wage": 111298.0,
+   "growth": 0.159
+  },
+  {
+   "year": 2024,
+   "unit_type": "城镇私营单位",
+   "industry": "信息传输、软件和信息技术服务业",
+   "region": "福建省",
+   "avg_wage": 103295.0,
+   "growth": -0.0719
+  }
+ ]
+}
