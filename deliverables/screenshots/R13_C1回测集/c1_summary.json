@@ -1,0 +1,26 @@
+{
+ "dataset": "c1_real_companies_20",
+ "rows": 20,
+ "runnable": 20,
+ "runnable_rate": 1.0,
+ "annual_pay_rows": 7,
+ "gap_mean_wan": 1.63,
+ "gap_median_wan": -2.5,
+ "legal_per_case_mean": 3.5,
+ "competitor_available_rate": 0.4,
+ "risk_basis_company_actual": 0,
+ "risk_basis_industry": 0,
+ "risk_skipped_no_headcount": 20,
+ "offer_missing": 1,
+ "budget_provided": 0,
+ "still_hiring_states": {
+  "在招（30 天内更新）": 5,
+  "样本内可见（发布时间未标）": 9,
+  "近期在招（1 年内更新）": 6
+ },
+ "caveats": [
+  "文档层：年报字段与招聘卡片均为真实数据，带可核来源链接",
+  "决策层：招聘 HC 与预算未公开，HC 用在招卡片条数代理并标注，预算按未提供处理",
+  "结果层：只有公开代理（是否仍在招、年报人均薪酬差），没有录用结果，不得称为命中率"
+ ]
+}

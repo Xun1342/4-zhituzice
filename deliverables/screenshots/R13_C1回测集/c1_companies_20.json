@@ -1,0 +1,2179 @@
+{
+ "dataset": "c1_real_companies_20",
+ "generated": "2026-11-27",
+ "rows": 20,
+ "annual_rows": 7,
+ "caveats": [
+  "文档层：年报字段与招聘卡片均为真实数据，带可核来源链接",
+  "决策层：招聘 HC 与预算未公开，HC 用在招卡片条数代理并标注，预算按未提供处理",
+  "结果层：只有公开代理（是否仍在招、年报人均薪酬差），没有录用结果，不得称为命中率"
+ ],
+ "items": [
+  {
+   "id": "C01",
+   "name": "星网锐捷",
+   "stock_code": "002396.SZ",
+   "year": 2025,
+   "city": "福州",
+   "employees": 10304,
+   "annual_avg_pay_wan": 40.02,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-03-28/1225044636.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "硬件测试工程师",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-22",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/468711"
+    },
+    {
+     "job_title": "产品运营专员",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "3-5年",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1936477857.shtml"
+    },
+    {
+     "job_title": "前端架构师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "8年以上",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1979471323.shtml"
+    },
+    {
+     "job_title": "网络协议开发工程师",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "1年以上",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1979084653.shtml"
+    },
+    {
+     "job_title": "高级大数据开发工程师",
+     "job_family": "数据",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1978834285.shtml"
+    },
+    {
+     "job_title": "物理AI算法专家",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "5-10年",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1984151097.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】星网锐捷（002396.SZ），在职员工 10304 人；人均薪酬 40.02 万元/年；研发投入占比 0.4663；营收/人 185.92 万元。来源：http://static.cninfo.com.cn/finalpage/2026-03-28/1225044636.PDF\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 54 条）】\n1) 测试运维 · 福州 · 年限未标 · 级别未标 · 2026-09-22 · nowcoder_school · https://www.nowcoder.com/jobs/detail/468711\n2) 产品运营 · 福州 · 3-5年 · L3 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1936477857.shtml\n3) 前端 · 福州 · 8年以上 · 级别未标 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1979471323.shtml\n4) 后端 · 福州 · 1年以上 · L2 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1979084653.shtml\n5) 数据 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1978834285.shtml\n6) 算法 · 福州 · 5-10年 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1984151097.shtml",
+   "context": {
+    "company_name": "星网锐捷",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 3,
+      "level": "L3"
+     }
+    ],
+    "employees": 10304
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 18 条在招卡片取 3 人代理",
+    "测试运维 HC 未公开，按该族在样本中的 13 条在招卡片取 3 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-09-22",
+      "days_since": 66,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": 40.02,
+     "annual_revenue_per_head_wan": 185.92,
+     "rd_ratio": 0.4663,
+     "cards_matched": 54
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C02",
+   "name": "新大陆",
+   "stock_code": "000997.SZ",
+   "year": 2024,
+   "city": "福州",
+   "employees": 6703,
+   "annual_avg_pay_wan": 23.49,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2025-04-23/1223219416.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "机器视觉产品经理",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1951106797.shtml"
+    },
+    {
+     "job_title": "数据仓库工程师",
+     "job_family": "数据",
+     "city": "福州",
+     "work_year": "1-3年",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1986301413.shtml"
+    },
+    {
+     "job_title": "算法工程师",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "1-3年",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1986717893.shtml"
+    },
+    {
+     "job_title": "ID总监",
+     "job_family": "设计",
+     "city": "福州",
+     "work_year": "10年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1981069473.shtml"
+    },
+    {
+     "job_title": "产品市场经理",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "3-5年",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1927005455.shtml"
+    },
+    {
+     "job_title": "产品专员/助理",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "2年以上",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1983755799.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2024 年报摘要】新大陆（000997.SZ），在职员工 6703 人；人均薪酬 23.49 万元/年；研发投入占比 0.5362；营收/人 115.55 万元。来源：http://static.cninfo.com.cn/finalpage/2025-04-23/1223219416.PDF\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 6 条）】\n1) 产品运营 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1951106797.shtml\n2) 数据 · 福州 · 1-3年 · L2 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1986301413.shtml\n3) 算法 · 福州 · 1-3年 · L2 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1986717893.shtml\n4) 设计 · 福州 · 10年以上 · L4 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1981069473.shtml\n5) 产品运营 · 福州 · 3-5年 · L3 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1927005455.shtml\n6) 产品运营 · 福州 · 2年以上 · L2 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1983755799.shtml",
+   "context": {
+    "company_name": "新大陆",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "产品运营",
+      "headcount": 3,
+      "level": "L4"
+     },
+     {
+      "job_family": "数据开发",
+      "headcount": 1,
+      "level": "L2"
+     }
+    ],
+    "employees": 6703
+   },
+   "context_notes": [
+    "产品运营 HC 未公开，按该族在样本中的 3 条在招卡片取 3 人代理",
+    "数据开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": 23.49,
+     "annual_revenue_per_head_wan": 115.55,
+     "rd_ratio": 0.5362,
+     "cards_matched": 6
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C03",
+   "name": "顶点软件",
+   "stock_code": "603383.SH",
+   "year": 2025,
+   "city": "福州",
+   "employees": 1672,
+   "annual_avg_pay_wan": 20.04,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-04-16/1225107714.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "前端开发工程师(IOB01H06)",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "1-5年",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1974199261.shtml"
+    },
+    {
+     "job_title": "软件测试工程师(AMB01G08)",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "1年以上",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1977416783.shtml"
+    },
+    {
+     "job_title": "数据库开发工程师(TLB01H18)",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "1-3年",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1977733679.shtml"
+    },
+    {
+     "job_title": "软件测试工程师",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1980384521.shtml"
+    },
+    {
+     "job_title": "数据库开发工程师",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1945214933.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】顶点软件（603383.SH），在职员工 1672 人；人均薪酬 20.04 万元/年；研发投入占比 0.3517；营收/人 34.78 万元。来源：http://static.cninfo.com.cn/finalpage/2026-04-16/1225107714.PDF\n\n【文档 B｜在招岗位卡片（真实样本 5 条，共匹配 5 条）】\n1) 前端 · 福州 · 1-5年 · 级别未标 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1974199261.shtml\n2) 测试运维 · 福州 · 1年以上 · L2 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1977416783.shtml\n3) 算法 · 福州 · 1-3年 · L2 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1977733679.shtml\n4) 测试运维 · 福州 · 年限未标 · 级别未标 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1980384521.shtml\n5) 算法 · 福州 · 年限未标 · 级别未标 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1945214933.shtml",
+   "context": {
+    "company_name": "顶点软件",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "测试运维",
+      "headcount": 2,
+      "level": "L2"
+     },
+     {
+      "job_family": "算法工程师",
+      "headcount": 2,
+      "level": "L2"
+     }
+    ],
+    "employees": 1672
+   },
+   "context_notes": [
+    "测试运维 HC 未公开，按该族在样本中的 2 条在招卡片取 2 人代理",
+    "算法工程师 HC 未公开，按该族在样本中的 2 条在招卡片取 2 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": 20.04,
+     "annual_revenue_per_head_wan": 34.78,
+     "rd_ratio": 0.3517,
+     "cards_matched": 5
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C04",
+   "name": "网龙",
+   "stock_code": "0777.HK",
+   "year": 2025,
+   "city": "福州",
+   "employees": 3994,
+   "annual_avg_pay_wan": null,
+   "annual_source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800524.pdf",
+   "provenance": {
+    "employees": "annual_report_pdf(revenue:p175; employees:p120; eb:p219)",
+    "revenue": "annual_report_pdf(revenue:p175; employees:p120; eb:p219)",
+    "cash_to_employees": "missing(港股无此科目)",
+    "rd_ratio": "missing",
+    "avg_pay": "missing(口径不可比)",
+    "rev_per_head": "computed(revenue/employees, from supplement revenue:p175; employees:p120; eb:p219)"
+   },
+   "cards": [
+    {
+     "job_title": "web高级软件开发工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "3-5年",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1950226365.shtml"
+    },
+    {
+     "job_title": "软件工程师（PHP）",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "1-3年",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1963925639.shtml"
+    },
+    {
+     "job_title": "高级数据分析师",
+     "job_family": "数据",
+     "city": "福州",
+     "work_year": "5-10年",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1948458775.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】网龙（0777.HK），在职员工 3994 人；人均薪酬 未披露 万元/年；研发投入占比 未披露；营收/人 112.04 万元。来源：https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800524.pdf\n\n【文档 B｜在招岗位卡片（真实样本 3 条，共匹配 3 条）】\n1) 前端 · 福州 · 3-5年 · L3 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1950226365.shtml\n2) 后端 · 福州 · 1-3年 · L2 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1963925639.shtml\n3) 数据 · 福州 · 5-10年 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1948458775.shtml",
+   "context": {
+    "company_name": "网龙",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "前端开发",
+      "headcount": 1,
+      "level": "L3"
+     },
+     {
+      "job_family": "后端开发",
+      "headcount": 1,
+      "level": "L2"
+     }
+    ],
+    "employees": 3994
+   },
+   "context_notes": [
+    "前端开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理",
+    "后端开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": 112.04,
+     "rd_ratio": null,
+     "cards_matched": 3
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C05",
+   "name": "软通动力",
+   "stock_code": "301236.SZ",
+   "year": 2025,
+   "city": "厦门",
+   "employees": 91849,
+   "annual_avg_pay_wan": 19.13,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-04-25/1225192662.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "数据分析",
+     "job_family": "数据",
+     "city": "厦门",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1980105971.shtml"
+    },
+    {
+     "job_title": "运维项目经理",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1979227959.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】软通动力（301236.SZ），在职员工 91849 人；人均薪酬 19.13 万元/年；研发投入占比 0.0344；营收/人 38.2 万元。来源：http://static.cninfo.com.cn/finalpage/2026-04-25/1225192662.PDF\n\n【文档 B｜在招岗位卡片（真实样本 2 条，共匹配 2 条）】\n1) 数据 · 厦门 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1980105971.shtml\n2) 测试运维 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1979227959.shtml",
+   "context": {
+    "company_name": "软通动力",
+    "city": "厦门",
+    "positions": [
+     {
+      "job_family": "数据开发",
+      "headcount": 1,
+      "level": "L4"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 1,
+      "level": "L4"
+     }
+    ],
+    "employees": 91849
+   },
+   "context_notes": [
+    "数据开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理",
+    "测试运维 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": 19.13,
+     "annual_revenue_per_head_wan": 38.2,
+     "rd_ratio": 0.0344,
+     "cards_matched": 2
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C06",
+   "name": "东软集团",
+   "stock_code": "600718.SH",
+   "year": 2025,
+   "city": "福州",
+   "employees": 23737,
+   "annual_avg_pay_wan": 19.7,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-04-23/1225153302.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "福州医疗java开发工程师",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "3年以上",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1986944383.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】东软集团（600718.SH），在职员工 23737 人；人均薪酬 19.7 万元/年；研发投入占比 0.2158；营收/人 50.71 万元。来源：http://static.cninfo.com.cn/finalpage/2026-04-23/1225153302.PDF\n\n【文档 B｜在招岗位卡片（真实样本 1 条，共匹配 1 条）】\n1) 后端 · 福州 · 3年以上 · L3 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1986944383.shtml",
+   "context": {
+    "company_name": "东软集团",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 1,
+      "level": "L3"
+     }
+    ],
+    "employees": 23737
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": 19.7,
+     "annual_revenue_per_head_wan": 50.71,
+     "rd_ratio": 0.2158,
+     "cards_matched": 1
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C07",
+   "name": "科大讯飞",
+   "stock_code": "002230.SZ",
+   "year": 2025,
+   "city": "深圳",
+   "employees": 16818,
+   "annual_avg_pay_wan": 26.87,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "Java开发工程师",
+     "job_family": "后端",
+     "city": "深圳",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-03-31",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/443763"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】科大讯飞（002230.SZ），在职员工 16818 人；人均薪酬 26.87 万元/年；研发投入占比 0.597；营收/人 161.17 万元。来源：http://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF\n\n【文档 B｜在招岗位卡片（真实样本 1 条，共匹配 1 条）】\n1) 后端 · 深圳 · 年限未标 · 级别未标 · 2026-03-31 · nowcoder_school · https://www.nowcoder.com/jobs/detail/443763",
+   "context": {
+    "company_name": "科大讯飞",
+    "city": "深圳",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 1,
+      "level": "L2"
+     }
+    ],
+    "employees": 16818
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-03-31",
+      "days_since": 241,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": 26.87,
+     "annual_revenue_per_head_wan": 161.17,
+     "rd_ratio": 0.597,
+     "cards_matched": 1
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C08",
+   "name": "用友网络",
+   "stock_code": "600588.SH",
+   "year": 2025,
+   "city": "厦门",
+   "employees": 19055,
+   "annual_avg_pay_wan": 30.23,
+   "annual_source": "http://static.cninfo.com.cn/finalpage/2026-04-18/1225120765.PDF",
+   "provenance": {
+    "employees": "annual_report_pdf",
+    "revenue": "annual_report_pdf",
+    "cash_to_employees": "annual_report_pdf",
+    "rd_ratio": "annual_report_pdf",
+    "avg_pay": "computed(cash_to_employees/employees)",
+    "rev_per_head": "computed(revenue/employees)"
+   },
+   "cards": [
+    {
+     "job_title": "JAVA开发经理（管理岗）",
+     "job_family": "后端",
+     "city": "厦门",
+     "work_year": "5-10年",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1986401053.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜2025 年报摘要】用友网络（600588.SH），在职员工 19055 人；人均薪酬 30.23 万元/年；研发投入占比 0.3374；营收/人 48.19 万元。来源：http://static.cninfo.com.cn/finalpage/2026-04-18/1225120765.PDF\n\n【文档 B｜在招岗位卡片（真实样本 1 条，共匹配 1 条）】\n1) 后端 · 厦门 · 5-10年 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1986401053.shtml",
+   "context": {
+    "company_name": "用友网络",
+    "city": "厦门",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 1,
+      "level": "L4"
+     }
+    ],
+    "employees": 19055
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": 30.23,
+     "annual_revenue_per_head_wan": 48.19,
+     "rd_ratio": 0.3374,
+     "cards_matched": 1
+    },
+    "available": [
+     "still_hiring",
+     "avg_pay_gap"
+    ],
+    "unavailable": [
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C09",
+   "name": "华为",
+   "stock_code": "",
+   "year": null,
+   "city": "东莞",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "AI基础设施开发工程师",
+     "job_family": "后端",
+     "city": "东莞",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-18",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475751"
+    },
+    {
+     "job_title": "软件开发/AI运维开发工程师",
+     "job_family": "测试运维",
+     "city": "东莞",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-18",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475757"
+    },
+    {
+     "job_title": "大模型算法研究院/博士校招",
+     "job_family": "算法",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/474998"
+    },
+    {
+     "job_title": "华为-前端+后端(27届-校招)",
+     "job_family": "前端",
+     "city": "深圳",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/474116"
+    },
+    {
+     "job_title": "华为云服务解决方案 产品经理/开发/销售支持/营销/聚焦AI Infra Agent方向1",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-12",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/470325"
+    },
+    {
+     "job_title": "数据库软件开发工程师",
+     "job_family": "数据",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-22",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/468798"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】华为：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 122 条）】\n1) 后端 · 东莞 · 年限未标 · 级别未标 · 2026-11-18 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475751\n2) 测试运维 · 东莞 · 年限未标 · 级别未标 · 2026-11-18 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475757\n3) 算法 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/474998\n4) 前端 · 深圳 · 年限未标 · 级别未标 · 2026-11-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/474116\n5) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-10-12 · nowcoder_school · https://www.nowcoder.com/jobs/detail/470325\n6) 数据 · 上海 · 年限未标 · 级别未标 · 2026-09-22 · nowcoder_school · https://www.nowcoder.com/jobs/detail/468798",
+   "context": {
+    "company_name": "华为",
+    "city": "东莞",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "算法工程师",
+      "headcount": 3,
+      "level": "L4"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 55 条在招卡片取 3 人代理",
+    "算法工程师 HC 未公开，按该族在样本中的 29 条在招卡片取 3 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-11-18",
+      "days_since": 9,
+      "state": "在招（30 天内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 122
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C10",
+   "name": "朴朴",
+   "stock_code": "",
+   "year": null,
+   "city": "福州",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "品类运营高级经理（带团队/base福州）",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "8年以上",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1982104995.shtml"
+    },
+    {
+     "job_title": "高级Java工程师【base福州】",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1980257581.shtml"
+    },
+    {
+     "job_title": "高阶数仓工程师",
+     "job_family": "数据",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1973358675.shtml"
+    },
+    {
+     "job_title": "维保主管（前置仓营运）base集团",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "3年以上",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1979356127.shtml"
+    },
+    {
+     "job_title": "算法负责人",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "6年以上",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1978224157.shtml"
+    },
+    {
+     "job_title": "品类运营高级经理（base福州）",
+     "job_family": "产品运营",
+     "city": "福州",
+     "work_year": "8年以上",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1982774459.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】朴朴：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 30 条）】\n1) 产品运营 · 福州 · 8年以上 · 级别未标 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1982104995.shtml\n2) 后端 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1980257581.shtml\n3) 数据 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1973358675.shtml\n4) 测试运维 · 福州 · 3年以上 · L3 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1979356127.shtml\n5) 算法 · 福州 · 6年以上 · 级别未标 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1978224157.shtml\n6) 产品运营 · 福州 · 8年以上 · 级别未标 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1982774459.shtml",
+   "context": {
+    "company_name": "朴朴",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "产品运营",
+      "headcount": 3,
+      "level": "L3"
+     },
+     {
+      "job_family": "数据开发",
+      "headcount": 3,
+      "level": "L4"
+     }
+    ]
+   },
+   "context_notes": [
+    "产品运营 HC 未公开，按该族在样本中的 17 条在招卡片取 3 人代理",
+    "数据开发 HC 未公开，按该族在样本中的 6 条在招卡片取 3 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 30
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C11",
+   "name": "新华三",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "专业安全服务产品经理(J18872)",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475063"
+    },
+    {
+     "job_title": "软件开发工程师-C/C++(J18705)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475092"
+    },
+    {
+     "job_title": "售前测试支持工程师(J19080)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475005"
+    },
+    {
+     "job_title": "AI大模型数据策略工程师(J18894)",
+     "job_family": "算法",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475035"
+    },
+    {
+     "job_title": "技术支持工程师（代表处）(J18830)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475089"
+    },
+    {
+     "job_title": "技术支持工程师（海外）(J18829)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475091"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】新华三：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 29 条）】\n1) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475063\n2) 后端 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475092\n3) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475005\n4) 算法 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475035\n5) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475089\n6) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-11-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475091",
+   "context": {
+    "company_name": "新华三",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "测试运维",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "算法工程师",
+      "headcount": 3,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "测试运维 HC 未公开，按该族在样本中的 15 条在招卡片取 3 人代理",
+    "算法工程师 HC 未公开，按该族在样本中的 7 条在招卡片取 3 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-11-09",
+      "days_since": 18,
+      "state": "在招（30 天内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 29
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C12",
+   "name": "途游游戏",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "后端开发工程师（广州）-2027校招",
+     "job_family": "后端",
+     "city": "广州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-28",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/473762"
+    },
+    {
+     "job_title": "游戏AI产品经理(上海）-2027校招",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-31",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464261"
+    },
+    {
+     "job_title": "运维开发工程师（北京）-2027校招",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-31",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464269"
+    },
+    {
+     "job_title": "C++游戏客户端开发（北京）-2027校招",
+     "job_family": "前端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-27",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/463778"
+    },
+    {
+     "job_title": "游戏AI算法工程师（上海）-2027校招",
+     "job_family": "算法",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-26",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/463427"
+    },
+    {
+     "job_title": "数据分析（北京）-2027校招",
+     "job_family": "数据",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-25",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/463221"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】途游游戏：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 19 条）】\n1) 后端 · 广州 · 年限未标 · 级别未标 · 2026-10-28 · nowcoder_school · https://www.nowcoder.com/jobs/detail/473762\n2) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-08-31 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464261\n3) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-08-31 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464269\n4) 前端 · 北京 · 年限未标 · 级别未标 · 2026-08-27 · nowcoder_school · https://www.nowcoder.com/jobs/detail/463778\n5) 算法 · 上海 · 年限未标 · 级别未标 · 2026-08-26 · nowcoder_school · https://www.nowcoder.com/jobs/detail/463427\n6) 数据 · 北京 · 年限未标 · 级别未标 · 2026-08-25 · nowcoder_school · https://www.nowcoder.com/jobs/detail/463221",
+   "context": {
+    "company_name": "途游游戏",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 3,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 6 条在招卡片取 3 人代理",
+    "前端开发 HC 未公开，按该族在样本中的 4 条在招卡片取 3 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-10-28",
+      "days_since": 30,
+      "state": "在招（30 天内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 19
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C13",
+   "name": "拼多多",
+   "stock_code": "",
+   "year": null,
+   "city": "上海",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "算法工程师（上海）——27秋招正式批",
+     "job_family": "算法",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-22",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/471499"
+    },
+    {
+     "job_title": "2027届正式批-数据分析师",
+     "job_family": "数据",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464808"
+    },
+    {
+     "job_title": "服务端开发-27届校招",
+     "job_family": "后端",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-07-24",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/456540"
+    },
+    {
+     "job_title": "【offer来袭！】Web前端研发工程师-27提前批-福利待遇超好",
+     "job_family": "前端",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-07-20",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/454354"
+    },
+    {
+     "job_title": "产品管培生（上海）",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-07-10",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/453184"
+    },
+    {
+     "job_title": "27届AI Infra研发工程师",
+     "job_family": "算法",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-30",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/469963"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】拼多多：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 18 条）】\n1) 算法 · 上海 · 年限未标 · 级别未标 · 2026-10-22 · nowcoder_school · https://www.nowcoder.com/jobs/detail/471499\n2) 数据 · 上海 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464808\n3) 后端 · 上海 · 年限未标 · 级别未标 · 2026-07-24 · nowcoder_school · https://www.nowcoder.com/jobs/detail/456540\n4) 前端 · 上海 · 年限未标 · 级别未标 · 2026-07-20 · nowcoder_school · https://www.nowcoder.com/jobs/detail/454354\n5) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-07-10 · nowcoder_school · https://www.nowcoder.com/jobs/detail/453184\n6) 算法 · 上海 · 年限未标 · 级别未标 · 2026-09-30 · nowcoder_school · https://www.nowcoder.com/jobs/detail/469963",
+   "context": {
+    "company_name": "拼多多",
+    "city": "上海",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 3,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 7 条在招卡片取 3 人代理",
+    "前端开发 HC 未公开，按该族在样本中的 4 条在招卡片取 3 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-10-22",
+      "days_since": 36,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 18
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C14",
+   "name": "北森",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "2027届校招-后端工程师（数据服务｜北京）(J14941)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-19",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475774"
+    },
+    {
+     "job_title": "校招-AI产品市场经理（北京） J14923",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-16",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475546"
+    },
+    {
+     "job_title": "校招-测试实习生（大连）（J14829）",
+     "job_family": "测试运维",
+     "city": "成都",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-16",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475542"
+    },
+    {
+     "job_title": "2027届校招-前端工程师（北京、成都）(J14868)",
+     "job_family": "前端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-23",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/469523"
+    },
+    {
+     "job_title": "2027届校招-后端工程师(J14869)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-18",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475728"
+    },
+    {
+     "job_title": "2027届校招-后端工程师（微服务｜北京）(J14940)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-18",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/475759"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】北森：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 16 条）】\n1) 后端 · 北京 · 年限未标 · 级别未标 · 2026-11-19 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475774\n2) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-11-16 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475546\n3) 测试运维 · 成都 · 年限未标 · 级别未标 · 2026-11-16 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475542\n4) 前端 · 北京 · 年限未标 · 级别未标 · 2026-09-23 · nowcoder_school · https://www.nowcoder.com/jobs/detail/469523\n5) 后端 · 北京 · 年限未标 · 级别未标 · 2026-11-18 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475728\n6) 后端 · 北京 · 年限未标 · 级别未标 · 2026-11-18 · nowcoder_school · https://www.nowcoder.com/jobs/detail/475759",
+   "context": {
+    "company_name": "北森",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "产品运营",
+      "headcount": 2,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 10 条在招卡片取 3 人代理",
+    "产品运营 HC 未公开，按该族在样本中的 2 条在招卡片取 2 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-11-19",
+      "days_since": 8,
+      "state": "在招（30 天内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 16
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C15",
+   "name": "兴业数金",
+   "stock_code": "",
+   "year": null,
+   "city": "福州",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "WEB前端工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "3-5年",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1974306101.shtml"
+    },
+    {
+     "job_title": "Java工程师",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1982478631.shtml"
+    },
+    {
+     "job_title": "AI原生应用平台开发工程师",
+     "job_family": "算法",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1986598975.shtml"
+    },
+    {
+     "job_title": "前端工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "3年以上",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1980700929.shtml"
+    },
+    {
+     "job_title": "前端开发",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "1年以上",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1974357447.shtml"
+    },
+    {
+     "job_title": "高级Java开发工程师",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "2年以上",
+     "level": "L2",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1973006355.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】兴业数金：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 13 条）】\n1) 前端 · 福州 · 3-5年 · L3 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1974306101.shtml\n2) 后端 · 福州 · 年限未标 · 级别未标 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1982478631.shtml\n3) 算法 · 福州 · 年限未标 · 级别未标 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1986598975.shtml\n4) 前端 · 福州 · 3年以上 · L3 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1980700929.shtml\n5) 前端 · 福州 · 1年以上 · L2 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1974357447.shtml\n6) 后端 · 福州 · 2年以上 · L2 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1973006355.shtml",
+   "context": {
+    "company_name": "兴业数金",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 3,
+      "level": "L3"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 8 条在招卡片取 3 人代理",
+    "前端开发 HC 未公开，按该族在样本中的 3 条在招卡片取 3 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 13
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C16",
+   "name": "瞭风网络",
+   "stock_code": "",
+   "year": null,
+   "city": "福州",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "高级WEB前端开发工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1984141555.shtml"
+    },
+    {
+     "job_title": "高级PHP开发工程师",
+     "job_family": "后端",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1964637663.shtml"
+    },
+    {
+     "job_title": "数仓工程师",
+     "job_family": "数据",
+     "city": "福州",
+     "work_year": "3年以上",
+     "level": "L3",
+     "publish_time": "",
+     "source": "liepin_fuzhou",
+     "url": "https://www.liepin.com/job/1967876169.shtml"
+    },
+    {
+     "job_title": "高级软件测试工程师",
+     "job_family": "测试运维",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1980255461.shtml"
+    },
+    {
+     "job_title": "高级WEB前端开发工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "5年以上",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1984203979.shtml"
+    },
+    {
+     "job_title": "WEB前端开发工程师",
+     "job_family": "前端",
+     "city": "福州",
+     "work_year": "5-10年",
+     "level": "L4",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1983539469.shtml"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】瞭风网络：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 12 条）】\n1) 前端 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1984141555.shtml\n2) 后端 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1964637663.shtml\n3) 数据 · 福州 · 3年以上 · L3 · 时间未标 · liepin_fuzhou · https://www.liepin.com/job/1967876169.shtml\n4) 测试运维 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1980255461.shtml\n5) 前端 · 福州 · 5年以上 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1984203979.shtml\n6) 前端 · 福州 · 5-10年 · L4 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1983539469.shtml",
+   "context": {
+    "company_name": "瞭风网络",
+    "city": "福州",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L4"
+     },
+     {
+      "job_family": "前端开发",
+      "headcount": 3,
+      "level": "L4"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 5 条在招卡片取 3 人代理",
+    "前端开发 HC 未公开，按该族在样本中的 3 条在招卡片取 3 人代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "",
+      "days_since": null,
+      "state": "样本内可见（发布时间未标）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 12
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C17",
+   "name": "商米集团",
+   "stock_code": "",
+   "year": null,
+   "city": "上海",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "<27届校招>DMP产品经理",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-11-04",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/474283"
+    },
+    {
+     "job_title": "<27届校招>AI测试工程师",
+     "job_family": "测试运维",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-20",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/471141"
+    },
+    {
+     "job_title": "<27届校招>Android应用开发工程师",
+     "job_family": "前端",
+     "city": "武汉",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-16",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/470937"
+    },
+    {
+     "job_title": "<27届校招>Android OS产品经理",
+     "job_family": "产品运营",
+     "city": "深圳",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-19",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/471028"
+    },
+    {
+     "job_title": "<27届校招>产品经理",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-16",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/470946"
+    },
+    {
+     "job_title": "<27届校招>产品经理(硬件）",
+     "job_family": "产品运营",
+     "city": "上海",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-16",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/470961"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】商米集团：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 8 条）】\n1) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-11-04 · nowcoder_school · https://www.nowcoder.com/jobs/detail/474283\n2) 测试运维 · 上海 · 年限未标 · 级别未标 · 2026-10-20 · nowcoder_school · https://www.nowcoder.com/jobs/detail/471141\n3) 前端 · 武汉 · 年限未标 · 级别未标 · 2026-10-16 · nowcoder_school · https://www.nowcoder.com/jobs/detail/470937\n4) 产品运营 · 深圳 · 年限未标 · 级别未标 · 2026-10-19 · nowcoder_school · https://www.nowcoder.com/jobs/detail/471028\n5) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-10-16 · nowcoder_school · https://www.nowcoder.com/jobs/detail/470946\n6) 产品运营 · 上海 · 年限未标 · 级别未标 · 2026-10-16 · nowcoder_school · https://www.nowcoder.com/jobs/detail/470961",
+   "context": {
+    "company_name": "商米集团",
+    "city": "上海",
+    "positions": [
+     {
+      "job_family": "产品运营",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 2,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "产品运营 HC 未公开，按该族在样本中的 5 条在招卡片取 3 人代理",
+    "测试运维 HC 未公开，按该族在样本中的 2 条在招卡片取 2 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-11-04",
+      "days_since": 23,
+      "state": "在招（30 天内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 8
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C18",
+   "name": "百川智能",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "【源点顶尖人才计划】大模型用户产品经理(A92458)",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-09",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/466561"
+    },
+    {
+     "job_title": "【源点顶尖人才计划】AI Infra工程师-推理方向(A07928)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464927"
+    },
+    {
+     "job_title": "【源点顶尖人才计划】Agent 算法工程师工程师(A151470)",
+     "job_family": "算法",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464916"
+    },
+    {
+     "job_title": "【源点顶尖人才计划】AI 产品经理(A106707)",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464918"
+    },
+    {
+     "job_title": "【源点顶尖人才计划】AI Infra工程师-训练方向(A88110)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464925"
+    },
+    {
+     "job_title": "【源点顶尖人才计划】生命世界模型算法工程师(A08086)",
+     "job_family": "后端",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-02",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/464886"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】百川智能：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 7 条）】\n1) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-09-09 · nowcoder_school · https://www.nowcoder.com/jobs/detail/466561\n2) 后端 · 北京 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464927\n3) 算法 · 北京 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464916\n4) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464918\n5) 后端 · 北京 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464925\n6) 后端 · 北京 · 年限未标 · 级别未标 · 2026-09-02 · nowcoder_school · https://www.nowcoder.com/jobs/detail/464886",
+   "context": {
+    "company_name": "百川智能",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "后端开发",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "产品运营",
+      "headcount": 2,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "后端开发 HC 未公开，按该族在样本中的 3 条在招卡片取 3 人代理",
+    "产品运营 HC 未公开，按该族在样本中的 2 条在招卡片取 2 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-09-09",
+      "days_since": 79,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 7
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C19",
+   "name": "水滴",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "校招-AI产品经理(水滴保平台业务)",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-21",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/462531"
+    },
+    {
+     "job_title": "校招-承后运营支持岗",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-21",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/462526"
+    },
+    {
+     "job_title": "UI设计师",
+     "job_family": "设计",
+     "city": "福州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "",
+     "source": "liepin_fujian",
+     "url": "https://www.liepin.com/job/1963686577.shtml"
+    },
+    {
+     "job_title": "校招-增长产品经理（公域增长）",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-21",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/462535"
+    },
+    {
+     "job_title": "校招-产品运营",
+     "job_family": "产品运营",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-21",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/462524"
+    },
+    {
+     "job_title": "校招-AI产品经理（AI出海）",
+     "job_family": "产品运营",
+     "city": "深圳",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-08-21",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/462506"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】水滴：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 8 条）】\n1) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-08-21 · nowcoder_school · https://www.nowcoder.com/jobs/detail/462531\n2) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-08-21 · nowcoder_school · https://www.nowcoder.com/jobs/detail/462526\n3) 设计 · 福州 · 年限未标 · 级别未标 · 时间未标 · liepin_fujian · https://www.liepin.com/job/1963686577.shtml\n4) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-08-21 · nowcoder_school · https://www.nowcoder.com/jobs/detail/462535\n5) 产品运营 · 北京 · 年限未标 · 级别未标 · 2026-08-21 · nowcoder_school · https://www.nowcoder.com/jobs/detail/462524\n6) 产品运营 · 深圳 · 年限未标 · 级别未标 · 2026-08-21 · nowcoder_school · https://www.nowcoder.com/jobs/detail/462506",
+   "context": {
+    "company_name": "水滴",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "产品运营",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "测试运维",
+      "headcount": 1,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "产品运营 HC 未公开，按该族在样本中的 6 条在招卡片取 3 人代理",
+    "测试运维 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-08-21",
+      "days_since": 98,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 8
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  },
+  {
+   "id": "C20",
+   "name": "卓望公司",
+   "stock_code": "",
+   "year": null,
+   "city": "北京",
+   "employees": null,
+   "annual_avg_pay_wan": null,
+   "annual_source": "",
+   "provenance": "",
+   "cards": [
+    {
+     "job_title": "网络运维工程师-北京-27届校招（10k-20k）(J10798)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-10-12",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/470353"
+    },
+    {
+     "job_title": "大数据开发工程师-广州-27届校招（15k-25k）(J10797)",
+     "job_family": "数据",
+     "city": "广州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-03",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/465129"
+    },
+    {
+     "job_title": "测试工程师-北京-27届校招（10k-20k）(J10792)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-03",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/465094"
+    },
+    {
+     "job_title": "运维工程师-北京-27届校招（10k-15k）(J10800)",
+     "job_family": "测试运维",
+     "city": "北京",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-03",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/465144"
+    },
+    {
+     "job_title": "测试工程师-广州-27届校招（10k-20k）(J10791)",
+     "job_family": "测试运维",
+     "city": "广州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-03",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/465090"
+    },
+    {
+     "job_title": "运维工程师-广州-27届校招（10k-15k）(J10801)",
+     "job_family": "测试运维",
+     "city": "广州",
+     "work_year": "",
+     "level": "",
+     "publish_time": "2026-09-03",
+     "source": "nowcoder_school",
+     "url": "https://www.nowcoder.com/jobs/detail/465145"
+    }
+   ],
+   "doc_text": "【文档 A｜企业规模】卓望公司：未上市或无年报，员工数与人均薪酬未公开；下列岗位全部来自真实招聘卡片，规模信息缺失即按缺失处理，不做估算。\n\n【文档 B｜在招岗位卡片（真实样本 6 条，共匹配 7 条）】\n1) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-10-12 · nowcoder_school · https://www.nowcoder.com/jobs/detail/470353\n2) 数据 · 广州 · 年限未标 · 级别未标 · 2026-09-03 · nowcoder_school · https://www.nowcoder.com/jobs/detail/465129\n3) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-09-03 · nowcoder_school · https://www.nowcoder.com/jobs/detail/465094\n4) 测试运维 · 北京 · 年限未标 · 级别未标 · 2026-09-03 · nowcoder_school · https://www.nowcoder.com/jobs/detail/465144\n5) 测试运维 · 广州 · 年限未标 · 级别未标 · 2026-09-03 · nowcoder_school · https://www.nowcoder.com/jobs/detail/465090\n6) 测试运维 · 广州 · 年限未标 · 级别未标 · 2026-09-03 · nowcoder_school · https://www.nowcoder.com/jobs/detail/465145",
+   "context": {
+    "company_name": "卓望公司",
+    "city": "北京",
+    "positions": [
+     {
+      "job_family": "测试运维",
+      "headcount": 3,
+      "level": "L2"
+     },
+     {
+      "job_family": "数据开发",
+      "headcount": 1,
+      "level": "L2"
+     }
+    ]
+   },
+   "context_notes": [
+    "测试运维 HC 未公开，按该族在样本中的 6 条在招卡片取 3 人代理",
+    "数据开发 HC 未公开，按该族在样本中的 1 条在招卡片取 1 人代理",
+    "级别未标，按 L2 代理"
+   ],
+   "result": {
+    "type": "public_proxy",
+    "signals": {
+     "still_hiring": {
+      "latest_card": "2026-10-12",
+      "days_since": 46,
+      "state": "近期在招（1 年内更新）"
+     },
+     "annual_avg_pay_wan": null,
+     "annual_revenue_per_head_wan": null,
+     "rd_ratio": null,
+     "cards_matched": 7
+    },
+    "available": [
+     "still_hiring"
+    ],
+    "unavailable": [
+     "avg_pay_gap",
+     "hire_outcome",
+     "emp_yoy"
+    ],
+    "caveat": "不是录用结果：只有招聘仍在进行、年报人均薪酬两条公开代理；年报人均含销售/职能等全员，与我方岗位均价不同口径，只看量级。"
+   }
+  }
+ ]
+}
