@@ -1,0 +1,291 @@
+{
+ "total": 662,
+ "generated": "2026-11-24 23:22:54",
+ "pages": [
+  {
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 78,
+   "parsed": 39
+  },
+  {
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 22,
+   "parsed": 11
+  },
+  {
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "damoxingsuanfa",
+   "family": "算法",
+   "status": 200,
+   "cards": 18,
+   "parsed": 9
+  },
+  {
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "shujukexuejia",
+   "family": "数据",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "shujucangku",
+   "family": "数据",
+   "status": 200,
+   "cards": 14,
+   "parsed": 7
+  },
+  {
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 62,
+   "parsed": 31
+  },
+  {
+   "slug": "yunweijl",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 22,
+   "parsed": 11
+  },
+  {
+   "slug": "yunweijishuzhichi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "xitongjicheng",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 30,
+   "parsed": 15
+  },
+  {
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "chanpinyy",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 64,
+   "parsed": 32
+  },
+  {
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 40,
+   "parsed": 20
+  },
+  {
+   "slug": "shijuesheji",
+   "family": "设计",
+   "status": 200,
+   "cards": 78,
+   "parsed": 39
+  },
+  {
+   "slug": "wangyeshejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 44,
+   "parsed": 22
+  },
+  {
+   "slug": "go",
+   "family": "后端",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "php",
+   "family": "后端",
+   "status": 200,
+   "cards": 46,
+   "parsed": 23
+  },
+  {
+   "slug": "c",
+   "family": "后端",
+   "status": 200,
+   "cards": 40,
+   "parsed": 20
+  },
+  {
+   "slug": "ceshikaifa",
+   "family": "测试运维",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "zidonghuaceshi",
+   "family": "测试运维",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "yunying",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "slug": "xinzimeiti",
+   "family": "产品运营",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "pingmiansheji",
+   "family": "设计",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "jiaohusheji",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "jiqixuexi",
+   "family": "算法",
+   "status": 200,
+   "cards": 10,
+   "parsed": 5
+  },
+  {
+   "slug": "dashuju",
+   "family": "数据",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "slug": "shishigongchengshi",
+   "family": "数据",
+   "status": 404,
+   "cards": 0,
+   "parsed": 0
+  }
+ ],
+ "city": {
+  "福州": 560,
+  "厦门": 65,
+  "泉州": 8,
+  "漳州": 1,
+  "三明": 1,
+  "宁德": 21,
+  "龙岩": 5,
+  "莆田": 1
+ },
+ "families": {
+  "后端": 104,
+  "前端": 51,
+  "算法": 94,
+  "数据": 87,
+  "测试运维": 131,
+  "产品运营": 107,
+  "设计": 88
+ },
+ "salary_flag": {
+  "ok": 659,
+  "outlier": 1,
+  "unparsed": 2
+ },
+ "industry_top": {
+  "计算机软件": 76,
+  "电子商务": 57,
+  "互联网": 52,
+  "计算机硬件": 37,
+  "餐饮业": 31,
+  "新能源": 30,
+  "电子/半导体/集成电路": 28,
+  "批发/零售": 26,
+  "计算机软件,通信设备": 24,
+  "IT服务": 22,
+  "科技金融": 17,
+  "专业技术服务": 14,
+  "矿产开采": 11,
+  "通信设备": 8,
+  "货运/物流/仓储": 7,
+  "人力资源服务": 7,
+  "贸易/进出口,互联网": 7,
+  "培训服务": 6,
+  "广告/公关/会展": 6,
+  "服装/纺织/皮革": 6
+ },
+ "level": {
+  "专家(10年+)": 25,
+  "高级(5-10年)": 195,
+  "中级(3-5年)": 195,
+  "未知": 95,
+  "初级(1-3年)": 145,
+  "应届/1年内": 7
+ }
+}

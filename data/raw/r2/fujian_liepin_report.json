@@ -1,0 +1,813 @@
+{
+ "total": 115,
+ "generated": "2026-11-24 23:41:25",
+ "pages": [
+  {
+   "city": "厦门",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "city": "厦门",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 70,
+   "parsed": 35
+  },
+  {
+   "city": "厦门",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 80,
+   "parsed": 40
+  },
+  {
+   "city": "厦门",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "厦门",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "泉州",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "漳州",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "莆田",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "宁德",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "龙岩",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "三明",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "java",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "python",
+   "family": "后端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "qianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "yidongqianduankaifa",
+   "family": "前端",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "suanfakaifa",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "shujuwajue",
+   "family": "算法",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "shujufenxi",
+   "family": "数据",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "ceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "ruanjianceshi",
+   "family": "测试运维",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "chanpin",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "chanpinjingli",
+   "family": "产品运营",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  },
+  {
+   "city": "南平",
+   "slug": "uishejishi",
+   "family": "设计",
+   "status": 200,
+   "cards": 0,
+   "parsed": 0
+  }
+ ],
+ "city": {
+  "厦门": 115
+ },
+ "families": {
+  "后端": 75,
+  "前端": 40
+ },
+ "salary_flag": {
+  "ok": 115
+ },
+ "industry_top": {
+  "计算机软件": 19,
+  "互联网": 15,
+  "新能源": 11,
+  "科技金融": 3,
+  "专业技术服务": 3,
+  "电子商务": 3,
+  "通信设备,计算机软件,计算机硬件": 2,
+  "云计算/大数据,网络/信息安全,人工智能": 2,
+  "机械/设备": 2,
+  "贸易/进出口,电子商务": 2,
+  "批发/零售": 2,
+  "文化艺术业": 2,
+  "学术/科研": 2,
+  "游戏": 2,
+  "矿产开采": 2,
+  "IT服务": 2,
+  "人工智能,计算机软件,互联网": 2,
+  "医疗器械": 1,
+  "科技金融,云计算/大数据": 1,
+  "电子/半导体/集成电路,计算机软件,互联网医疗": 1
+ },
+ "level": {
+  "高级(5-10年)": 22,
+  "未知": 18,
+  "初级(1-3年)": 30,
+  "中级(3-5年)": 44,
+  "专家(10年+)": 1
+ }
+}
