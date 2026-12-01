@@ -11,7 +11,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "mock" / "scenarios"
+from src.common.config import data_path
+
+OUT = data_path("mock", "scenarios")
 
 SCENARIOS: list[dict] = [
     {

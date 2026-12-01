@@ -25,10 +25,11 @@ sys.path.insert(0, str(ROOT))
 
 from src.agent import orchestrator  # noqa: E402
 from src.agent.scenarios import SCENARIOS, build_docs  # noqa: E402
+from src.common.config import data_path  # noqa: E402
 
-OUT = ROOT / "data" / "processed" / "eval"
+OUT = data_path("processed", "eval")
 METRICS = ["预算合规率", "编制达成率", "薪资合理率", "达价率", "风险覆盖率", "依据完整度", "平均耗时毫秒"]
-SAMPLES = ROOT / "data" / "samples"
+SAMPLES = data_path("samples")
 
 
 # --------------------------------------------------------------------------

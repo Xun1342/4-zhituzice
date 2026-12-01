@@ -23,16 +23,31 @@
 
 ## 快速启动
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r source/requirements.txt
+在仓库根目录执行（源码在 `source/`，数据在 `data/`，程序会自动识别两种目录布局）：
 
-set DEEPSEEK_API_KEY=sk-...     # PowerShell: $env:DEEPSEEK_API_KEY="sk-..."
-python source/_run5000.py       # 默认 127.0.0.1:5000
+```bash
+# Windows PowerShell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r source\requirements.txt
+$env:DEEPSEEK_API_KEY="sk-..."      # 可跳过，不配也能跑
+python source\_run5000.py
+
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r source/requirements.txt
+export DEEPSEEK_API_KEY=sk-...      # 可跳过
+python source/_run5000.py
 ```
 
-打开 `http://127.0.0.1:5000/studio`。不配 key 也能跑，自由问答会走规则兜底，三档方案和所有数字不受影响。
+打开 `http://127.0.0.1:5000/studio`（换端口用 `ZHITU_PORT=5055`）。只依赖 Flask / PyYAML / python-docx，不装 torch、不连 MySQL。
+
+不配 key 也能跑：自由问答走规则兜底，抽取走规则解析，三档方案和所有金额不受影响。
+
+**数据集开关**：默认 `mock`（可复现演示基线）；要与线上页面、交付截图完全一致，加 `ZHITU_DATASET=real`（Windows：`$env:ZHITU_DATASET="real"`）再启动。
+
+**一条验收基准**：福州，118 人公司，招 3 个后端开发（中级），预算 90 万 → A/B/C 总成本应为 **78.7 / 72.9 / 59.5 万**（`/studio` 点第一个示例或调 `POST /api/studio/plan`）。数字对得上，说明数据层与推演链路都正常。
 
 生产部署见 `source/deploy/README.md`（gunicorn + systemd + Nginx，端口 8001 反代 80）。
 

@@ -200,7 +200,7 @@ def canonical_family(name) -> str:
 @lru_cache(maxsize=2)
 def _skill_clusters() -> tuple[dict, ...]:
     """技能簇产物（句向量 + KMeans），缺失时返回空，工具层不因此报错。"""
-    path = Path(__file__).resolve().parents[2] / "data" / "processed" / "skill_clusters" / "clusters.json"
+    path = data_path("processed", "skill_clusters", "clusters.json")
     return tuple((_read_json(path, {}) or {}).get("clusters") or [])
 
 
@@ -844,8 +844,8 @@ def retrieve_policy(query: str, top_k: int = 3) -> dict:
 # --------------------------------------------------------------------------
 # 6. company_benchmark —— 同城同规模上市公司对标（R3-6 第一段）
 # --------------------------------------------------------------------------
-PROC_DIR = Path(__file__).resolve().parents[2] / "data" / "processed"
-REAL_DIR = Path(__file__).resolve().parents[2] / "data" / "real"
+PROC_DIR = data_path("processed")
+REAL_DIR = data_path("real")
 
 
 @lru_cache(maxsize=4)

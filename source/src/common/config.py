@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -37,5 +38,25 @@ def cfg(key: str, default=None):
 
 
 def data_path(*parts: str) -> Path:
-    """统一拼数据路径，避免三个人各写一套相对路径。"""
-    return ROOT.joinpath("data", *parts)
+    """统一拼数据路径，避免三个人各写一套相对路径。
+
+    三种布局都要认：
+    - 本地开发目录（src/ 与 data/ 同级，ROOT/data 存在）
+    - GitHub 仓库（源码在 source/，数据在仓库根 data/，ROOT/data 不存在）
+    - 显式指定：ZHITU_DATA_DIR 指向数据根目录
+    """
+    env = os.environ.get("ZHITU_DATA_DIR")
+    if env:
+        base = Path(env)
+    else:
+        local = ROOT / "data"
+        repo = ROOT.parent / "data"
+        # 用“仓库根同时存在 source/src 与 data/processed”判定，避免某个脚本临时
+        # 在 source/ 下建了空 data/ 就把整个数据层切走。
+        if (repo / "processed").is_dir() and (ROOT.parent / "source" / "src").is_dir():
+            base = repo
+        elif local.is_dir():
+            base = local
+        else:
+            base = repo
+    return base.joinpath(*parts)

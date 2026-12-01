@@ -16,10 +16,11 @@ from docx import Document  # noqa: E402
 from docx.oxml.ns import qn  # noqa: E402
 
 from src.agent import orchestrator  # noqa: E402
+from src.common.config import data_path  # noqa: E402
 from src.web.app import create_app  # noqa: E402
 from src.web.export_docx import render_document  # noqa: E402
 
-OUT = ROOT / "data" / "processed" / "exports"
+OUT = data_path("processed", "exports")
 PASS, FAIL = "PASS", "FAIL"
 results: list[tuple[str, str, str]] = []
 
